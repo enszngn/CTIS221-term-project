@@ -2,7 +2,7 @@
 
 Java 21+ · Swing GUI
 
-All code is in the Eclipse project `PetShopSystem_team6/` (`src/`, `doc/`).
+All code is in the Eclipse project `PetShopSystem_team6/` (`src/`).
 
 ## Packages
 | Package | Contents |
