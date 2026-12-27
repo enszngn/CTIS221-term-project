@@ -1,16 +1,16 @@
 package petshop.gui;
 
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.border.EmptyBorder;
 
 import petshop.exception.InvalidInputException;
 import petshop.model.Customer;
@@ -21,99 +21,185 @@ public class CustomerFrame extends JFrame {
 
     private PetShopSystem system;
 
-    private JTextField tfFirstName = new JTextField();
-    private JTextField tfLastName = new JTextField();
-    private JTextField tfPhone = new JTextField();
-    private JTextField tfEmail = new JTextField();
-    private JTextField tfId = new JTextField();
-    private JTextArea taOutput = new JTextArea(10, 50);
+    private JPanel contentPane;
+    private JTextField txtFirstName;
+    private JTextField txtLastName;
+    private JTextField txtPhone;
+    private JTextField txtEmail;
+    private JTextField txtId;
+    private JLabel lblMsg;
+    private JTextArea outputTA;
 
-    // Builds the window: the form fields, the buttons and the text area,
-    // and connects every button to its method with a lambda.
+    // Creates the frame: the labels, the fields, the buttons and the text area.
     public CustomerFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Customers");
+        setBounds(100, 100, 596, 457);
+        contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
-        JPanel pnlForm = new JPanel(new GridLayout(0, 2, 5, 5));
-        pnlForm.add(new JLabel("First Name:"));
-        pnlForm.add(tfFirstName);
-        pnlForm.add(new JLabel("Last Name:"));
-        pnlForm.add(tfLastName);
-        pnlForm.add(new JLabel("Phone:"));
-        pnlForm.add(tfPhone);
-        pnlForm.add(new JLabel("E-mail:"));
-        pnlForm.add(tfEmail);
-        pnlForm.add(new JLabel("Customer ID (delete / search):"));
-        pnlForm.add(tfId);
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
 
-        JButton btnAdd = new JButton("Add");
-        JButton btnDelete = new JButton("Delete");
-        JButton btnSearch = new JButton("Search");
-        JButton btnDisplay = new JButton("Display");
-        JPanel pnlButtons = new JPanel();
-        pnlButtons.add(btnAdd);
-        pnlButtons.add(btnDelete);
-        pnlButtons.add(btnSearch);
-        pnlButtons.add(btnDisplay);
+        JLabel lblFirstName = new JLabel();
+        lblFirstName.setText("First Name:");
+        lblFirstName.setBounds(10, 14, 200, 14);
+        contentPane.add(lblFirstName);
 
-        taOutput.setEditable(false);
-        add(pnlForm, BorderLayout.NORTH);
-        add(new JScrollPane(taOutput), BorderLayout.CENTER);
-        add(pnlButtons, BorderLayout.SOUTH);
+        txtFirstName = new JTextField();
+        txtFirstName.setBounds(210, 11, 170, 22);
+        contentPane.add(txtFirstName);
 
-        btnAdd.addActionListener(e -> addCustomer());
-        btnDelete.addActionListener(e -> deleteCustomer());
-        btnSearch.addActionListener(e -> searchCustomer());
-        btnDisplay.addActionListener(e -> taOutput.setText(system.displayCustomers()));
+        JLabel lblLastName = new JLabel();
+        lblLastName.setText("Last Name:");
+        lblLastName.setBounds(10, 43, 200, 14);
+        contentPane.add(lblLastName);
 
-        pack();
+        txtLastName = new JTextField();
+        txtLastName.setBounds(210, 40, 170, 22);
+        contentPane.add(txtLastName);
+
+        JLabel lblPhone = new JLabel();
+        lblPhone.setText("Phone:");
+        lblPhone.setBounds(10, 72, 200, 14);
+        contentPane.add(lblPhone);
+
+        txtPhone = new JTextField();
+        txtPhone.setBounds(210, 69, 170, 22);
+        contentPane.add(txtPhone);
+
+        JLabel lblEmail = new JLabel();
+        lblEmail.setText("E-mail:");
+        lblEmail.setBounds(10, 101, 200, 14);
+        contentPane.add(lblEmail);
+
+        txtEmail = new JTextField();
+        txtEmail.setBounds(210, 98, 170, 22);
+        contentPane.add(txtEmail);
+
+        JLabel lblId = new JLabel();
+        lblId.setText("Customer ID (delete / search):");
+        lblId.setBounds(10, 130, 200, 14);
+        contentPane.add(lblId);
+
+        txtId = new JTextField();
+        txtId.setBounds(210, 127, 170, 22);
+        contentPane.add(txtId);
+
+        JButton btnAdd = new JButton();
+        btnAdd.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                addCustomer();
+            }
+        });
+        btnAdd.setText("Add");
+        btnAdd.setBounds(10, 164, 95, 23);
+        contentPane.add(btnAdd);
+
+        JButton btnDelete = new JButton();
+        btnDelete.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                deleteCustomer();
+            }
+        });
+        btnDelete.setText("Delete");
+        btnDelete.setBounds(113, 164, 95, 23);
+        contentPane.add(btnDelete);
+
+        JButton btnSearch = new JButton();
+        btnSearch.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                searchCustomer();
+            }
+        });
+        btnSearch.setText("Search");
+        btnSearch.setBounds(216, 164, 95, 23);
+        contentPane.add(btnSearch);
+
+        JButton btnDisplay = new JButton();
+        btnDisplay.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                lblMsg.setText(null);
+                outputTA.setText(system.displayCustomers());
+            }
+        });
+        btnDisplay.setText("Display");
+        btnDisplay.setBounds(319, 164, 95, 23);
+        contentPane.add(btnDisplay);
+
+        lblMsg = new JLabel("");
+        lblMsg.setBounds(10, 195, 560, 14);
+        contentPane.add(lblMsg);
+
+        JScrollPane scrollPane = new JScrollPane();
+        scrollPane.setBounds(10, 217, 560, 190);
+        contentPane.add(scrollPane);
+
+        outputTA = new JTextArea();
+        outputTA.setEditable(false);
+        scrollPane.setViewportView(outputTA);
     }
 
     // Creates a customer from the form and adds it through the system.
-    // Error: shows a message if the system rejects the data (empty name/phone, e-mail
+    // Error: shows a message if a field is empty, the system rejects the data (e-mail
     // without '@') or the e-mail is already registered.
     // Note: the phone can contain letters; it is not checked.
     private void addCustomer() {
+        lblMsg.setText(null);
+        if (txtFirstName.getText().isEmpty() || txtLastName.getText().isEmpty() || txtPhone.getText().isEmpty() || txtEmail.getText().isEmpty()) {
+            lblMsg.setText("Please fill all of the fields");
+            return;
+        }
         try {
-            Customer c = new Customer(tfFirstName.getText(), tfLastName.getText(), tfPhone.getText(), tfEmail.getText());
+            Customer c = new Customer(txtFirstName.getText(), txtLastName.getText(), txtPhone.getText(), txtEmail.getText());
             if (system.addCustomer(c)) {
-                taOutput.setText("Added: " + c);
+                outputTA.setText("Added: " + c);
+                clear();
             } else {
-                JOptionPane.showMessageDialog(this, "This e-mail is already registered.");
+                lblMsg.setText("This e-mail is already registered.");
             }
         } catch (InvalidInputException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage());
+            lblMsg.setText(ex.getMessage());
         }
     }
 
     // Deletes the customer whose ID is in the Customer ID field.
     // Error: shows a message if the ID is not a number or the customer is not found.
-    // Note: no event is fired, so the main log does not show the deletion.
     private void deleteCustomer() {
+        lblMsg.setText(null);
         try {
-            int id = Integer.parseInt(tfId.getText());
+            int id = Integer.parseInt(txtId.getText());
             if (system.removeCustomer(id)) {
-                taOutput.setText("Customer " + id + " deleted.");
+                outputTA.setText("Customer " + id + " deleted.");
             } else {
-                JOptionPane.showMessageDialog(this, "Customer not found.");
+                lblMsg.setText("Customer not found.");
             }
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "Please enter a valid ID.");
+            lblMsg.setText("Please enter a valid ID.");
         }
     }
 
     // Shows the customer whose ID is in the Customer ID field.
     // Error: shows a message if the ID is not a number or the customer is not found.
     private void searchCustomer() {
+        lblMsg.setText(null);
         try {
-            Customer c = system.searchCustomer(Integer.parseInt(tfId.getText()));
+            Customer c = system.searchCustomer(Integer.parseInt(txtId.getText()));
             if (c == null) {
-                JOptionPane.showMessageDialog(this, "Customer not found.");
+                lblMsg.setText("Customer not found.");
             } else {
-                taOutput.setText(c.toString());
+                outputTA.setText(c.toString());
             }
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "Please enter a valid ID.");
+            lblMsg.setText("Please enter a valid ID.");
         }
+    }
+
+    // Clears the text fields.
+    private void clear() {
+        txtFirstName.setText(null);
+        txtLastName.setText(null);
+        txtPhone.setText(null);
+        txtEmail.setText(null);
     }
 }

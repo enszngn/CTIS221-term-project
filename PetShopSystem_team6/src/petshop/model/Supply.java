@@ -96,4 +96,10 @@ public abstract class Supply implements Discountable {
     public static int getTotalSupplyTypes() {
         return totalSupplyTypes;
     }
+
+    // Changes the supply counter. The next supply gets amount + 1 as its ID.
+    // Used while reading the text file, so the saved IDs do not change.
+    public static void setTotalSupplyTypes(int amount) {
+        totalSupplyTypes = amount;
+    }
 }

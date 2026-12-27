@@ -31,6 +31,16 @@ public class Customer {
         return customerId;
     }
 
+    // Returns the first name.
+    public String getFirstName() {
+        return firstName;
+    }
+
+    // Returns the last name.
+    public String getLastName() {
+        return lastName;
+    }
+
     // Returns "firstName lastName".
     // Note: if both names are empty, the result is a single space " ".
     public String getFullName() {
@@ -99,5 +109,11 @@ public class Customer {
     // Returns how many customers were created so far (including rejected ones).
     public static int getTotalCustomers() {
         return totalCustomers;
+    }
+
+    // Changes the customer counter. The next customer gets amount + 1 as its ID.
+    // Used while reading the text file, so the saved IDs do not change.
+    public static void setTotalCustomers(int amount) {
+        totalCustomers = amount;
     }
 }

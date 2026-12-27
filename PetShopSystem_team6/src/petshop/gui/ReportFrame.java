@@ -1,13 +1,16 @@
 package petshop.gui;
 
-import java.awt.BorderLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.border.EmptyBorder;
 
 import petshop.system.PetShopSystem;
 
@@ -16,28 +19,48 @@ public class ReportFrame extends JFrame {
 
     private PetShopSystem system;
 
-    private JComboBox<String> cbReport = new JComboBox<>(new String[] {
-        "Sales Report", "Dogs", "Cats", "Birds", "Money Summary", "Discounts"});
-    private JTextArea taOutput = new JTextArea(12, 60);
+    private JPanel contentPane;
+    private JComboBox<String> reportCMB;
+    private JTextArea outputTA;
 
-    // Builds the window: the form fields, the buttons and the text area,
-    // and connects every button to its method with a lambda.
+    // Creates the frame: the labels, the fields, the buttons and the text area.
     public ReportFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Reports");
+        setBounds(100, 100, 596, 341);
+        contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
-        JButton btnShow = new JButton("Show");
-        JPanel pnlTop = new JPanel();
-        pnlTop.add(cbReport);
-        pnlTop.add(btnShow);
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
 
-        taOutput.setEditable(false);
-        add(pnlTop, BorderLayout.NORTH);
-        add(new JScrollPane(taOutput), BorderLayout.CENTER);
+        JLabel lblReport = new JLabel();
+        lblReport.setText("Report:");
+        lblReport.setBounds(10, 14, 200, 14);
+        contentPane.add(lblReport);
 
-        btnShow.addActionListener(e -> showReport());
+        reportCMB = new JComboBox<String>(new String[] {"Sales Report", "Dogs", "Cats", "Birds",
+                "Money Summary", "Discounts"});
+        reportCMB.setBounds(210, 11, 170, 22);
+        contentPane.add(reportCMB);
 
-        pack();
+        JButton btnShow = new JButton();
+        btnShow.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                showReport();
+            }
+        });
+        btnShow.setText("Show");
+        btnShow.setBounds(10, 48, 95, 23);
+        contentPane.add(btnShow);
+
+        JScrollPane scrollPane = new JScrollPane();
+        scrollPane.setBounds(10, 101, 560, 190);
+        contentPane.add(scrollPane);
+
+        outputTA = new JTextArea();
+        outputTA.setEditable(false);
+        scrollPane.setViewportView(outputTA);
     }
 
     // Shows the report chosen in the combo box: the sales report, the pets of one
@@ -45,21 +68,21 @@ public class ReportFrame extends JFrame {
     // of discounted items.
     // Note: with no data the lists show [] and the money values show 0.0.
     private void showReport() {
-        String choice = cbReport.getSelectedItem().toString();
+        String choice = reportCMB.getSelectedItem().toString();
         if (choice.equals("Sales Report")) {
-            taOutput.setText(system.generateSalesReport().generate());
+            outputTA.setText(system.generateSalesReport().generate());
         } else if (choice.equals("Dogs")) {
-            taOutput.setText(system.getPetsBySpecies("Dog").toString());
+            outputTA.setText(system.getPetsBySpecies("Dog").toString());
         } else if (choice.equals("Cats")) {
-            taOutput.setText(system.getPetsBySpecies("Cat").toString());
+            outputTA.setText(system.getPetsBySpecies("Cat").toString());
         } else if (choice.equals("Birds")) {
-            taOutput.setText(system.getPetsBySpecies("Bird").toString());
+            outputTA.setText(system.getPetsBySpecies("Bird").toString());
         } else if (choice.equals("Money Summary")) {
-            taOutput.setText("Total Revenue= " + system.calculateTotalRevenue() + " TL\n"
+            outputTA.setText("Total Revenue= " + system.calculateTotalRevenue() + " TL\n"
                     + "Inventory Value= " + system.calculateInventoryValue() + " TL\n"
                     + "Monthly Care Cost= " + system.calculateTotalCareCost() + " TL");
         } else {
-            taOutput.setText("Items with discount= " + system.applyDiscounts());
+            outputTA.setText("Items with discount= " + system.applyDiscounts());
         }
     }
 }

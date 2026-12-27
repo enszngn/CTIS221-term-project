@@ -17,7 +17,7 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
     private String breed;
     private double adoptionFee;
     private boolean adopted;
-    private ArrayList<Vaccination> vaccinations = new ArrayList<>(); // has-a
+    private ArrayList<Vaccination> vaccinations = new ArrayList<Vaccination>(); // has-a
 
     // Creates a pet. The ID is the next value of totalPets. A new pet is not adopted.
     // The data is NOT checked here; PetShopSystem.addPet checks it.
@@ -98,15 +98,13 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
     // Note: a pet with no vaccinations is NOT fully vaccinated.
     // A vaccine due today counts as due.
     public boolean isFullyVaccinated() {
-        if (vaccinations.isEmpty()) {
-            return false;
-        }
-        for (Vaccination v : vaccinations) {
-            if (v.isDue()) {
-                return false;
+        boolean vaccinated = !vaccinations.isEmpty();
+        for (int i = 0; i < vaccinations.size() && vaccinated; i++) {
+            if (vaccinations.get(i).isDue()) {
+                vaccinated = false;
             }
         }
-        return true;
+        return vaccinated;
     }
 
     // Calculates the monthly care cost. Each subclass calculates it differently.

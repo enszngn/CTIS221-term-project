@@ -6,7 +6,7 @@ import java.util.ArrayList;
 public class Report<T> {
 
     private String title;
-    private ArrayList<T> items = new ArrayList<>();
+    private ArrayList<T> items = new ArrayList<T>();
 
     // Creates an empty report.
     public Report(String title) {

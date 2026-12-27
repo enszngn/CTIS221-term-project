@@ -55,10 +55,21 @@ public class Adoption {
         return adoptionFee;
     }
 
+    // Changes the fee. Used while reading the text file, so an old adoption keeps its fee.
+    public void setAdoptionFee(double adoptionFee) {
+        this.adoptionFee = adoptionFee;
+    }
+
     // Returns the adoption as one line of text.
     @Override
     public String toString() {
         return "Adoption ID= " + adoptionId + ", Date= " + adoptionDate + ", Customer= " + customer.getFullName()
                 + ", Pet= " + pet.getName() + " (" + pet.getSpecies() + "), Fee= " + adoptionFee + " TL";
+    }
+
+    // Changes the adoption counter. The next adoption gets amount + 1 as its ID.
+    // Used while reading the text file, so the saved IDs do not change.
+    public static void setCount(int amount) {
+        count = amount;
     }
 }

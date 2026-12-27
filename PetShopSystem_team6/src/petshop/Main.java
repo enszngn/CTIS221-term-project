@@ -7,7 +7,7 @@ import petshop.system.PetShopSystem;
 public class Main {
 
     // Creates an empty system and opens the main window.
-    // Note: the data is not saved; everything is lost when the program closes.
+    // Note: MainFrame reads the saved data from petshop.txt. New data is saved with the "Save File" button.
     public static void main(String[] args) {
         PetShopSystem system = new PetShopSystem();
         MainFrame frame = new MainFrame(system);

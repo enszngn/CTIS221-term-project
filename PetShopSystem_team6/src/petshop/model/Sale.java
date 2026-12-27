@@ -57,6 +57,16 @@ public class Sale {
         return saleDate;
     }
 
+    // Returns the price of one item in this sale (with the discount if there was one).
+    public double getUnitPrice() {
+        return unitPrice;
+    }
+
+    // Changes the unit price. Used while reading the text file, so an old sale keeps its price.
+    public void setUnitPrice(double unitPrice) {
+        this.unitPrice = unitPrice;
+    }
+
     // Returns unit price * quantity.
     public double calculateTotal() {
         return unitPrice * quantity;
@@ -67,5 +77,11 @@ public class Sale {
     public String toString() {
         return "Sale ID= " + saleId + ", Date= " + saleDate + ", Customer= " + customer.getFullName()
                 + ", Supply= " + supply.getName() + ", Quantity= " + quantity + ", Total= " + calculateTotal() + " TL";
+    }
+
+    // Changes the sale counter. The next sale gets amount + 1 as its ID.
+    // Used while reading the text file, so the saved IDs do not change.
+    public static void setCount(int amount) {
+        count = amount;
     }
 }

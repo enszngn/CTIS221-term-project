@@ -1,22 +1,24 @@
 package petshop.gui;
 
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.border.EmptyBorder;
 
+import petshop.event.PetShopEvent;
 import petshop.exception.InsufficientStockException;
 import petshop.exception.InvalidInputException;
+import petshop.interfaces.PetShopListener;
 import petshop.model.Sale;
-import petshop.model.Supply;
 import petshop.system.PetShopSystem;
 
 // Frame for selling supplies.
@@ -24,55 +26,99 @@ public class SaleFrame extends JFrame {
 
     private PetShopSystem system;
 
-    private JTextField tfCustomerId = new JTextField();
-    private JComboBox<String> cbSupplies = new JComboBox<>();
-    private JTextField tfQuantity = new JTextField();
-    private JTextArea taOutput = new JTextArea(10, 50);
+    private JPanel contentPane;
+    private JTextField txtCustomerId;
+    private JComboBox<String> suppliesCMB;
+    private JTextField txtQuantity;
+    private JLabel lblMsg;
+    private JTextArea outputTA;
 
-    // Builds the window: the form fields, the buttons and the text area,
-    // and connects every button to its method with a lambda.
-    // It also registers a lambda listener so the supply combo box is refilled after every event.
+    // Creates the frame: the labels, the fields, the buttons and the text area.
+    // It also registers a listener, so the combo box is filled again after every event.
     public SaleFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Sales");
+        setBounds(100, 100, 596, 399);
+        contentPane = new JPanel();
+        contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
-        JPanel pnlForm = new JPanel(new GridLayout(0, 2, 5, 5));
-        pnlForm.add(new JLabel("Customer ID:"));
-        pnlForm.add(tfCustomerId);
-        pnlForm.add(new JLabel("Supply:"));
-        pnlForm.add(cbSupplies);
-        pnlForm.add(new JLabel("Quantity:"));
-        pnlForm.add(tfQuantity);
+        setContentPane(contentPane);
+        contentPane.setLayout(null);
 
-        JButton btnSell = new JButton("Sell");
-        JButton btnDisplay = new JButton("Display Sales");
-        JPanel pnlButtons = new JPanel();
-        pnlButtons.add(btnSell);
-        pnlButtons.add(btnDisplay);
+        JLabel lblCustomerId = new JLabel();
+        lblCustomerId.setText("Customer ID:");
+        lblCustomerId.setBounds(10, 14, 200, 14);
+        contentPane.add(lblCustomerId);
 
-        taOutput.setEditable(false);
-        add(pnlForm, BorderLayout.NORTH);
-        add(new JScrollPane(taOutput), BorderLayout.CENTER);
-        add(pnlButtons, BorderLayout.SOUTH);
+        txtCustomerId = new JTextField();
+        txtCustomerId.setBounds(210, 11, 170, 22);
+        contentPane.add(txtCustomerId);
 
-        btnSell.addActionListener(e -> sell());
-        btnDisplay.addActionListener(e -> taOutput.setText(system.displaySales()));
+        JLabel lblSupplies = new JLabel();
+        lblSupplies.setText("Supply:");
+        lblSupplies.setBounds(10, 43, 200, 14);
+        contentPane.add(lblSupplies);
 
-        // listener as a lambda: when supplies change, the combo box is filled again
-        system.addListener(e -> fillComboBox());
+        suppliesCMB = new JComboBox<String>();
+        suppliesCMB.setBounds(210, 40, 170, 22);
+        contentPane.add(suppliesCMB);
+
+        JLabel lblQuantity = new JLabel();
+        lblQuantity.setText("Quantity:");
+        lblQuantity.setBounds(10, 72, 200, 14);
+        contentPane.add(lblQuantity);
+
+        txtQuantity = new JTextField();
+        txtQuantity.setBounds(210, 69, 170, 22);
+        contentPane.add(txtQuantity);
+
+        JButton btnSell = new JButton();
+        btnSell.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                sell();
+            }
+        });
+        btnSell.setText("Sell");
+        btnSell.setBounds(10, 106, 150, 23);
+        contentPane.add(btnSell);
+
+        JButton btnDisplay = new JButton();
+        btnDisplay.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                lblMsg.setText(null);
+                outputTA.setText(system.displaySales());
+            }
+        });
+        btnDisplay.setText("Display Sales");
+        btnDisplay.setBounds(168, 106, 150, 23);
+        contentPane.add(btnDisplay);
+
+        lblMsg = new JLabel("");
+        lblMsg.setBounds(10, 137, 560, 14);
+        contentPane.add(lblMsg);
+
+        JScrollPane scrollPane = new JScrollPane();
+        scrollPane.setBounds(10, 159, 560, 190);
+        contentPane.add(scrollPane);
+
+        outputTA = new JTextArea();
+        outputTA.setEditable(false);
+        scrollPane.setViewportView(outputTA);
+
+        // when data changes, the combo box is filled again
+        system.addListener(new PetShopListener() {
+            public void onPetShopEvent(PetShopEvent e) {
+                fillComboBox();
+            }
+        });
         fillComboBox();
-
-        pack();
     }
 
     // Fills the supply combo box with "ID-Name" items for every supply.
     // Note: it runs after every event, even events not about supplies.
     // The selected item goes back to the first one.
     private void fillComboBox() {
-        cbSupplies.removeAllItems();
-        for (Supply s : system.getAllSupplies()) {
-            cbSupplies.addItem(s.getSupplyId() + "-" + s.getName());
-        }
+        suppliesCMB.setModel(new DefaultComboBoxModel<String>(system.getSupplyNames()));
     }
 
     // Sells the selected supply to the customer in the Customer ID field.
@@ -82,20 +128,36 @@ public class SaleFrame extends JFrame {
     // negative, expired food), or there is not enough stock.
     // Note: supply names that contain "-" still work, because only the first part is used.
     private void sell() {
+        lblMsg.setText(null);
+        if (txtCustomerId.getText().isEmpty() || txtQuantity.getText().isEmpty()) {
+            lblMsg.setText("Please fill all of the fields");
+            return;
+        }
+        if (suppliesCMB.getSelectedItem() == null) {
+            lblMsg.setText("There is no supply to sell.");
+            return;
+        }
         try {
-            int customerId = Integer.parseInt(tfCustomerId.getText());
-            String selected = cbSupplies.getSelectedItem().toString();
+            int customerId = Integer.parseInt(txtCustomerId.getText());
+            String selected = suppliesCMB.getSelectedItem().toString();
             int supplyId = Integer.parseInt(selected.split("-")[0]); // "3-Cat Food" -> 3
-            int quantity = Integer.parseInt(tfQuantity.getText());
+            int quantity = Integer.parseInt(txtQuantity.getText());
 
             Sale sale = system.sellSupply(customerId, supplyId, quantity);
-            taOutput.setText("Sold: " + sale);
+            outputTA.setText("Sold: " + sale);
+            clear();
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "Please enter valid numbers.");
-        } catch (NullPointerException ex) {
-            JOptionPane.showMessageDialog(this, "There is no supply to sell.");
-        } catch (InvalidInputException | InsufficientStockException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage());
+            lblMsg.setText("Please enter valid numbers.");
+        } catch (InvalidInputException ex) {
+            lblMsg.setText(ex.getMessage());
+        } catch (InsufficientStockException ex) {
+            lblMsg.setText(ex.getMessage());
         }
+    }
+
+    // Clears the text fields.
+    private void clear() {
+        txtCustomerId.setText(null);
+        txtQuantity.setText(null);
     }
 }
