@@ -1,0 +1,8 @@
+petshop
+petshop.comparator
+petshop.event
+petshop.gui
+petshop.interfaces
+petshop.model
+petshop.system
+petshop.util
