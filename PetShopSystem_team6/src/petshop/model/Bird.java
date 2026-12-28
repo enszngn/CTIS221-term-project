@@ -92,6 +92,8 @@ public class Bird extends Pet {
      */
     @Override
     public String toString() {
-        return super.toString() + ", Can Fly= " + canFly + ", Can Talk= " + canTalk;
+        return super.toString()
+                + "\nCan Fly= " + canFly
+                + "\nCan Talk= " + canTalk;
     }
 }

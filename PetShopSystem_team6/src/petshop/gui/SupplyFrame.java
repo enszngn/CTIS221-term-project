@@ -14,6 +14,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.DefaultCaret;
 
 import petshop.comparator.SupplyPriceComparator;
 import petshop.model.Food;
@@ -257,6 +258,8 @@ public class SupplyFrame extends JFrame {
 
         outputTA = new JTextArea();
         outputTA.setEditable(false);
+        // keeps the view at the top when a long text is shown
+        ((DefaultCaret) outputTA.getCaret()).setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
         scrollPane.setViewportView(outputTA);
 
         categoryCMB.addActionListener(new ActionListener() {
@@ -318,7 +321,7 @@ public class SupplyFrame extends JFrame {
             }
 
             system.addSupply(supply);
-            outputTA.setText("Added: " + supply);
+            outputTA.setText("Added:\n" + supply);
             clear();
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
@@ -372,7 +375,7 @@ public class SupplyFrame extends JFrame {
             int id = Integer.parseInt(txtId.getText());
             int amount = Integer.parseInt(txtAmount.getText());
             system.restockSupply(id, amount);
-            outputTA.setText("Restocked: " + system.searchSupply(id));
+            outputTA.setText("Restocked:\n" + system.searchSupply(id));
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
         } catch (IllegalArgumentException ex) {
@@ -387,7 +390,7 @@ public class SupplyFrame extends JFrame {
         lblMsg.setText(null);
         try {
             int limit = Integer.parseInt(txtAmount.getText());
-            outputTA.setText(system.getLowStockSupplies(limit).toString());
+            outputTA.setText(system.listToText(system.getLowStockSupplies(limit)));
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter a valid amount.");
         }
@@ -398,7 +401,7 @@ public class SupplyFrame extends JFrame {
      */
     private void sortByPrice() {
         lblMsg.setText(null);
-        outputTA.setText(system.getSortedSupplies(new SupplyPriceComparator()).toString());
+        outputTA.setText(system.listToText(system.getSortedSupplies(new SupplyPriceComparator())));
     }
 
     /**

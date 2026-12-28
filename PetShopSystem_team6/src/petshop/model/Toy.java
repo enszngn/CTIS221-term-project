@@ -72,6 +72,8 @@ public class Toy extends Supply {
      */
     @Override
     public String toString() {
-        return super.toString() + ", Material= " + material + ", For= " + recommendedAnimalType;
+        return super.toString()
+                + "\nMaterial= " + material
+                + "\nFor= " + recommendedAnimalType;
     }
 }

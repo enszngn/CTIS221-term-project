@@ -106,8 +106,11 @@ public class Adoption {
      */
     @Override
     public String toString() {
-        return "Adoption ID= " + adoptionId + ", Date= " + adoptionDate + ", Customer= " + customer.getFullName()
-                + ", Pet= " + pet.getName() + " (" + pet.getSpecies() + "), Fee= " + adoptionFee + " TL";
+        return "Adoption ID= " + adoptionId
+                + "\nDate= " + adoptionDate
+                + "\nCustomer= " + customer.getFullName()
+                + "\nPet= " + pet.getName() + " (" + pet.getSpecies() + ")"
+                + "\nFee= " + adoptionFee + " TL";
     }
 
     /**

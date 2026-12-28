@@ -95,6 +95,8 @@ public class Cat extends Pet {
      */
     @Override
     public String toString() {
-        return super.toString() + ", Hair= " + hairLength + " cm, Neutered= " + neutered;
+        return super.toString()
+                + "\nHair= " + hairLength + " cm"
+                + "\nNeutered= " + neutered;
     }
 }

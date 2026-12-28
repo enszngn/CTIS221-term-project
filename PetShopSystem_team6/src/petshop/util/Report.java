@@ -60,7 +60,7 @@ public class Report<T> {
     public String generate() {
         String result = "=== " + title + " ===\n";
         for (T item : items) {
-            result += item + "\n";
+            result += item + "\n\n";
         }
         result += "Total items: " + getCount();
         return result;

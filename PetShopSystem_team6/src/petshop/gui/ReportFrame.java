@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.DefaultCaret;
 
 import petshop.system.PetShopSystem;
 
@@ -74,6 +75,8 @@ public class ReportFrame extends JFrame {
 
         outputTA = new JTextArea();
         outputTA.setEditable(false);
+        // keeps the view at the top when a long text is shown
+        ((DefaultCaret) outputTA.getCaret()).setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
         scrollPane.setViewportView(outputTA);
     }
 
@@ -85,11 +88,11 @@ public class ReportFrame extends JFrame {
         if (choice.equals("Sales Report")) {
             outputTA.setText(system.generateSalesReport().generate());
         } else if (choice.equals("Dogs")) {
-            outputTA.setText(system.getPetsBySpecies("Dog").toString());
+            outputTA.setText(system.listToText(system.getPetsBySpecies("Dog")));
         } else if (choice.equals("Cats")) {
-            outputTA.setText(system.getPetsBySpecies("Cat").toString());
+            outputTA.setText(system.listToText(system.getPetsBySpecies("Cat")));
         } else if (choice.equals("Birds")) {
-            outputTA.setText(system.getPetsBySpecies("Bird").toString());
+            outputTA.setText(system.listToText(system.getPetsBySpecies("Bird")));
         } else if (choice.equals("Money Summary")) {
             outputTA.setText("Total Revenue= " + system.calculateTotalRevenue() + " TL\n"
                     + "Inventory Value= " + system.calculateInventoryValue() + " TL\n"

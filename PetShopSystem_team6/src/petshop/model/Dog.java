@@ -92,6 +92,8 @@ public class Dog extends Pet {
      */
     @Override
     public String toString() {
-        return super.toString() + ", Trained= " + trained + ", Walk= " + dailyWalkMinutes + " min";
+        return super.toString()
+                + "\nTrained= " + trained
+                + "\nWalk= " + dailyWalkMinutes + " min";
     }
 }

@@ -11,6 +11,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.DefaultCaret;
 
 import petshop.model.Customer;
 import petshop.system.PetShopSystem;
@@ -163,6 +164,8 @@ public class CustomerFrame extends JFrame {
 
         outputTA = new JTextArea();
         outputTA.setEditable(false);
+        // keeps the view at the top when a long text is shown
+        ((DefaultCaret) outputTA.getCaret()).setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
         scrollPane.setViewportView(outputTA);
     }
 
@@ -178,7 +181,7 @@ public class CustomerFrame extends JFrame {
         try {
             Customer c = new Customer(txtFirstName.getText(), txtLastName.getText(), txtPhone.getText(), txtEmail.getText());
             if (system.addCustomer(c)) {
-                outputTA.setText("Added: " + c);
+                outputTA.setText("Added:\n" + c);
                 clear();
             } else {
                 lblMsg.setText("This e-mail is already registered.");

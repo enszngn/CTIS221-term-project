@@ -14,6 +14,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.DefaultCaret;
 
 import petshop.comparator.PetAgeComparator;
 import petshop.comparator.PetFeeComparator;
@@ -294,6 +295,8 @@ public class PetFrame extends JFrame {
 
         outputTA = new JTextArea();
         outputTA.setEditable(false);
+        // keeps the view at the top when a long text is shown
+        ((DefaultCaret) outputTA.getCaret()).setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
         scrollPane.setViewportView(outputTA);
 
         speciesCMB.addActionListener(new ActionListener() {
@@ -351,7 +354,7 @@ public class PetFrame extends JFrame {
             }
 
             if (system.addPet(pet)) {
-                outputTA.setText("Added: " + pet);
+                outputTA.setText("Added:\n" + pet);
                 clear();
             } else {
                 lblMsg.setText("Shop is full!");
@@ -388,9 +391,9 @@ public class PetFrame extends JFrame {
         try {
             int id = Integer.parseInt(txtId.getText());
             Pet pet = system.searchPet(id);
-            outputTA.setText(pet + "\nCare Cost= " + pet.calculateCareCost() + " TL\nVaccinations= " + pet.getVaccinations());
+            outputTA.setText(pet + "\nCare Cost= " + pet.calculateCareCost() + " TL\n\nVaccinations:\n" + system.listToText(pet.getVaccinations()));
         } catch (NumberFormatException ex) {
-            outputTA.setText(system.searchPetsByName(txtName.getText()).toString());
+            outputTA.setText(system.listToText(system.searchPetsByName(txtName.getText())));
         } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
@@ -403,11 +406,11 @@ public class PetFrame extends JFrame {
         lblMsg.setText(null);
         String choice = sortCMB.getSelectedItem().toString();
         if (choice.equals("Age")) {
-            outputTA.setText(system.getSortedPets(new PetAgeComparator()).toString());
+            outputTA.setText(system.listToText(system.getSortedPets(new PetAgeComparator())));
         } else if (choice.equals("Fee")) {
-            outputTA.setText(system.getSortedPets(new PetFeeComparator()).toString());
+            outputTA.setText(system.listToText(system.getSortedPets(new PetFeeComparator())));
         } else {
-            outputTA.setText(system.getSortedPets(null).toString());
+            outputTA.setText(system.listToText(system.getSortedPets(null)));
         }
     }
 
@@ -425,7 +428,7 @@ public class PetFrame extends JFrame {
             LocalDate.parse(txtDateGiven.getText());
             LocalDate.parse(txtNextDue.getText());
             system.addVaccination(id, new Vaccination(txtVaccine.getText(), txtDateGiven.getText(), txtNextDue.getText()));
-            outputTA.setText("Vaccine added: " + system.searchPet(id));
+            outputTA.setText("Vaccine added:\n" + system.searchPet(id));
             clear();
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter a valid ID.");

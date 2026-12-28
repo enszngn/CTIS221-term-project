@@ -363,7 +363,8 @@ public class PetShopSystem {
         Sale sale = new Sale(c, s, quantity, LocalDate.now().toString());
         sales.add(sale);
         c.addLoyaltyPoints((int) (sale.calculateTotal() / 10));
-        fireEvent(new PetShopEvent(EventType.SALE_COMPLETED, sale, sale.toString()));
+        fireEvent(new PetShopEvent(EventType.SALE_COMPLETED, sale,
+                "Sale completed: " + s.getName() + " x " + quantity));
         return sale;
     }
 
@@ -389,7 +390,7 @@ public class PetShopSystem {
         p.setAdopted(true);
         Adoption a = new Adoption(p, c, LocalDate.now().toString());
         adoptions.add(a);
-        fireEvent(new PetShopEvent(EventType.PET_ADOPTED, a, a.toString()));
+        fireEvent(new PetShopEvent(EventType.PET_ADOPTED, a, "Pet adopted: " + p.getName()));
         return a;
     }
 
@@ -575,6 +576,24 @@ public class PetShopSystem {
     }
 
     /**
+     * Converts a list to text. There is an empty line between the items.
+     *
+     * @param <T> the type of the items
+     * @param list the list to convert
+     * @return the text, or a message if the list is empty
+     */
+    public <T> String listToText(List<T> list) {
+        if (list.isEmpty()) {
+            return "No records found.";
+        }
+        String result = "";
+        for (T item : list) {
+            result += item + "\n\n";
+        }
+        return result;
+    }
+
+    /**
      * Generate sales report.
      *
      * @return the report
@@ -597,7 +616,7 @@ public class PetShopSystem {
         Collections.sort(sorted);
         String result = "";
         for (Pet p : sorted) {
-            result += p + "\n";
+            result += p + "\n\n";
         }
         return result;
     }
@@ -610,7 +629,7 @@ public class PetShopSystem {
     public String displaySupplies() {
         String result = "";
         for (Supply s : supplies.values()) {
-            result += s + "\n";
+            result += s + "\n\n";
         }
         return result;
     }
@@ -623,7 +642,7 @@ public class PetShopSystem {
     public String displayCustomers() {
         String result = "";
         for (Customer c : customers) {
-            result += c + "\n";
+            result += c + "\n\n";
         }
         return result;
     }
@@ -636,7 +655,7 @@ public class PetShopSystem {
     public String displaySales() {
         String result = "";
         for (Sale s : sales) {
-            result += s + "\n";
+            result += s + "\n\n";
         }
         return result;
     }
@@ -649,7 +668,7 @@ public class PetShopSystem {
     public String displayAdoptions() {
         String result = "";
         for (Adoption a : adoptions) {
-            result += a + "\n";
+            result += a + "\n\n";
         }
         return result;
     }

@@ -129,8 +129,12 @@ public class Sale {
      */
     @Override
     public String toString() {
-        return "Sale ID= " + saleId + ", Date= " + saleDate + ", Customer= " + customer.getFullName()
-                + ", Supply= " + supply.getName() + ", Quantity= " + quantity + ", Total= " + calculateTotal() + " TL";
+        return "Sale ID= " + saleId
+                + "\nDate= " + saleDate
+                + "\nCustomer= " + customer.getFullName()
+                + "\nSupply= " + supply.getName()
+                + "\nQuantity= " + quantity
+                + "\nTotal= " + calculateTotal() + " TL";
     }
 
     /**

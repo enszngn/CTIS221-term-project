@@ -13,6 +13,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.DefaultCaret;
 
 import petshop.event.PetShopEvent;
 import petshop.interfaces.PetShopListener;
@@ -121,6 +122,8 @@ public class SaleFrame extends JFrame {
 
         outputTA = new JTextArea();
         outputTA.setEditable(false);
+        // keeps the view at the top when a long text is shown
+        ((DefaultCaret) outputTA.getCaret()).setUpdatePolicy(DefaultCaret.NEVER_UPDATE);
         scrollPane.setViewportView(outputTA);
 
         system.addListener(new PetShopListener() {
@@ -159,7 +162,7 @@ public class SaleFrame extends JFrame {
             int quantity = Integer.parseInt(txtQuantity.getText());
 
             Sale sale = system.sellSupply(customerId, supplyId, quantity);
-            outputTA.setText("Sold: " + sale);
+            outputTA.setText("Sold:\n" + sale);
             clear();
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");

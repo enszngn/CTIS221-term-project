@@ -97,6 +97,9 @@ public class Food extends Supply {
      */
     @Override
     public String toString() {
-        return super.toString() + ", Weight= " + weight + " kg, Expires= " + expirationDate + ", For= " + targetAnimalType;
+        return super.toString()
+                + "\nWeight= " + weight + " kg"
+                + "\nExpires= " + expirationDate
+                + "\nFor= " + targetAnimalType;
     }
 }

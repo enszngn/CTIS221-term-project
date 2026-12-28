@@ -137,8 +137,11 @@ public abstract class Supply implements Discountable {
      */
     @Override
     public String toString() {
-        return "ID= " + supplyId + ", Name= " + name + ", Category= " + getCategory()
-                + ", Price= " + price + " TL, Stock= " + stock;
+        return "ID= " + supplyId
+                + "\nName= " + name
+                + "\nCategory= " + getCategory()
+                + "\nPrice= " + price + " TL"
+                + "\nStock= " + stock;
     }
 
     /**

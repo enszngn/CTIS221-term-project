@@ -72,6 +72,8 @@ public class Litter extends Supply {
      */
     @Override
     public String toString() {
-        return super.toString() + ", Weight= " + weight + " kg, Material= " + materialType;
+        return super.toString()
+                + "\nWeight= " + weight + " kg"
+                + "\nMaterial= " + materialType;
     }
 }

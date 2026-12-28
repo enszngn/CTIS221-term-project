@@ -166,8 +166,11 @@ public class Customer {
      */
     @Override
     public String toString() {
-        return "ID= " + customerId + ", Name= " + getFullName() + ", Phone= " + phoneNumber
-                + ", E-mail= " + email + ", Points= " + loyaltyPoints;
+        return "ID= " + customerId
+                + "\nName= " + getFullName()
+                + "\nPhone= " + phoneNumber
+                + "\nE-mail= " + email
+                + "\nPoints= " + loyaltyPoints;
     }
 
     /**

@@ -227,9 +227,15 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
      */
     @Override
     public String toString() {
-        return "ID= " + petId + ", Name= " + name + ", Species= " + getSpecies() + ", Breed= " + breed
-                + ", Age= " + age + ", Gender= " + gender + ", Fee= " + adoptionFee + " TL"
-                + ", Adopted= " + adopted + ", Vaccinated= " + isFullyVaccinated();
+        return "ID= " + petId
+                + "\nName= " + name
+                + "\nSpecies= " + getSpecies()
+                + "\nBreed= " + breed
+                + "\nAge= " + age
+                + "\nGender= " + gender
+                + "\nFee= " + adoptionFee + " TL"
+                + "\nAdopted= " + adopted
+                + "\nVaccinated= " + isFullyVaccinated();
     }
 
     /**

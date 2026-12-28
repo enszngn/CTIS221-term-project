@@ -73,6 +73,8 @@ public class Vaccination {
      */
     @Override
     public String toString() {
-        return vaccineName + " (given: " + dateGiven + ", next: " + nextDueDate + ")";
+        return "Vaccine= " + vaccineName
+                + "\nGiven= " + dateGiven
+                + "\nNext Due= " + nextDueDate;
     }
 }
