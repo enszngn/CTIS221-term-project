@@ -11,12 +11,24 @@ import petshop.model.Sale;
 import petshop.model.Supply;
 import petshop.model.Toy;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class PetShopSystemTest.
+ */
 class PetShopSystemTest {
 
+    /** The system. */
     private PetShopSystem system;
+    
+    /** The customer. */
     private Customer customer;
+    
+    /** The toy. */
     private Supply toy;
 
+    /**
+     * Sets the up.
+     */
     @BeforeEach
     void setUp() {
         system = new PetShopSystem();
@@ -26,6 +38,9 @@ class PetShopSystemTest {
         system.addSupply(toy);
     }
 
+    /**
+     * Sell supply with valid input.
+     */
     @Test
     void sellSupplyWithValidInput() {
         Sale sale = system.sellSupply(customer.getCustomerId(), toy.getSupplyId(), 4);
@@ -35,6 +50,9 @@ class PetShopSystemTest {
         assertEquals(20, customer.getLoyaltyPoints());
     }
 
+    /**
+     * Sell supply with invalid input.
+     */
     @Test
     void sellSupplyWithInvalidInput() {
         int customerId = customer.getCustomerId();

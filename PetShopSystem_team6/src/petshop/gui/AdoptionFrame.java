@@ -19,16 +19,35 @@ import petshop.interfaces.PetShopListener;
 import petshop.model.Adoption;
 import petshop.system.PetShopSystem;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class AdoptionFrame.
+ */
 public class AdoptionFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The txt customer id. */
     private JTextField txtCustomerId;
+    
+    /** The pets CMB. */
     private JComboBox<String> petsCMB;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
+    /**
+     * Instantiates a new adoption frame.
+     *
+     * @param system the system
+     */
     public AdoptionFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Adoptions");
@@ -101,10 +120,16 @@ public class AdoptionFrame extends JFrame {
         fillComboBox();
     }
 
+    /**
+     * Fill combo box.
+     */
     private void fillComboBox() {
         petsCMB.setModel(new DefaultComboBoxModel<String>(system.getAvailablePetNames()));
     }
 
+    /**
+     * Adopt.
+     */
     private void adopt() {
         lblMsg.setText(null);
         if (txtCustomerId.getText().isEmpty()) {
@@ -132,6 +157,9 @@ public class AdoptionFrame extends JFrame {
         }
     }
 
+    /**
+     * Clear.
+     */
     private void clear() {
         txtCustomerId.setText(null);
     }

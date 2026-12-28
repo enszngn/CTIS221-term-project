@@ -15,19 +15,44 @@ import javax.swing.border.EmptyBorder;
 import petshop.model.Customer;
 import petshop.system.PetShopSystem;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class CustomerFrame.
+ */
 public class CustomerFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The txt first name. */
     private JTextField txtFirstName;
+    
+    /** The txt last name. */
     private JTextField txtLastName;
+    
+    /** The txt phone. */
     private JTextField txtPhone;
+    
+    /** The txt email. */
     private JTextField txtEmail;
+    
+    /** The txt id. */
     private JTextField txtId;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
+    /**
+     * Instantiates a new customer frame.
+     *
+     * @param system the system
+     */
     public CustomerFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Customers");
@@ -141,6 +166,9 @@ public class CustomerFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
     }
 
+    /**
+     * Adds the customer.
+     */
     private void addCustomer() {
         lblMsg.setText(null);
         if (txtFirstName.getText().isEmpty() || txtLastName.getText().isEmpty() || txtPhone.getText().isEmpty() || txtEmail.getText().isEmpty()) {
@@ -160,6 +188,9 @@ public class CustomerFrame extends JFrame {
         }
     }
 
+    /**
+     * Delete customer.
+     */
     private void deleteCustomer() {
         lblMsg.setText(null);
         try {
@@ -174,6 +205,9 @@ public class CustomerFrame extends JFrame {
         }
     }
 
+    /**
+     * Search customer.
+     */
     private void searchCustomer() {
         lblMsg.setText(null);
         try {
@@ -188,6 +222,9 @@ public class CustomerFrame extends JFrame {
         }
     }
 
+    /**
+     * Clear.
+     */
     private void clear() {
         txtFirstName.setText(null);
         txtLastName.setText(null);

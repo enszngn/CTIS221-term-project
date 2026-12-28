@@ -19,17 +19,38 @@ import petshop.interfaces.PetShopListener;
 import petshop.model.Sale;
 import petshop.system.PetShopSystem;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class SaleFrame.
+ */
 public class SaleFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The txt customer id. */
     private JTextField txtCustomerId;
+    
+    /** The supplies CMB. */
     private JComboBox<String> suppliesCMB;
+    
+    /** The txt quantity. */
     private JTextField txtQuantity;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
+    /**
+     * Instantiates a new sale frame.
+     *
+     * @param system the system
+     */
     public SaleFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Sales");
@@ -111,10 +132,16 @@ public class SaleFrame extends JFrame {
         fillComboBox();
     }
 
+    /**
+     * Fill combo box.
+     */
     private void fillComboBox() {
         suppliesCMB.setModel(new DefaultComboBoxModel<String>(system.getSupplyNames()));
     }
 
+    /**
+     * Sell.
+     */
     private void sell() {
         lblMsg.setText(null);
         if (txtCustomerId.getText().isEmpty() || txtQuantity.getText().isEmpty()) {
@@ -143,6 +170,9 @@ public class SaleFrame extends JFrame {
         }
     }
 
+    /**
+     * Clear.
+     */
     private void clear() {
         txtCustomerId.setText(null);
         txtQuantity.setText(null);

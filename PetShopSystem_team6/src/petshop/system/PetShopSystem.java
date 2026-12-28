@@ -31,39 +31,83 @@ import petshop.model.Toy;
 import petshop.model.Vaccination;
 import petshop.util.Report;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class PetShopSystem.
+ */
 public class PetShopSystem {
 
+    /** The Constant MAX_CAPACITY. */
     private static final int MAX_CAPACITY = 100;
 
+    /** The pets. */
     private ArrayList<Pet> pets = new ArrayList<Pet>();
+    
+    /** The customers. */
     private HashSet<Customer> customers = new HashSet<Customer>();
+    
+    /** The supplies. */
     private HashMap<Integer, Supply> supplies = new HashMap<Integer, Supply>();
+    
+    /** The sales. */
     private ArrayList<Sale> sales = new ArrayList<Sale>();
+    
+    /** The adoptions. */
     private ArrayList<Adoption> adoptions = new ArrayList<Adoption>();
 
+    /** The removed pets. */
     private ArrayList<Pet> removedPets = new ArrayList<Pet>();
+    
+    /** The removed customers. */
     private ArrayList<Customer> removedCustomers = new ArrayList<Customer>();
+    
+    /** The removed supplies. */
     private ArrayList<Supply> removedSupplies = new ArrayList<Supply>();
 
+    /** The listeners. */
     private ArrayList<PetShopListener> listeners = new ArrayList<PetShopListener>();
 
+    /**
+     * Instantiates a new pet shop system.
+     */
     public PetShopSystem() {
     }
 
+    /**
+     * Adds the listener.
+     *
+     * @param l the l
+     */
     public void addListener(PetShopListener l) {
         listeners.add(l);
     }
 
+    /**
+     * Removes the listener.
+     *
+     * @param l the l
+     */
     public void removeListener(PetShopListener l) {
         listeners.remove(l);
     }
 
+    /**
+     * Fire event.
+     *
+     * @param e the e
+     */
     private void fireEvent(PetShopEvent e) {
         for (PetShopListener l : listeners) {
             l.onPetShopEvent(e);
         }
     }
 
+    /**
+     * Adds the pet.
+     *
+     * @param pet the pet
+     * @return true, if successful
+     */
     public boolean addPet(Pet pet) {
         if (pet.getName().trim().isEmpty() || pet.getBreed().trim().isEmpty()) {
             throw new IllegalArgumentException("Name and breed cannot be empty.");
@@ -79,6 +123,12 @@ public class PetShopSystem {
         return true;
     }
 
+    /**
+     * Adds the supply.
+     *
+     * @param supply the supply
+     * @return true, if successful
+     */
     public boolean addSupply(Supply supply) {
         if (supply.getName().trim().isEmpty()) {
             throw new IllegalArgumentException("Name cannot be empty.");
@@ -91,6 +141,12 @@ public class PetShopSystem {
         return true;
     }
 
+    /**
+     * Adds the customer.
+     *
+     * @param customer the customer
+     * @return true, if successful
+     */
     public boolean addCustomer(Customer customer) {
         if (customer.getFullName().trim().isEmpty() || customer.getPhoneNumber().trim().isEmpty()) {
             throw new IllegalArgumentException("Name and phone cannot be empty.");
@@ -105,6 +161,12 @@ public class PetShopSystem {
         return true;
     }
 
+    /**
+     * Removes the pet.
+     *
+     * @param id the id
+     * @return true, if successful
+     */
     public boolean removePet(int id) {
         Pet removed = null;
         boolean found = false;
@@ -123,6 +185,12 @@ public class PetShopSystem {
         return found;
     }
 
+    /**
+     * Removes the supply.
+     *
+     * @param id the id
+     * @return true, if successful
+     */
     public boolean removeSupply(int id) {
         Supply removed = supplies.remove(id);
         if (removed == null) {
@@ -141,6 +209,12 @@ public class PetShopSystem {
         return true;
     }
 
+    /**
+     * Removes the customer.
+     *
+     * @param id the id
+     * @return true, if successful
+     */
     public boolean removeCustomer(int id) {
         Customer c = searchCustomer(id);
         if (c == null) {
@@ -165,6 +239,12 @@ public class PetShopSystem {
         return true;
     }
 
+    /**
+     * Restock supply.
+     *
+     * @param id the id
+     * @param amount the amount
+     */
     public void restockSupply(int id, int amount) {
         Supply s = searchSupply(id);
         if (s == null) {
@@ -177,12 +257,24 @@ public class PetShopSystem {
         fireEvent(new PetShopEvent(EventType.STOCK_UPDATED, s, s.getName() + " new stock: " + s.getStock()));
     }
 
+    /**
+     * Adds the vaccination.
+     *
+     * @param petId the pet id
+     * @param v the v
+     */
     public void addVaccination(int petId, Vaccination v) {
         Pet p = searchPet(petId);
         p.addVaccination(v);
         fireEvent(new PetShopEvent(EventType.PET_UPDATED, p, "Vaccine added: " + p.getName()));
     }
 
+    /**
+     * Search pet.
+     *
+     * @param id the id
+     * @return the pet
+     */
     public Pet searchPet(int id) {
         Pet foundPet = null;
         boolean found = false;
@@ -198,10 +290,22 @@ public class PetShopSystem {
         return foundPet;
     }
 
+    /**
+     * Search supply.
+     *
+     * @param id the id
+     * @return the supply
+     */
     public Supply searchSupply(int id) {
         return supplies.get(id);
     }
 
+    /**
+     * Search customer.
+     *
+     * @param id the id
+     * @return the customer
+     */
     public Customer searchCustomer(int id) {
         Customer foundCustomer = null;
         for (Customer c : customers) {
@@ -212,6 +316,12 @@ public class PetShopSystem {
         return foundCustomer;
     }
 
+    /**
+     * Search pets by name.
+     *
+     * @param name the name
+     * @return the array list
+     */
     public ArrayList<Pet> searchPetsByName(String name) {
         ArrayList<Pet> result = new ArrayList<Pet>();
         for (Pet p : pets) {
@@ -222,6 +332,14 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Sell supply.
+     *
+     * @param customerId the customer id
+     * @param supplyId the supply id
+     * @param quantity the quantity
+     * @return the sale
+     */
     public Sale sellSupply(int customerId, int supplyId, int quantity) {
         Customer c = searchCustomer(customerId);
         Supply s = searchSupply(supplyId);
@@ -246,6 +364,13 @@ public class PetShopSystem {
         return sale;
     }
 
+    /**
+     * Adopt pet.
+     *
+     * @param customerId the customer id
+     * @param petId the pet id
+     * @return the adoption
+     */
     public Adoption adoptPet(int customerId, int petId) {
         Customer c = searchCustomer(customerId);
         if (c == null) {
@@ -263,6 +388,11 @@ public class PetShopSystem {
         return a;
     }
 
+    /**
+     * Apply discounts.
+     *
+     * @return the int
+     */
     public int applyDiscounts() {
         ArrayList<Discountable> items = new ArrayList<Discountable>();
         items.addAll(getAvailablePets());
@@ -277,6 +407,11 @@ public class PetShopSystem {
         return count;
     }
 
+    /**
+     * Calculate inventory value.
+     *
+     * @return the double
+     */
     public double calculateInventoryValue() {
         double total = 0;
         for (Supply s : supplies.values()) {
@@ -285,6 +420,11 @@ public class PetShopSystem {
         return total;
     }
 
+    /**
+     * Calculate total revenue.
+     *
+     * @return the double
+     */
     public double calculateTotalRevenue() {
         double total = 0;
         for (Sale s : sales) {
@@ -296,6 +436,11 @@ public class PetShopSystem {
         return total;
     }
 
+    /**
+     * Calculate total care cost.
+     *
+     * @return the double
+     */
     public double calculateTotalCareCost() {
         double total = 0;
         for (Pet p : getAvailablePets()) {
@@ -304,14 +449,30 @@ public class PetShopSystem {
         return total;
     }
 
+    /**
+     * Gets the available pets.
+     *
+     * @return the available pets
+     */
     public ArrayList<Pet> getAvailablePets() {
         return filter(pets, p -> !p.isAdopted());
     }
 
+    /**
+     * Gets the all supplies.
+     *
+     * @return the all supplies
+     */
     public ArrayList<Supply> getAllSupplies() {
         return new ArrayList<Supply>(supplies.values());
     }
 
+    /**
+     * Gets the pets by species.
+     *
+     * @param species the species
+     * @return the pets by species
+     */
     public ArrayList<Pet> getPetsBySpecies(String species) {
         ArrayList<Pet> result = new ArrayList<Pet>();
         for (Pet p : pets) {
@@ -322,6 +483,12 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Gets the low stock supplies.
+     *
+     * @param threshold the threshold
+     * @return the low stock supplies
+     */
     public ArrayList<Supply> getLowStockSupplies(int threshold) {
         ArrayList<Supply> result = new ArrayList<Supply>();
         for (Supply s : supplies.values()) {
@@ -332,18 +499,35 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Gets the sorted pets.
+     *
+     * @param c the c
+     * @return the sorted pets
+     */
     public ArrayList<Pet> getSortedPets(Comparator<Pet> c) {
         ArrayList<Pet> sorted = new ArrayList<Pet>(pets);
         sorted.sort(c);
         return sorted;
     }
 
+    /**
+     * Gets the sorted supplies.
+     *
+     * @param c the c
+     * @return the sorted supplies
+     */
     public ArrayList<Supply> getSortedSupplies(Comparator<Supply> c) {
         ArrayList<Supply> sorted = getAllSupplies();
         sorted.sort(c);
         return sorted;
     }
 
+    /**
+     * Gets the available pet names.
+     *
+     * @return the available pet names
+     */
     public String[] getAvailablePetNames() {
         ArrayList<Pet> available = getAvailablePets();
         String[] output = new String[available.size()];
@@ -353,6 +537,11 @@ public class PetShopSystem {
         return output;
     }
 
+    /**
+     * Gets the supply names.
+     *
+     * @return the supply names
+     */
     public String[] getSupplyNames() {
         ArrayList<Supply> all = getAllSupplies();
         String[] output = new String[all.size()];
@@ -362,6 +551,14 @@ public class PetShopSystem {
         return output;
     }
 
+    /**
+     * Filter.
+     *
+     * @param <T> the generic type
+     * @param list the list
+     * @param condition the condition
+     * @return the array list
+     */
     public <T> ArrayList<T> filter(List<T> list, Predicate<T> condition) {
         ArrayList<T> result = new ArrayList<T>();
         for (T item : list) {
@@ -372,6 +569,11 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Generate sales report.
+     *
+     * @return the report
+     */
     public Report<Sale> generateSalesReport() {
         Report<Sale> report = new Report<Sale>("Sales Report");
         for (Sale s : sales) {
@@ -380,6 +582,11 @@ public class PetShopSystem {
         return report;
     }
 
+    /**
+     * Display pets.
+     *
+     * @return the string
+     */
     public String displayPets() {
         ArrayList<Pet> sorted = new ArrayList<Pet>(pets);
         Collections.sort(sorted);
@@ -390,6 +597,11 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Display supplies.
+     *
+     * @return the string
+     */
     public String displaySupplies() {
         String result = "";
         for (Supply s : supplies.values()) {
@@ -398,6 +610,11 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Display customers.
+     *
+     * @return the string
+     */
     public String displayCustomers() {
         String result = "";
         for (Customer c : customers) {
@@ -406,6 +623,11 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Display sales.
+     *
+     * @return the string
+     */
     public String displaySales() {
         String result = "";
         for (Sale s : sales) {
@@ -414,6 +636,11 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Display adoptions.
+     *
+     * @return the string
+     */
     public String displayAdoptions() {
         String result = "";
         for (Adoption a : adoptions) {
@@ -422,6 +649,12 @@ public class PetShopSystem {
         return result;
     }
 
+    /**
+     * Save txt.
+     *
+     * @param fileName the file name
+     * @throws FileNotFoundException the file not found exception
+     */
     public void saveTxt(String fileName) throws FileNotFoundException {
         PrintWriter writer;
         try {
@@ -459,6 +692,12 @@ public class PetShopSystem {
         writer.close();
     }
 
+    /**
+     * Read txt.
+     *
+     * @param fileName the file name
+     * @throws FileNotFoundException the file not found exception
+     */
     public void readTxt(String fileName) throws FileNotFoundException {
         File file = new File(fileName);
         Scanner scanner;
@@ -500,11 +739,25 @@ public class PetShopSystem {
         fireEvent(new PetShopEvent(EventType.DATA_LOADED, this, "File is read: " + fileName));
     }
 
+    /**
+     * Customer to txt.
+     *
+     * @param c the c
+     * @param status the status
+     * @return the string
+     */
     private String customerToTxt(Customer c, String status) {
         return "CUSTOMER;" + status + ";" + c.getCustomerId() + ";" + clean(c.getFirstName()) + ";" + clean(c.getLastName())
                 + ";" + clean(c.getPhoneNumber()) + ";" + clean(c.getEmail()) + ";" + c.getLoyaltyPoints();
     }
 
+    /**
+     * Pet to txt.
+     *
+     * @param p the p
+     * @param status the status
+     * @return the string
+     */
     private String petToTxt(Pet p, String status) {
         String output = "PET;" + status + ";" + p.getPetId() + ";" + p.getSpecies() + ";" + clean(p.getName()) + ";" + p.getAge()
                 + ";" + p.getGender() + ";" + clean(p.getBreed()) + ";" + p.getAdoptionFee() + ";" + p.isAdopted();
@@ -522,6 +775,13 @@ public class PetShopSystem {
         return output;
     }
 
+    /**
+     * Supply to txt.
+     *
+     * @param s the s
+     * @param status the status
+     * @return the string
+     */
     private String supplyToTxt(Supply s, String status) {
         String output = "SUPPLY;" + status + ";" + s.getSupplyId() + ";" + s.getCategory() + ";" + clean(s.getName())
                 + ";" + s.getPrice() + ";" + s.getStock();
@@ -536,10 +796,21 @@ public class PetShopSystem {
         return output;
     }
 
+    /**
+     * Clean.
+     *
+     * @param text the text
+     * @return the string
+     */
     private String clean(String text) {
         return text.replace(";", ",");
     }
 
+    /**
+     * Adds the record.
+     *
+     * @param data the data
+     */
     private void addRecord(String[] data) {
         if (data[0].equals("CUSTOMER")) {
             Customer.setTotalCustomers(Integer.parseInt(data[2]) - 1);
@@ -584,6 +855,12 @@ public class PetShopSystem {
         }
     }
 
+    /**
+     * Creates the pet.
+     *
+     * @param data the data
+     * @return the pet
+     */
     private Pet createPet(String[] data) {
         Pet p;
         String name = data[4];
@@ -604,6 +881,12 @@ public class PetShopSystem {
         return p;
     }
 
+    /**
+     * Creates the supply.
+     *
+     * @param data the data
+     * @return the supply
+     */
     private Supply createSupply(String[] data) {
         Supply s;
         String name = data[4];
@@ -622,6 +905,12 @@ public class PetShopSystem {
         return s;
     }
 
+    /**
+     * Find pet.
+     *
+     * @param id the id
+     * @return the pet
+     */
     private Pet findPet(int id) {
         ArrayList<Pet> all = new ArrayList<Pet>(pets);
         all.addAll(removedPets);
@@ -637,6 +926,12 @@ public class PetShopSystem {
         return foundPet;
     }
 
+    /**
+     * Find customer.
+     *
+     * @param id the id
+     * @return the customer
+     */
     private Customer findCustomer(int id) {
         ArrayList<Customer> all = new ArrayList<Customer>(customers);
         all.addAll(removedCustomers);
@@ -652,6 +947,12 @@ public class PetShopSystem {
         return foundCustomer;
     }
 
+    /**
+     * Find supply.
+     *
+     * @param id the id
+     * @return the supply
+     */
     private Supply findSupply(int id) {
         ArrayList<Supply> all = new ArrayList<Supply>(supplies.values());
         all.addAll(removedSupplies);
@@ -667,6 +968,9 @@ public class PetShopSystem {
         return foundSupply;
     }
 
+    /**
+     * Update counters.
+     */
     private void updateCounters() {
         int max = 0;
         for (Pet p : pets) {

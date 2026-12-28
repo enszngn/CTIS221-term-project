@@ -15,22 +15,47 @@ import petshop.event.PetShopEvent;
 import petshop.interfaces.PetShopListener;
 import petshop.system.PetShopSystem;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class MainFrame.
+ */
 public class MainFrame extends JFrame implements PetShopListener {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The log TA. */
     private JTextArea logTA;
 
+    /** The file name. */
     private final String fileName = "petshop.txt";
 
+    /** The pet frame. */
     private PetFrame petFrame;
+    
+    /** The supply frame. */
     private SupplyFrame supplyFrame;
+    
+    /** The customer frame. */
     private CustomerFrame customerFrame;
+    
+    /** The sale frame. */
     private SaleFrame saleFrame;
+    
+    /** The adoption frame. */
     private AdoptionFrame adoptionFrame;
+    
+    /** The report frame. */
     private ReportFrame reportFrame;
 
+    /**
+     * Instantiates a new main frame.
+     *
+     * @param system the system
+     */
     public MainFrame(PetShopSystem system) {
         this.system = system;
         system.addListener(this);
@@ -150,6 +175,9 @@ public class MainFrame extends JFrame implements PetShopListener {
         readFile();
     }
 
+    /**
+     * Read file.
+     */
     private void readFile() {
         try {
             system.readTxt(fileName);
@@ -160,6 +188,9 @@ public class MainFrame extends JFrame implements PetShopListener {
         }
     }
 
+    /**
+     * Save file.
+     */
     private void saveFile() {
         try {
             system.saveTxt(fileName);
@@ -169,6 +200,11 @@ public class MainFrame extends JFrame implements PetShopListener {
         }
     }
 
+    /**
+     * On pet shop event.
+     *
+     * @param e the e
+     */
     @Override
     public void onPetShopEvent(PetShopEvent e) {
         logTA.append(e.getType() + ": " + e.getMessage() + "\n");

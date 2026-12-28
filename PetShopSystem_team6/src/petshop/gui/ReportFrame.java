@@ -14,14 +14,29 @@ import javax.swing.border.EmptyBorder;
 
 import petshop.system.PetShopSystem;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class ReportFrame.
+ */
 public class ReportFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The report CMB. */
     private JComboBox<String> reportCMB;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
+    /**
+     * Instantiates a new report frame.
+     *
+     * @param system the system
+     */
     public ReportFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Reports");
@@ -62,6 +77,9 @@ public class ReportFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
     }
 
+    /**
+     * Show report.
+     */
     private void showReport() {
         String choice = reportCMB.getSelectedItem().toString();
         if (choice.equals("Sales Report")) {

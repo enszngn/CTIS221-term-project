@@ -22,26 +22,65 @@ import petshop.model.Supply;
 import petshop.model.Toy;
 import petshop.system.PetShopSystem;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class SupplyFrame.
+ */
 public class SupplyFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The category CMB. */
     private JComboBox<String> categoryCMB;
+    
+    /** The txt name. */
     private JTextField txtName;
+    
+    /** The txt price. */
     private JTextField txtPrice;
+    
+    /** The txt stock. */
     private JTextField txtStock;
+    
+    /** The lbl extra 1. */
     private JLabel lblExtra1;
+    
+    /** The lbl extra 2. */
     private JLabel lblExtra2;
+    
+    /** The lbl extra 3. */
     private JLabel lblExtra3;
+    
+    /** The txt extra 1. */
     private JTextField txtExtra1;
+    
+    /** The txt extra 2. */
     private JTextField txtExtra2;
+    
+    /** The txt extra 3. */
     private JTextField txtExtra3;
+    
+    /** The txt id. */
     private JTextField txtId;
+    
+    /** The txt amount. */
     private JTextField txtAmount;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
+    /**
+     * Instantiates a new supply frame.
+     *
+     * @param system the system
+     */
     public SupplyFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Supplies");
@@ -229,6 +268,9 @@ public class SupplyFrame extends JFrame {
         changeLabels();
     }
 
+    /**
+     * Change labels.
+     */
     private void changeLabels() {
         String category = categoryCMB.getSelectedItem().toString();
         if (category.equals("Food")) {
@@ -249,6 +291,9 @@ public class SupplyFrame extends JFrame {
         }
     }
 
+    /**
+     * Adds the supply.
+     */
     private void addSupply() {
         lblMsg.setText(null);
         if (txtName.getText().isEmpty() || txtPrice.getText().isEmpty() || txtStock.getText().isEmpty() || txtExtra1.getText().isEmpty() || txtExtra2.getText().isEmpty()
@@ -284,6 +329,9 @@ public class SupplyFrame extends JFrame {
         }
     }
 
+    /**
+     * Delete supply.
+     */
     private void deleteSupply() {
         lblMsg.setText(null);
         try {
@@ -298,6 +346,9 @@ public class SupplyFrame extends JFrame {
         }
     }
 
+    /**
+     * Search supply.
+     */
     private void searchSupply() {
         lblMsg.setText(null);
         try {
@@ -312,6 +363,9 @@ public class SupplyFrame extends JFrame {
         }
     }
 
+    /**
+     * Restock.
+     */
     private void restock() {
         lblMsg.setText(null);
         try {
@@ -326,6 +380,9 @@ public class SupplyFrame extends JFrame {
         }
     }
 
+    /**
+     * Low stock.
+     */
     private void lowStock() {
         lblMsg.setText(null);
         try {
@@ -336,11 +393,17 @@ public class SupplyFrame extends JFrame {
         }
     }
 
+    /**
+     * Sort by price.
+     */
     private void sortByPrice() {
         lblMsg.setText(null);
         outputTA.setText(system.getSortedSupplies(new SupplyPriceComparator()).toString());
     }
 
+    /**
+     * Clear.
+     */
     private void clear() {
         txtName.setText(null);
         txtPrice.setText(null);

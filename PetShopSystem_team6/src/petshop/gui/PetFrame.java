@@ -24,29 +24,74 @@ import petshop.model.Pet;
 import petshop.model.Vaccination;
 import petshop.system.PetShopSystem;
 
+// TODO: Auto-generated Javadoc
+/**
+ * The Class PetFrame.
+ */
 public class PetFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The species CMB. */
     private JComboBox<String> speciesCMB;
+    
+    /** The gender CMB. */
     private JComboBox<String> genderCMB;
+    
+    /** The sort CMB. */
     private JComboBox<String> sortCMB;
+    
+    /** The txt name. */
     private JTextField txtName;
+    
+    /** The txt age. */
     private JTextField txtAge;
+    
+    /** The txt breed. */
     private JTextField txtBreed;
+    
+    /** The txt fee. */
     private JTextField txtFee;
+    
+    /** The lbl extra 1. */
     private JLabel lblExtra1;
+    
+    /** The lbl extra 2. */
     private JLabel lblExtra2;
+    
+    /** The txt extra 1. */
     private JTextField txtExtra1;
+    
+    /** The txt extra 2. */
     private JTextField txtExtra2;
+    
+    /** The txt id. */
     private JTextField txtId;
+    
+    /** The txt vaccine. */
     private JTextField txtVaccine;
+    
+    /** The txt date given. */
     private JTextField txtDateGiven;
+    
+    /** The txt next due. */
     private JTextField txtNextDue;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
+    /**
+     * Instantiates a new pet frame.
+     *
+     * @param system the system
+     */
     public PetFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Pets");
@@ -260,6 +305,9 @@ public class PetFrame extends JFrame {
         changeLabels();
     }
 
+    /**
+     * Change labels.
+     */
     private void changeLabels() {
         String species = speciesCMB.getSelectedItem().toString();
         if (species.equals("Dog")) {
@@ -274,6 +322,9 @@ public class PetFrame extends JFrame {
         }
     }
 
+    /**
+     * Adds the pet.
+     */
     private void addPet() {
         lblMsg.setText(null);
         if (txtName.getText().isEmpty() || txtAge.getText().isEmpty() || txtBreed.getText().isEmpty() || txtFee.getText().isEmpty() || txtExtra1.getText().isEmpty() || txtExtra2.getText().isEmpty()) {
@@ -312,6 +363,9 @@ public class PetFrame extends JFrame {
         }
     }
 
+    /**
+     * Delete pet.
+     */
     private void deletePet() {
         lblMsg.setText(null);
         try {
@@ -326,6 +380,9 @@ public class PetFrame extends JFrame {
         }
     }
 
+    /**
+     * Search pet.
+     */
     private void searchPet() {
         lblMsg.setText(null);
         try {
@@ -339,6 +396,9 @@ public class PetFrame extends JFrame {
         }
     }
 
+    /**
+     * Sort pets.
+     */
     private void sortPets() {
         lblMsg.setText(null);
         String choice = sortCMB.getSelectedItem().toString();
@@ -351,6 +411,9 @@ public class PetFrame extends JFrame {
         }
     }
 
+    /**
+     * Adds the vaccine.
+     */
     private void addVaccine() {
         lblMsg.setText(null);
         if (txtId.getText().isEmpty() || txtVaccine.getText().isEmpty() || txtDateGiven.getText().isEmpty() || txtNextDue.getText().isEmpty()) {
@@ -373,6 +436,9 @@ public class PetFrame extends JFrame {
         }
     }
 
+    /**
+     * Clear.
+     */
     private void clear() {
         txtName.setText(null);
         txtAge.setText(null);
