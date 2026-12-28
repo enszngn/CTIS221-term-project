@@ -13,8 +13,10 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.function.Predicate;
 
+import petshop.annotation.BusinessRule;
 import petshop.event.EventType;
 import petshop.event.PetShopEvent;
+import petshop.exception.PetAlreadyAdoptedException;
 import petshop.interfaces.Discountable;
 import petshop.interfaces.PetShopListener;
 import petshop.model.Adoption;
@@ -340,6 +342,7 @@ public class PetShopSystem {
      * @param quantity the quantity
      * @return the sale
      */
+    @BusinessRule("The customer gets 1 loyalty point for each 10 TL.")
     public Sale sellSupply(int customerId, int supplyId, int quantity) {
         Customer c = searchCustomer(customerId);
         Supply s = searchSupply(supplyId);
@@ -370,7 +373,9 @@ public class PetShopSystem {
      * @param customerId the customer id
      * @param petId the pet id
      * @return the adoption
+     * @throws PetAlreadyAdoptedException if the pet is already adopted
      */
+    @BusinessRule("A pet can be adopted only once.")
     public Adoption adoptPet(int customerId, int petId) {
         Customer c = searchCustomer(customerId);
         if (c == null) {
@@ -378,7 +383,7 @@ public class PetShopSystem {
         }
         Pet p = searchPet(petId);
         if (p.isAdopted()) {
-            throw new IllegalStateException(p.getName() + " is already adopted.");
+            throw new PetAlreadyAdoptedException(p.getName() + " is already adopted.");
         }
 
         p.setAdopted(true);

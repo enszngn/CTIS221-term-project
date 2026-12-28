@@ -23,6 +23,8 @@ All code is in the Eclipse project `PetShopSystem_team6/`.
 | `petshop.interfaces` | `Discountable` (polymorphism), `PetShopListener` (event callback) |
 | `petshop.event` | `PetShopEvent`, `EventType` |
 | `petshop.comparator` | `PetAgeComparator`, `PetFeeComparator`, `SupplyPriceComparator` |
+| `petshop.exception` | `PetAlreadyAdoptedException` (custom unchecked exception) |
+| `petshop.annotation` | `BusinessRule` (custom annotation, states the business rule a method applies) |
 | `petshop.util` | `Report<T>` (generic class) |
 | `petshop.gui` | `MainFrame` and the pet, supply, customer, sale, adoption and report frames |
 
@@ -32,7 +34,8 @@ The GUI does not access the collections directly; every operation goes through `
 | Exception | When it is thrown |
 |---|---|
 | `IllegalArgumentException` | Invalid input, a record that does not exist, or a data file that is not valid |
-| `IllegalStateException` | Not enough stock, or the pet is already adopted |
+| `IllegalStateException` | Not enough stock |
+| `PetAlreadyAdoptedException` (custom) | The pet is already adopted |
 | `FileNotFoundException` | The data file cannot be opened or written |
 
 The GUI catches them and shows the message to the user.

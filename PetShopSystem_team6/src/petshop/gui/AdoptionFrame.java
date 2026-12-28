@@ -15,6 +15,7 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import petshop.event.PetShopEvent;
+import petshop.exception.PetAlreadyAdoptedException;
 import petshop.interfaces.PetShopListener;
 import petshop.model.Adoption;
 import petshop.system.PetShopSystem;
@@ -152,7 +153,7 @@ public class AdoptionFrame extends JFrame {
             lblMsg.setText("Please enter a valid customer ID.");
         } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
-        } catch (IllegalStateException ex) {
+        } catch (PetAlreadyAdoptedException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
