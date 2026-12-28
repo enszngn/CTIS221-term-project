@@ -14,7 +14,6 @@ import javax.swing.border.EmptyBorder;
 
 import petshop.system.PetShopSystem;
 
-// Frame for reports and calculations.
 public class ReportFrame extends JFrame {
 
     private PetShopSystem system;
@@ -23,7 +22,6 @@ public class ReportFrame extends JFrame {
     private JComboBox<String> reportCMB;
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
     public ReportFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Reports");
@@ -63,10 +61,6 @@ public class ReportFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
     }
 
-    // Shows the report chosen in the combo box: the sales report, the pets of one
-    // species, the money summary (revenue, inventory value, care cost) or the number
-    // of discounted items.
-    // Note: with no data the lists show [] and the money values show 0.0.
     private void showReport() {
         String choice = reportCMB.getSelectedItem().toString();
         if (choice.equals("Sales Report")) {

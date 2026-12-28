@@ -22,7 +22,6 @@ import petshop.interfaces.PetShopListener;
 import petshop.model.Adoption;
 import petshop.system.PetShopSystem;
 
-// Frame for adopting pets.
 public class AdoptionFrame extends JFrame {
 
     private PetShopSystem system;
@@ -33,8 +32,6 @@ public class AdoptionFrame extends JFrame {
     private JLabel lblMsg;
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
-    // It also registers a listener, so the combo box is filled again after every event.
     public AdoptionFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Adoptions");
@@ -96,7 +93,6 @@ public class AdoptionFrame extends JFrame {
         outputTA.setEditable(false);
         scrollPane.setViewportView(outputTA);
 
-        // when data changes, the combo box is filled again
         system.addListener(new PetShopListener() {
             public void onPetShopEvent(PetShopEvent e) {
                 fillComboBox();
@@ -105,15 +101,10 @@ public class AdoptionFrame extends JFrame {
         fillComboBox();
     }
 
-    // Fills the pet combo box with "ID-Name" items for the pets that are not adopted.
-    // Note: adopted pets disappear from the list after the PET_ADOPTED event.
     private void fillComboBox() {
         petsCMB.setModel(new DefaultComboBoxModel<String>(system.getAvailablePetNames()));
     }
 
-    // The customer in the Customer ID field adopts the pet selected in the combo box.
-    // Error: shows a message if the customer ID is not a number, there is no pet in the
-    // combo box, the customer is not found, or the pet is not found / already adopted.
     private void adopt() {
         lblMsg.setText(null);
         if (txtCustomerId.getText().isEmpty()) {
@@ -127,7 +118,7 @@ public class AdoptionFrame extends JFrame {
         try {
             int customerId = Integer.parseInt(txtCustomerId.getText());
             String selected = petsCMB.getSelectedItem().toString();
-            int petId = Integer.parseInt(selected.split("-")[0]); // "2-Karabas" -> 2
+            int petId = Integer.parseInt(selected.split("-")[0]);
 
             Adoption a = system.adoptPet(customerId, petId);
             outputTA.setText("Adopted: " + a);
@@ -143,7 +134,6 @@ public class AdoptionFrame extends JFrame {
         }
     }
 
-    // Clears the text fields.
     private void clear() {
         txtCustomerId.setText(null);
     }

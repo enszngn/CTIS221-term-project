@@ -16,7 +16,6 @@ import petshop.exception.InvalidInputException;
 import petshop.model.Customer;
 import petshop.system.PetShopSystem;
 
-// Frame for customers: add, delete, search, display.
 public class CustomerFrame extends JFrame {
 
     private PetShopSystem system;
@@ -30,7 +29,6 @@ public class CustomerFrame extends JFrame {
     private JLabel lblMsg;
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
     public CustomerFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Customers");
@@ -140,10 +138,6 @@ public class CustomerFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
     }
 
-    // Creates a customer from the form and adds it through the system.
-    // Error: shows a message if a field is empty, the system rejects the data (e-mail
-    // without '@') or the e-mail is already registered.
-    // Note: the phone can contain letters; it is not checked.
     private void addCustomer() {
         lblMsg.setText(null);
         if (txtFirstName.getText().isEmpty() || txtLastName.getText().isEmpty() || txtPhone.getText().isEmpty() || txtEmail.getText().isEmpty()) {
@@ -163,8 +157,6 @@ public class CustomerFrame extends JFrame {
         }
     }
 
-    // Deletes the customer whose ID is in the Customer ID field.
-    // Error: shows a message if the ID is not a number or the customer is not found.
     private void deleteCustomer() {
         lblMsg.setText(null);
         try {
@@ -179,8 +171,6 @@ public class CustomerFrame extends JFrame {
         }
     }
 
-    // Shows the customer whose ID is in the Customer ID field.
-    // Error: shows a message if the ID is not a number or the customer is not found.
     private void searchCustomer() {
         lblMsg.setText(null);
         try {
@@ -195,7 +185,6 @@ public class CustomerFrame extends JFrame {
         }
     }
 
-    // Clears the text fields.
     private void clear() {
         txtFirstName.setText(null);
         txtLastName.setText(null);

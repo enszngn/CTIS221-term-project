@@ -23,7 +23,6 @@ import petshop.model.Supply;
 import petshop.model.Toy;
 import petshop.system.PetShopSystem;
 
-// Frame for supplies: add, delete, search, display, restock, low stock, sort.
 public class SupplyFrame extends JFrame {
 
     private PetShopSystem system;
@@ -44,7 +43,6 @@ public class SupplyFrame extends JFrame {
     private JLabel lblMsg;
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
     public SupplyFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Supplies");
@@ -224,8 +222,6 @@ public class SupplyFrame extends JFrame {
         changeLabels();
     }
 
-    // Changes the labels of the extra fields when the category combo box changes.
-    // The third field is used only for Food and is disabled for Litter and Toy.
     private void changeLabels() {
         String category = categoryCMB.getSelectedItem().toString();
         if (category.equals("Food")) {
@@ -246,10 +242,6 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Reads the form, creates a Food, Litter or Toy and adds it through the system.
-    // Error: shows a message if a field is empty, price, stock or weight is not a number, the Food
-    // expiration date is not yyyy-MM-dd, or the system rejects the data.
-    // Note: an already expired Food can be added (but not sold).
     private void addSupply() {
         lblMsg.setText(null);
         if (txtName.getText().isEmpty() || txtPrice.getText().isEmpty() || txtStock.getText().isEmpty() || txtExtra1.getText().isEmpty() || txtExtra2.getText().isEmpty()
@@ -265,7 +257,7 @@ public class SupplyFrame extends JFrame {
             Supply supply;
             String category = categoryCMB.getSelectedItem().toString();
             if (category.equals("Food")) {
-                LocalDate.parse(txtExtra2.getText()); // check date format
+                LocalDate.parse(txtExtra2.getText());
                 supply = new Food(name, price, stock, Double.parseDouble(txtExtra1.getText()), txtExtra2.getText(), txtExtra3.getText());
             } else if (category.equals("Litter")) {
                 supply = new Litter(name, price, stock, Double.parseDouble(txtExtra1.getText()), txtExtra2.getText());
@@ -285,8 +277,6 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Deletes the supply whose ID is in the Supply ID field.
-    // Error: shows a message if the ID is not a number or there is no supply with this ID.
     private void deleteSupply() {
         lblMsg.setText(null);
         try {
@@ -301,8 +291,6 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Shows the supply whose ID is in the Supply ID field and its inventory value.
-    // Error: shows a message if the ID is not a number or the supply is not found.
     private void searchSupply() {
         lblMsg.setText(null);
         try {
@@ -317,9 +305,6 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Adds the number in the Amount field to the stock of the supply in the Supply ID field.
-    // Error: shows a message if a field is not a number, the supply is not found, or
-    // the amount is 0 or negative.
     private void restock() {
         lblMsg.setText(null);
         try {
@@ -334,9 +319,6 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Shows the supplies whose stock is less than or equal to the number in the Amount field.
-    // Error: shows a message if the amount is not a number.
-    // Note: with no matching supply it shows [].
     private void lowStock() {
         lblMsg.setText(null);
         try {
@@ -347,14 +329,11 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Shows all supplies sorted by price, cheapest first (SupplyPriceComparator).
-    // Note: the system's own data is not changed; only a copy is sorted.
     private void sortByPrice() {
         lblMsg.setText(null);
         outputTA.setText(system.getSortedSupplies(new SupplyPriceComparator()).toString());
     }
 
-    // Clears the text fields.
     private void clear() {
         txtName.setText(null);
         txtPrice.setText(null);

@@ -13,14 +13,12 @@ import petshop.model.Sale;
 import petshop.model.Supply;
 import petshop.model.Toy;
 
-// JUnit test of one business method: PetShopSystem.sellSupply
 class PetShopSystemTest {
 
     private PetShopSystem system;
     private Customer customer;
     private Supply toy;
 
-    // Runs before each test: one customer and one toy (50 TL, 10 in stock).
     @BeforeEach
     void setUp() throws InvalidInputException {
         system = new PetShopSystem();
@@ -47,6 +45,6 @@ class PetShopSystemTest {
         assertThrows(InvalidInputException.class, () -> system.sellSupply(customerId, supplyId, 0));
         assertThrows(InvalidInputException.class, () -> system.sellSupply(-1, supplyId, 1));
         assertThrows(InsufficientStockException.class, () -> system.sellSupply(customerId, supplyId, 11));
-        assertEquals(10, toy.getStock()); // nothing was sold
+        assertEquals(10, toy.getStock());
     }
 }

@@ -15,7 +15,6 @@ import petshop.exception.InvalidInputException;
 import petshop.interfaces.PetShopListener;
 import petshop.system.PetShopSystem;
 
-// Main window. Opens the other frames and shows every event in the text area.
 public class MainFrame extends JFrame implements PetShopListener {
 
     private PetShopSystem system;
@@ -23,10 +22,8 @@ public class MainFrame extends JFrame implements PetShopListener {
     private JPanel contentPane;
     private JTextArea logTA;
 
-    // text file name
     private final String fileName = "petshop.txt";
 
-    // frames
     private PetFrame petFrame;
     private SupplyFrame supplyFrame;
     private CustomerFrame customerFrame;
@@ -34,13 +31,9 @@ public class MainFrame extends JFrame implements PetShopListener {
     private AdoptionFrame adoptionFrame;
     private ReportFrame reportFrame;
 
-    // Creates the main frame and all the other frames once, registers itself as a
-    // listener of the system and reads the saved data from the text file.
-    // Note: each button shows the same frame again, so a frame is never opened twice.
-    // Closing the main window closes the whole program.
     public MainFrame(PetShopSystem system) {
         this.system = system;
-        system.addListener(this); // MainFrame is notified when data changes
+        system.addListener(this);
 
         petFrame = new PetFrame(system);
         supplyFrame = new SupplyFrame(system);
@@ -149,8 +142,6 @@ public class MainFrame extends JFrame implements PetShopListener {
         readFile();
     }
 
-    // Reads the data from the text file. The data in the program is replaced.
-    // Error: writes a message to the log area if the file does not exist or is not valid.
     private void readFile() {
         try {
             system.readTxt(fileName);
@@ -159,8 +150,6 @@ public class MainFrame extends JFrame implements PetShopListener {
         }
     }
 
-    // Saves the data to the text file.
-    // Error: writes a message to the log area if the file cannot be written.
     private void saveFile() {
         try {
             system.saveTxt(fileName);
@@ -170,7 +159,6 @@ public class MainFrame extends JFrame implements PetShopListener {
         }
     }
 
-    // Called by the system after every change. Writes the event to the log area.
     @Override
     public void onPetShopEvent(PetShopEvent e) {
         logTA.append(e.getType() + ": " + e.getMessage() + "\n");

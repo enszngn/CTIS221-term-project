@@ -21,7 +21,6 @@ import petshop.interfaces.PetShopListener;
 import petshop.model.Sale;
 import petshop.system.PetShopSystem;
 
-// Frame for selling supplies.
 public class SaleFrame extends JFrame {
 
     private PetShopSystem system;
@@ -33,8 +32,6 @@ public class SaleFrame extends JFrame {
     private JLabel lblMsg;
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
-    // It also registers a listener, so the combo box is filled again after every event.
     public SaleFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Sales");
@@ -105,7 +102,6 @@ public class SaleFrame extends JFrame {
         outputTA.setEditable(false);
         scrollPane.setViewportView(outputTA);
 
-        // when data changes, the combo box is filled again
         system.addListener(new PetShopListener() {
             public void onPetShopEvent(PetShopEvent e) {
                 fillComboBox();
@@ -114,19 +110,10 @@ public class SaleFrame extends JFrame {
         fillComboBox();
     }
 
-    // Fills the supply combo box with "ID-Name" items for every supply.
-    // Note: it runs after every event, even events not about supplies.
-    // The selected item goes back to the first one.
     private void fillComboBox() {
         suppliesCMB.setModel(new DefaultComboBoxModel<String>(system.getSupplyNames()));
     }
 
-    // Sells the selected supply to the customer in the Customer ID field.
-    // The supply ID is taken from the part before "-" in the combo box item.
-    // Error: shows a message if the ID or quantity is not a number, there is no supply
-    // in the combo box, the system rejects the sale (unknown customer, quantity 0 or
-    // negative, expired food), or there is not enough stock.
-    // Note: supply names that contain "-" still work, because only the first part is used.
     private void sell() {
         lblMsg.setText(null);
         if (txtCustomerId.getText().isEmpty() || txtQuantity.getText().isEmpty()) {
@@ -140,7 +127,7 @@ public class SaleFrame extends JFrame {
         try {
             int customerId = Integer.parseInt(txtCustomerId.getText());
             String selected = suppliesCMB.getSelectedItem().toString();
-            int supplyId = Integer.parseInt(selected.split("-")[0]); // "3-Cat Food" -> 3
+            int supplyId = Integer.parseInt(selected.split("-")[0]);
             int quantity = Integer.parseInt(txtQuantity.getText());
 
             Sale sale = system.sellSupply(customerId, supplyId, quantity);
@@ -155,7 +142,6 @@ public class SaleFrame extends JFrame {
         }
     }
 
-    // Clears the text fields.
     private void clear() {
         txtCustomerId.setText(null);
         txtQuantity.setText(null);
