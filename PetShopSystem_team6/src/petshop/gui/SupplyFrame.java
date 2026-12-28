@@ -16,7 +16,6 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import petshop.comparator.SupplyPriceComparator;
-import petshop.exception.InvalidInputException;
 import petshop.model.Food;
 import petshop.model.Litter;
 import petshop.model.Supply;
@@ -272,7 +271,7 @@ public class SupplyFrame extends JFrame {
             lblMsg.setText("Please enter valid numbers.");
         } catch (DateTimeParseException ex) {
             lblMsg.setText("Date must be yyyy-MM-dd.");
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
@@ -314,7 +313,7 @@ public class SupplyFrame extends JFrame {
             outputTA.setText("Restocked: " + system.searchSupply(id));
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }

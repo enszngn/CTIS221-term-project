@@ -12,7 +12,6 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
-import petshop.exception.InvalidInputException;
 import petshop.model.Customer;
 import petshop.system.PetShopSystem;
 
@@ -152,7 +151,7 @@ public class CustomerFrame extends JFrame {
             } else {
                 lblMsg.setText("This e-mail is already registered.");
             }
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }

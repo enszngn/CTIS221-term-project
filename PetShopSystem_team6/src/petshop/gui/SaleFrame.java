@@ -15,8 +15,6 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import petshop.event.PetShopEvent;
-import petshop.exception.InsufficientStockException;
-import petshop.exception.InvalidInputException;
 import petshop.interfaces.PetShopListener;
 import petshop.model.Sale;
 import petshop.system.PetShopSystem;
@@ -135,9 +133,9 @@ public class SaleFrame extends JFrame {
             clear();
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
-        } catch (InsufficientStockException ex) {
+        } catch (IllegalStateException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }

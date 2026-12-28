@@ -1,6 +1,5 @@
 package petshop.model;
 
-import petshop.exception.InsufficientStockException;
 import petshop.interfaces.Discountable;
 
 public abstract class Supply implements Discountable {
@@ -46,7 +45,7 @@ public abstract class Supply implements Discountable {
 
     public void decreaseStock(int amount) {
         if (amount > stock) {
-            throw new InsufficientStockException("Not enough stock for " + name + ". Stock: " + stock);
+            throw new IllegalStateException("Not enough stock for " + name + ". Stock: " + stock);
         }
         stock -= amount;
     }

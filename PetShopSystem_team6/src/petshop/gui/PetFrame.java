@@ -17,8 +17,6 @@ import javax.swing.border.EmptyBorder;
 
 import petshop.comparator.PetAgeComparator;
 import petshop.comparator.PetFeeComparator;
-import petshop.exception.InvalidInputException;
-import petshop.exception.PetNotFoundException;
 import petshop.model.Bird;
 import petshop.model.Cat;
 import petshop.model.Dog;
@@ -302,7 +300,7 @@ public class PetFrame extends JFrame {
             }
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
@@ -329,7 +327,7 @@ public class PetFrame extends JFrame {
             outputTA.setText(pet + "\nCare Cost= " + pet.calculateCareCost() + " TL\nVaccinations= " + pet.getVaccinations());
         } catch (NumberFormatException ex) {
             outputTA.setText(system.searchPetsByName(txtName.getText()).toString());
-        } catch (PetNotFoundException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
@@ -363,7 +361,7 @@ public class PetFrame extends JFrame {
             lblMsg.setText("Please enter a valid ID.");
         } catch (DateTimeParseException ex) {
             lblMsg.setText("Date must be yyyy-MM-dd.");
-        } catch (PetNotFoundException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }

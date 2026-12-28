@@ -16,9 +16,6 @@ import java.util.function.Predicate;
 import petshop.annotation.FiresEvent;
 import petshop.event.EventType;
 import petshop.event.PetShopEvent;
-import petshop.exception.InvalidInputException;
-import petshop.exception.PetAlreadyAdoptedException;
-import petshop.exception.PetNotFoundException;
 import petshop.interfaces.Discountable;
 import petshop.interfaces.PetShopListener;
 import petshop.model.Adoption;
@@ -69,12 +66,12 @@ public class PetShopSystem {
     }
 
     @FiresEvent(EventType.PET_ADDED)
-    public boolean addPet(Pet pet) throws InvalidInputException {
+    public boolean addPet(Pet pet) {
         if (pet.getName().trim().isEmpty() || pet.getBreed().trim().isEmpty()) {
-            throw new InvalidInputException("Name and breed cannot be empty.");
+            throw new IllegalArgumentException("Name and breed cannot be empty.");
         }
         if (pet.getAge() < 0 || pet.getAdoptionFee() < 0) {
-            throw new InvalidInputException("Age and fee cannot be negative.");
+            throw new IllegalArgumentException("Age and fee cannot be negative.");
         }
         if (pets.size() >= MAX_CAPACITY) {
             return false;
@@ -85,12 +82,12 @@ public class PetShopSystem {
     }
 
     @FiresEvent(EventType.SUPPLY_ADDED)
-    public boolean addSupply(Supply supply) throws InvalidInputException {
+    public boolean addSupply(Supply supply) {
         if (supply.getName().trim().isEmpty()) {
-            throw new InvalidInputException("Name cannot be empty.");
+            throw new IllegalArgumentException("Name cannot be empty.");
         }
         if (supply.getPrice() <= 0 || supply.getStock() < 0) {
-            throw new InvalidInputException("Price must be positive and stock cannot be negative.");
+            throw new IllegalArgumentException("Price must be positive and stock cannot be negative.");
         }
         supplies.put(supply.getSupplyId(), supply);
         fireEvent(new PetShopEvent(EventType.SUPPLY_ADDED, supply, "Supply added: " + supply.getName()));
@@ -98,12 +95,12 @@ public class PetShopSystem {
     }
 
     @FiresEvent(EventType.CUSTOMER_ADDED)
-    public boolean addCustomer(Customer customer) throws InvalidInputException {
+    public boolean addCustomer(Customer customer) {
         if (customer.getFullName().trim().isEmpty() || customer.getPhoneNumber().trim().isEmpty()) {
-            throw new InvalidInputException("Name and phone cannot be empty.");
+            throw new IllegalArgumentException("Name and phone cannot be empty.");
         }
         if (!customer.getEmail().contains("@")) {
-            throw new InvalidInputException("E-mail is not valid.");
+            throw new IllegalArgumentException("E-mail is not valid.");
         }
         if (!customers.add(customer)) {
             return false;
@@ -176,26 +173,26 @@ public class PetShopSystem {
     }
 
     @FiresEvent(EventType.STOCK_UPDATED)
-    public void restockSupply(int id, int amount) throws InvalidInputException {
+    public void restockSupply(int id, int amount) {
         Supply s = searchSupply(id);
         if (s == null) {
-            throw new InvalidInputException("Supply not found: " + id);
+            throw new IllegalArgumentException("Supply not found: " + id);
         }
         if (amount <= 0) {
-            throw new InvalidInputException("Amount must be positive.");
+            throw new IllegalArgumentException("Amount must be positive.");
         }
         s.increaseStock(amount);
         fireEvent(new PetShopEvent(EventType.STOCK_UPDATED, s, s.getName() + " new stock: " + s.getStock()));
     }
 
     @FiresEvent(EventType.PET_UPDATED)
-    public void addVaccination(int petId, Vaccination v) throws PetNotFoundException {
+    public void addVaccination(int petId, Vaccination v) {
         Pet p = searchPet(petId);
         p.addVaccination(v);
         fireEvent(new PetShopEvent(EventType.PET_UPDATED, p, "Vaccine added: " + p.getName()));
     }
 
-    public Pet searchPet(int id) throws PetNotFoundException {
+    public Pet searchPet(int id) {
         Pet foundPet = null;
         boolean found = false;
         for (int i = 0; i < pets.size() && !found; i++) {
@@ -205,7 +202,7 @@ public class PetShopSystem {
             }
         }
         if (!found) {
-            throw new PetNotFoundException("Pet not found: " + id);
+            throw new IllegalArgumentException("Pet not found: " + id);
         }
         return foundPet;
     }
@@ -235,20 +232,20 @@ public class PetShopSystem {
     }
 
     @FiresEvent(EventType.SALE_COMPLETED)
-    public Sale sellSupply(int customerId, int supplyId, int quantity) throws InvalidInputException {
+    public Sale sellSupply(int customerId, int supplyId, int quantity) {
         Customer c = searchCustomer(customerId);
         Supply s = searchSupply(supplyId);
         if (c == null) {
-            throw new InvalidInputException("Customer not found: " + customerId);
+            throw new IllegalArgumentException("Customer not found: " + customerId);
         }
         if (s == null) {
-            throw new InvalidInputException("Supply not found: " + supplyId);
+            throw new IllegalArgumentException("Supply not found: " + supplyId);
         }
         if (quantity <= 0) {
-            throw new InvalidInputException("Quantity must be positive.");
+            throw new IllegalArgumentException("Quantity must be positive.");
         }
         if (s instanceof Food && ((Food) s).isExpired()) {
-            throw new InvalidInputException("Expired food cannot be sold.");
+            throw new IllegalArgumentException("Expired food cannot be sold.");
         }
 
         s.decreaseStock(quantity);
@@ -260,15 +257,14 @@ public class PetShopSystem {
     }
 
     @FiresEvent(EventType.PET_ADOPTED)
-    public Adoption adoptPet(int customerId, int petId)
-            throws PetNotFoundException, PetAlreadyAdoptedException, InvalidInputException {
+    public Adoption adoptPet(int customerId, int petId) {
         Customer c = searchCustomer(customerId);
         if (c == null) {
-            throw new InvalidInputException("Customer not found: " + customerId);
+            throw new IllegalArgumentException("Customer not found: " + customerId);
         }
         Pet p = searchPet(petId);
         if (p.isAdopted()) {
-            throw new PetAlreadyAdoptedException(p.getName() + " is already adopted.");
+            throw new IllegalStateException(p.getName() + " is already adopted.");
         }
 
         p.setAdopted(true);
@@ -437,12 +433,12 @@ public class PetShopSystem {
         return result;
     }
 
-    public void saveTxt(String fileName) throws InvalidInputException {
+    public void saveTxt(String fileName) throws FileNotFoundException {
         PrintWriter writer;
         try {
             writer = new PrintWriter(new File(fileName));
         } catch (FileNotFoundException exc) {
-            throw new InvalidInputException("File cannot be written: " + fileName);
+            throw new FileNotFoundException("File cannot be written: " + fileName);
         }
 
         for (Customer c : customers) {
@@ -475,7 +471,7 @@ public class PetShopSystem {
     }
 
     @FiresEvent(EventType.DATA_LOADED)
-    public void readTxt(String fileName) throws InvalidInputException {
+    public void readTxt(String fileName) throws FileNotFoundException {
         File file = new File(fileName);
         Scanner scanner;
         String line;
@@ -491,7 +487,7 @@ public class PetShopSystem {
             }
             scanner.close();
         } catch (FileNotFoundException exc) {
-            throw new InvalidInputException("File not found: " + fileName);
+            throw new FileNotFoundException("File not found: " + fileName);
         }
 
         PetShopSystem loaded = new PetShopSystem();
@@ -501,7 +497,7 @@ public class PetShopSystem {
             }
         } catch (RuntimeException exc) {
             updateCounters();
-            throw new InvalidInputException("The file is not valid: " + fileName);
+            throw new IllegalArgumentException("The file is not valid: " + fileName);
         }
 
         pets = loaded.pets;

@@ -6,8 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import petshop.exception.InsufficientStockException;
-import petshop.exception.InvalidInputException;
 import petshop.model.Customer;
 import petshop.model.Sale;
 import petshop.model.Supply;
@@ -20,7 +18,7 @@ class PetShopSystemTest {
     private Supply toy;
 
     @BeforeEach
-    void setUp() throws InvalidInputException {
+    void setUp() {
         system = new PetShopSystem();
         customer = new Customer("Ali", "Yilmaz", "5551234567", "ali@mail.com");
         toy = new Toy("Ball", 50, 10, "Rubber", "Dog");
@@ -29,7 +27,7 @@ class PetShopSystemTest {
     }
 
     @Test
-    void sellSupplyWithValidInput() throws InvalidInputException {
+    void sellSupplyWithValidInput() {
         Sale sale = system.sellSupply(customer.getCustomerId(), toy.getSupplyId(), 4);
 
         assertEquals(200, sale.calculateTotal(), 0.001);
@@ -42,9 +40,9 @@ class PetShopSystemTest {
         int customerId = customer.getCustomerId();
         int supplyId = toy.getSupplyId();
 
-        assertThrows(InvalidInputException.class, () -> system.sellSupply(customerId, supplyId, 0));
-        assertThrows(InvalidInputException.class, () -> system.sellSupply(-1, supplyId, 1));
-        assertThrows(InsufficientStockException.class, () -> system.sellSupply(customerId, supplyId, 11));
+        assertThrows(IllegalArgumentException.class, () -> system.sellSupply(customerId, supplyId, 0));
+        assertThrows(IllegalArgumentException.class, () -> system.sellSupply(-1, supplyId, 1));
+        assertThrows(IllegalStateException.class, () -> system.sellSupply(customerId, supplyId, 11));
         assertEquals(10, toy.getStock());
     }
 }

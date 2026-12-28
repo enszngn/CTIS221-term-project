@@ -2,6 +2,7 @@ package petshop.gui;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -11,7 +12,6 @@ import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 
 import petshop.event.PetShopEvent;
-import petshop.exception.InvalidInputException;
 import petshop.interfaces.PetShopListener;
 import petshop.system.PetShopSystem;
 
@@ -145,7 +145,9 @@ public class MainFrame extends JFrame implements PetShopListener {
     private void readFile() {
         try {
             system.readTxt(fileName);
-        } catch (InvalidInputException ex) {
+        } catch (FileNotFoundException ex) {
+            logTA.append(ex.getMessage() + "\n");
+        } catch (IllegalArgumentException ex) {
             logTA.append(ex.getMessage() + "\n");
         }
     }
@@ -154,7 +156,7 @@ public class MainFrame extends JFrame implements PetShopListener {
         try {
             system.saveTxt(fileName);
             logTA.append("File is saved: " + fileName + "\n");
-        } catch (InvalidInputException ex) {
+        } catch (FileNotFoundException ex) {
             logTA.append(ex.getMessage() + "\n");
         }
     }
