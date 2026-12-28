@@ -44,6 +44,7 @@ public class ReportFrame extends JFrame {
 
         JButton btnShow = new JButton();
         btnShow.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 showReport();
             }

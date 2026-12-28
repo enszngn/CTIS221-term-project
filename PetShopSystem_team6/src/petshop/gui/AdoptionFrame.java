@@ -59,6 +59,7 @@ public class AdoptionFrame extends JFrame {
 
         JButton btnAdopt = new JButton();
         btnAdopt.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 adopt();
             }
@@ -69,6 +70,7 @@ public class AdoptionFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displayAdoptions());
@@ -91,6 +93,7 @@ public class AdoptionFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
 
         system.addListener(new PetShopListener() {
+            @Override
             public void onPetShopEvent(PetShopEvent e) {
                 fillComboBox();
             }

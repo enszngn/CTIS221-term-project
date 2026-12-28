@@ -69,6 +69,7 @@ public class SaleFrame extends JFrame {
 
         JButton btnSell = new JButton();
         btnSell.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 sell();
             }
@@ -79,6 +80,7 @@ public class SaleFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displaySales());
@@ -101,6 +103,7 @@ public class SaleFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
 
         system.addListener(new PetShopListener() {
+            @Override
             public void onPetShopEvent(PetShopEvent e) {
                 fillComboBox();
             }

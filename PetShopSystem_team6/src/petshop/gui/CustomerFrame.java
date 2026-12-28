@@ -85,6 +85,7 @@ public class CustomerFrame extends JFrame {
 
         JButton btnAdd = new JButton();
         btnAdd.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 addCustomer();
             }
@@ -95,6 +96,7 @@ public class CustomerFrame extends JFrame {
 
         JButton btnDelete = new JButton();
         btnDelete.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 deleteCustomer();
             }
@@ -105,6 +107,7 @@ public class CustomerFrame extends JFrame {
 
         JButton btnSearch = new JButton();
         btnSearch.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 searchCustomer();
             }
@@ -115,6 +118,7 @@ public class CustomerFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displayCustomers());

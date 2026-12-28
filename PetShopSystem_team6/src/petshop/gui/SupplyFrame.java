@@ -132,6 +132,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnAdd = new JButton();
         btnAdd.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 addSupply();
             }
@@ -142,6 +143,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnDelete = new JButton();
         btnDelete.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 deleteSupply();
             }
@@ -152,6 +154,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnSearch = new JButton();
         btnSearch.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 searchSupply();
             }
@@ -162,6 +165,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displaySupplies());
@@ -173,6 +177,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnRestock = new JButton();
         btnRestock.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 restock();
             }
@@ -183,6 +188,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnLowStock = new JButton();
         btnLowStock.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lowStock();
             }
@@ -193,6 +199,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnSort = new JButton();
         btnSort.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 sortByPrice();
             }
@@ -214,6 +221,7 @@ public class SupplyFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
 
         categoryCMB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 changeLabels();
             }

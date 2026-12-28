@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.function.Predicate;
 
-import petshop.annotation.FiresEvent;
 import petshop.event.EventType;
 import petshop.event.PetShopEvent;
 import petshop.interfaces.Discountable;
@@ -65,7 +64,6 @@ public class PetShopSystem {
         }
     }
 
-    @FiresEvent(EventType.PET_ADDED)
     public boolean addPet(Pet pet) {
         if (pet.getName().trim().isEmpty() || pet.getBreed().trim().isEmpty()) {
             throw new IllegalArgumentException("Name and breed cannot be empty.");
@@ -81,7 +79,6 @@ public class PetShopSystem {
         return true;
     }
 
-    @FiresEvent(EventType.SUPPLY_ADDED)
     public boolean addSupply(Supply supply) {
         if (supply.getName().trim().isEmpty()) {
             throw new IllegalArgumentException("Name cannot be empty.");
@@ -94,7 +91,6 @@ public class PetShopSystem {
         return true;
     }
 
-    @FiresEvent(EventType.CUSTOMER_ADDED)
     public boolean addCustomer(Customer customer) {
         if (customer.getFullName().trim().isEmpty() || customer.getPhoneNumber().trim().isEmpty()) {
             throw new IllegalArgumentException("Name and phone cannot be empty.");
@@ -109,7 +105,6 @@ public class PetShopSystem {
         return true;
     }
 
-    @FiresEvent(EventType.PET_REMOVED)
     public boolean removePet(int id) {
         Pet removed = null;
         boolean found = false;
@@ -128,7 +123,6 @@ public class PetShopSystem {
         return found;
     }
 
-    @FiresEvent(EventType.SUPPLY_REMOVED)
     public boolean removeSupply(int id) {
         Supply removed = supplies.remove(id);
         if (removed == null) {
@@ -147,7 +141,6 @@ public class PetShopSystem {
         return true;
     }
 
-    @FiresEvent(EventType.CUSTOMER_REMOVED)
     public boolean removeCustomer(int id) {
         Customer c = searchCustomer(id);
         if (c == null) {
@@ -172,7 +165,6 @@ public class PetShopSystem {
         return true;
     }
 
-    @FiresEvent(EventType.STOCK_UPDATED)
     public void restockSupply(int id, int amount) {
         Supply s = searchSupply(id);
         if (s == null) {
@@ -185,7 +177,6 @@ public class PetShopSystem {
         fireEvent(new PetShopEvent(EventType.STOCK_UPDATED, s, s.getName() + " new stock: " + s.getStock()));
     }
 
-    @FiresEvent(EventType.PET_UPDATED)
     public void addVaccination(int petId, Vaccination v) {
         Pet p = searchPet(petId);
         p.addVaccination(v);
@@ -231,7 +222,6 @@ public class PetShopSystem {
         return result;
     }
 
-    @FiresEvent(EventType.SALE_COMPLETED)
     public Sale sellSupply(int customerId, int supplyId, int quantity) {
         Customer c = searchCustomer(customerId);
         Supply s = searchSupply(supplyId);
@@ -256,7 +246,6 @@ public class PetShopSystem {
         return sale;
     }
 
-    @FiresEvent(EventType.PET_ADOPTED)
     public Adoption adoptPet(int customerId, int petId) {
         Customer c = searchCustomer(customerId);
         if (c == null) {
@@ -470,7 +459,6 @@ public class PetShopSystem {
         writer.close();
     }
 
-    @FiresEvent(EventType.DATA_LOADED)
     public void readTxt(String fileName) throws FileNotFoundException {
         File file = new File(fileName);
         Scanner scanner;

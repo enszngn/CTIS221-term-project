@@ -174,6 +174,7 @@ public class PetFrame extends JFrame {
 
         JButton btnAdd = new JButton();
         btnAdd.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 addPet();
             }
@@ -184,6 +185,7 @@ public class PetFrame extends JFrame {
 
         JButton btnDelete = new JButton();
         btnDelete.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 deletePet();
             }
@@ -194,6 +196,7 @@ public class PetFrame extends JFrame {
 
         JButton btnSearch = new JButton();
         btnSearch.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 searchPet();
             }
@@ -204,6 +207,7 @@ public class PetFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displayPets());
@@ -215,6 +219,7 @@ public class PetFrame extends JFrame {
 
         JButton btnSort = new JButton();
         btnSort.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 sortPets();
             }
@@ -225,6 +230,7 @@ public class PetFrame extends JFrame {
 
         JButton btnVaccine = new JButton();
         btnVaccine.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 addVaccine();
             }
@@ -246,6 +252,7 @@ public class PetFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
 
         speciesCMB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 changeLabels();
             }
