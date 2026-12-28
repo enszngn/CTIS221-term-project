@@ -2,17 +2,31 @@ package petshop.model;
 
 import java.time.LocalDate;
 
-// Food is-a Supply.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Food.
+ */
 public class Food extends Supply {
 
+    /** The weight. */
     private double weight;
-    private String expirationDate; // yyyy-MM-dd
+    
+    /** The expiration date. */
+    private String expirationDate;
+    
+    /** The target animal type. */
     private String targetAnimalType;
 
-    // Creates a food item.
-    // The date is not checked here; the GUI checks the format first.
-    // A wrong format causes an error later in isExpired() and discount().
-    // Note: an already expired food can be created and added, but it cannot be sold.
+    /**
+     * Instantiates a new food.
+     *
+     * @param name the name
+     * @param price the price
+     * @param stock the stock
+     * @param weight the weight
+     * @param expirationDate the expiration date
+     * @param targetAnimalType the target animal type
+     */
     public Food(String name, double price, int stock, double weight, String expirationDate, String targetAnimalType) {
         super(name, price, stock);
         this.weight = weight;
@@ -20,44 +34,67 @@ public class Food extends Supply {
         this.targetAnimalType = targetAnimalType;
     }
 
-    // Returns the weight in kg.
+    /**
+     * Gets the weight.
+     *
+     * @return the weight
+     */
     public double getWeight() {
         return weight;
     }
 
-    // Returns the expiration date.
+    /**
+     * Gets the expiration date.
+     *
+     * @return the expiration date
+     */
     public String getExpirationDate() {
         return expirationDate;
     }
 
-    // Returns the animal type the food is for.
+    /**
+     * Gets the target animal type.
+     *
+     * @return the target animal type
+     */
     public String getTargetAnimalType() {
         return targetAnimalType;
     }
 
-    // Checks if the expiration date has passed.
-    // Error: if the date is not in yyyy-MM-dd format, it gives an error.
-    // Note: food that expires today is NOT expired yet.
+    /**
+     * Checks if is expired.
+     *
+     * @return true, if is expired
+     */
     public boolean isExpired() {
         return LocalDate.parse(expirationDate).isBefore(LocalDate.now());
     }
 
-    // Returns the category name.
+    /**
+     * Gets the category.
+     *
+     * @return the category
+     */
     @Override
     public String getCategory() {
         return "Food";
     }
 
-    // Food that expires in the next 30 days (and is not expired yet) gets a discount.
-    // Error: if the date is not in yyyy-MM-dd format, it gives an error.
-    // Note: expired food gets no discount (it cannot be sold anyway).
-    // Food expiring exactly 30 days from today gets no discount.
+    /**
+     * Discount.
+     *
+     * @return true, if successful
+     */
     @Override
     public boolean discount() {
         return !isExpired() && LocalDate.parse(expirationDate).isBefore(LocalDate.now().plusDays(30));
     }
 
-    // Returns the supply info plus the food's own fields.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return super.toString() + ", Weight= " + weight + " kg, Expires= " + expirationDate + ", For= " + targetAnimalType;

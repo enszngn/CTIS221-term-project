@@ -15,26 +15,40 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import petshop.event.PetShopEvent;
-import petshop.exception.InvalidInputException;
 import petshop.exception.PetAlreadyAdoptedException;
-import petshop.exception.PetNotFoundException;
 import petshop.interfaces.PetShopListener;
 import petshop.model.Adoption;
 import petshop.system.PetShopSystem;
 
-// Frame for adopting pets.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class AdoptionFrame.
+ */
 public class AdoptionFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The txt customer id. */
     private JTextField txtCustomerId;
+    
+    /** The pets CMB. */
     private JComboBox<String> petsCMB;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
-    // It also registers a listener, so the combo box is filled again after every event.
+    /**
+     * Instantiates a new adoption frame.
+     *
+     * @param system the system
+     */
     public AdoptionFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Adoptions");
@@ -65,6 +79,7 @@ public class AdoptionFrame extends JFrame {
 
         JButton btnAdopt = new JButton();
         btnAdopt.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 adopt();
             }
@@ -75,6 +90,7 @@ public class AdoptionFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displayAdoptions());
@@ -96,8 +112,8 @@ public class AdoptionFrame extends JFrame {
         outputTA.setEditable(false);
         scrollPane.setViewportView(outputTA);
 
-        // when data changes, the combo box is filled again
         system.addListener(new PetShopListener() {
+            @Override
             public void onPetShopEvent(PetShopEvent e) {
                 fillComboBox();
             }
@@ -105,15 +121,16 @@ public class AdoptionFrame extends JFrame {
         fillComboBox();
     }
 
-    // Fills the pet combo box with "ID-Name" items for the pets that are not adopted.
-    // Note: adopted pets disappear from the list after the PET_ADOPTED event.
+    /**
+     * Fill combo box.
+     */
     private void fillComboBox() {
         petsCMB.setModel(new DefaultComboBoxModel<String>(system.getAvailablePetNames()));
     }
 
-    // The customer in the Customer ID field adopts the pet selected in the combo box.
-    // Error: shows a message if the customer ID is not a number, there is no pet in the
-    // combo box, the customer is not found, or the pet is not found / already adopted.
+    /**
+     * Adopt.
+     */
     private void adopt() {
         lblMsg.setText(null);
         if (txtCustomerId.getText().isEmpty()) {
@@ -127,23 +144,23 @@ public class AdoptionFrame extends JFrame {
         try {
             int customerId = Integer.parseInt(txtCustomerId.getText());
             String selected = petsCMB.getSelectedItem().toString();
-            int petId = Integer.parseInt(selected.split("-")[0]); // "2-Karabas" -> 2
+            int petId = Integer.parseInt(selected.split("-")[0]);
 
             Adoption a = system.adoptPet(customerId, petId);
             outputTA.setText("Adopted: " + a);
             clear();
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter a valid customer ID.");
-        } catch (InvalidInputException ex) {
-            lblMsg.setText(ex.getMessage());
-        } catch (PetNotFoundException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         } catch (PetAlreadyAdoptedException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    // Clears the text fields.
+    /**
+     * Clear.
+     */
     private void clear() {
         txtCustomerId.setText(null);
     }

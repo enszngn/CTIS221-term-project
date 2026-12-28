@@ -1,22 +1,35 @@
 package petshop.model;
 
-import petshop.exception.InsufficientStockException;
 import petshop.interfaces.Discountable;
 
-// Abstract superclass of Food, Litter and Toy.
-// Every supply gets a unique ID from the static counter totalSupplyTypes.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Supply.
+ */
 public abstract class Supply implements Discountable {
 
+    /** The total supply types. */
     private static int totalSupplyTypes = 0;
 
+    /** The supply id. */
     private final int supplyId;
+    
+    /** The name. */
     private String name;
+    
+    /** The price. */
     private double price;
+    
+    /** The stock. */
     private int stock;
 
-    // Creates a supply. The ID is the next value of totalSupplyTypes.
-    // The data is NOT checked here; PetShopSystem.addSupply checks it.
-    // Note: the ID is used even if addSupply rejects the supply, so IDs can have gaps.
+    /**
+     * Instantiates a new supply.
+     *
+     * @param name the name
+     * @param price the price
+     * @param stock the stock
+     */
     public Supply(String name, double price, int stock) {
         totalSupplyTypes++;
         this.supplyId = totalSupplyTypes;
@@ -25,80 +38,123 @@ public abstract class Supply implements Discountable {
         this.stock = stock;
     }
 
-    // Returns the unique ID.
+    /**
+     * Gets the supply id.
+     *
+     * @return the supply id
+     */
     public int getSupplyId() {
         return supplyId;
     }
 
-    // Returns the name.
+    /**
+     * Gets the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
-    // Returns the unit price without the discount.
+    /**
+     * Gets the price.
+     *
+     * @return the price
+     */
     public double getPrice() {
         return price;
     }
 
-    // Changes the unit price.
-    // Note: 0 or a negative price is not checked here. Old sales keep their price.
+    /**
+     * Sets the price.
+     *
+     * @param price the new price
+     */
     public void setPrice(double price) {
         this.price = price;
     }
 
-    // Returns how many are in stock.
+    /**
+     * Gets the stock.
+     *
+     * @return the stock
+     */
     public int getStock() {
         return stock;
     }
 
-    // Adds the amount to the stock.
-    // The amount is not checked here; restockSupply checks it.
-    // Note: a negative amount decreases the stock and can make it negative.
+    /**
+     * Increase stock.
+     *
+     * @param amount the amount
+     */
     public void increaseStock(int amount) {
         stock += amount;
     }
 
-    // Removes the amount from the stock.
-    // Error: throws InsufficientStockException (unchecked) if the amount is more than
-    // the stock. The stock does not change in that case.
-    // Note: amount equal to the stock is allowed (stock becomes 0).
-    // A negative amount is not checked and increases the stock; sellSupply blocks this.
+    /**
+     * Decrease stock.
+     *
+     * @param amount the amount
+     */
     public void decreaseStock(int amount) {
         if (amount > stock) {
-            throw new InsufficientStockException("Not enough stock for " + name + ". Stock: " + stock);
+            throw new IllegalStateException("Not enough stock for " + name + ". Stock: " + stock);
         }
         stock -= amount;
     }
 
-    // Returns price * stock.
-    // Note: returns 0 when the stock is 0. Uses the normal price, not the discounted one.
+    /**
+     * Gets the inventory value.
+     *
+     * @return the inventory value
+     */
     public double getInventoryValue() {
         return price * stock;
     }
 
-    // Checks if the stock is less than or equal to the threshold.
-    // Note: stock equal to the threshold counts as low stock.
+    /**
+     * Checks if is low stock.
+     *
+     * @param threshold the threshold
+     * @return true, if is low stock
+     */
     public boolean isLowStock(int threshold) {
         return stock <= threshold;
     }
 
-    // Returns the category name.
+    /**
+     * Gets the category.
+     *
+     * @return the category
+     */
     public abstract String getCategory();
 
-    // Returns the supply's information as one line of text.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return "ID= " + supplyId + ", Name= " + name + ", Category= " + getCategory()
                 + ", Price= " + price + " TL, Stock= " + stock;
     }
 
-    // Returns how many supplies were created so far (including rejected and removed ones).
+    /**
+     * Gets the total supply types.
+     *
+     * @return the total supply types
+     */
     public static int getTotalSupplyTypes() {
         return totalSupplyTypes;
     }
 
-    // Changes the supply counter. The next supply gets amount + 1 as its ID.
-    // Used while reading the text file, so the saved IDs do not change.
+    /**
+     * Sets the total supply types.
+     *
+     * @param amount the new total supply types
+     */
     public static void setTotalSupplyTypes(int amount) {
         totalSupplyTypes = amount;
     }

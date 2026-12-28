@@ -16,35 +16,71 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import petshop.comparator.SupplyPriceComparator;
-import petshop.exception.InvalidInputException;
 import petshop.model.Food;
 import petshop.model.Litter;
 import petshop.model.Supply;
 import petshop.model.Toy;
 import petshop.system.PetShopSystem;
 
-// Frame for supplies: add, delete, search, display, restock, low stock, sort.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class SupplyFrame.
+ */
 public class SupplyFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The category CMB. */
     private JComboBox<String> categoryCMB;
+    
+    /** The txt name. */
     private JTextField txtName;
+    
+    /** The txt price. */
     private JTextField txtPrice;
+    
+    /** The txt stock. */
     private JTextField txtStock;
+    
+    /** The lbl extra 1. */
     private JLabel lblExtra1;
+    
+    /** The lbl extra 2. */
     private JLabel lblExtra2;
+    
+    /** The lbl extra 3. */
     private JLabel lblExtra3;
+    
+    /** The txt extra 1. */
     private JTextField txtExtra1;
+    
+    /** The txt extra 2. */
     private JTextField txtExtra2;
+    
+    /** The txt extra 3. */
     private JTextField txtExtra3;
+    
+    /** The txt id. */
     private JTextField txtId;
+    
+    /** The txt amount. */
     private JTextField txtAmount;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
+    /**
+     * Instantiates a new supply frame.
+     *
+     * @param system the system
+     */
     public SupplyFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Supplies");
@@ -135,6 +171,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnAdd = new JButton();
         btnAdd.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 addSupply();
             }
@@ -145,6 +182,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnDelete = new JButton();
         btnDelete.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 deleteSupply();
             }
@@ -155,6 +193,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnSearch = new JButton();
         btnSearch.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 searchSupply();
             }
@@ -165,6 +204,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displaySupplies());
@@ -176,6 +216,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnRestock = new JButton();
         btnRestock.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 restock();
             }
@@ -186,6 +227,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnLowStock = new JButton();
         btnLowStock.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lowStock();
             }
@@ -196,6 +238,7 @@ public class SupplyFrame extends JFrame {
 
         JButton btnSort = new JButton();
         btnSort.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 sortByPrice();
             }
@@ -217,6 +260,7 @@ public class SupplyFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
 
         categoryCMB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 changeLabels();
             }
@@ -224,8 +268,9 @@ public class SupplyFrame extends JFrame {
         changeLabels();
     }
 
-    // Changes the labels of the extra fields when the category combo box changes.
-    // The third field is used only for Food and is disabled for Litter and Toy.
+    /**
+     * Change labels.
+     */
     private void changeLabels() {
         String category = categoryCMB.getSelectedItem().toString();
         if (category.equals("Food")) {
@@ -246,10 +291,9 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Reads the form, creates a Food, Litter or Toy and adds it through the system.
-    // Error: shows a message if a field is empty, price, stock or weight is not a number, the Food
-    // expiration date is not yyyy-MM-dd, or the system rejects the data.
-    // Note: an already expired Food can be added (but not sold).
+    /**
+     * Adds the supply.
+     */
     private void addSupply() {
         lblMsg.setText(null);
         if (txtName.getText().isEmpty() || txtPrice.getText().isEmpty() || txtStock.getText().isEmpty() || txtExtra1.getText().isEmpty() || txtExtra2.getText().isEmpty()
@@ -265,7 +309,7 @@ public class SupplyFrame extends JFrame {
             Supply supply;
             String category = categoryCMB.getSelectedItem().toString();
             if (category.equals("Food")) {
-                LocalDate.parse(txtExtra2.getText()); // check date format
+                LocalDate.parse(txtExtra2.getText());
                 supply = new Food(name, price, stock, Double.parseDouble(txtExtra1.getText()), txtExtra2.getText(), txtExtra3.getText());
             } else if (category.equals("Litter")) {
                 supply = new Litter(name, price, stock, Double.parseDouble(txtExtra1.getText()), txtExtra2.getText());
@@ -280,13 +324,14 @@ public class SupplyFrame extends JFrame {
             lblMsg.setText("Please enter valid numbers.");
         } catch (DateTimeParseException ex) {
             lblMsg.setText("Date must be yyyy-MM-dd.");
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    // Deletes the supply whose ID is in the Supply ID field.
-    // Error: shows a message if the ID is not a number or there is no supply with this ID.
+    /**
+     * Delete supply.
+     */
     private void deleteSupply() {
         lblMsg.setText(null);
         try {
@@ -301,8 +346,9 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Shows the supply whose ID is in the Supply ID field and its inventory value.
-    // Error: shows a message if the ID is not a number or the supply is not found.
+    /**
+     * Search supply.
+     */
     private void searchSupply() {
         lblMsg.setText(null);
         try {
@@ -317,9 +363,9 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Adds the number in the Amount field to the stock of the supply in the Supply ID field.
-    // Error: shows a message if a field is not a number, the supply is not found, or
-    // the amount is 0 or negative.
+    /**
+     * Restock.
+     */
     private void restock() {
         lblMsg.setText(null);
         try {
@@ -329,14 +375,14 @@ public class SupplyFrame extends JFrame {
             outputTA.setText("Restocked: " + system.searchSupply(id));
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    // Shows the supplies whose stock is less than or equal to the number in the Amount field.
-    // Error: shows a message if the amount is not a number.
-    // Note: with no matching supply it shows [].
+    /**
+     * Low stock.
+     */
     private void lowStock() {
         lblMsg.setText(null);
         try {
@@ -347,14 +393,17 @@ public class SupplyFrame extends JFrame {
         }
     }
 
-    // Shows all supplies sorted by price, cheapest first (SupplyPriceComparator).
-    // Note: the system's own data is not changed; only a copy is sorted.
+    /**
+     * Sort by price.
+     */
     private void sortByPrice() {
         lblMsg.setText(null);
         outputTA.setText(system.getSortedSupplies(new SupplyPriceComparator()).toString());
     }
 
-    // Clears the text fields.
+    /**
+     * Clear.
+     */
     private void clear() {
         txtName.setText(null);
         txtPrice.setText(null);

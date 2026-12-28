@@ -4,25 +4,48 @@ import java.util.ArrayList;
 
 import petshop.interfaces.Discountable;
 
-// Abstract superclass of Dog, Cat and Bird.
-// Every pet gets a unique ID from the static counter totalPets.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Pet.
+ */
 public abstract class Pet implements Comparable<Pet>, Discountable {
 
+    /** The total pets. */
     private static int totalPets = 0;
 
+    /** The pet id. */
     private final int petId;
+    
+    /** The name. */
     private String name;
+    
+    /** The age. */
     private int age;
+    
+    /** The gender. */
     private String gender;
+    
+    /** The breed. */
     private String breed;
+    
+    /** The adoption fee. */
     private double adoptionFee;
+    
+    /** The adopted. */
     private boolean adopted;
-    private ArrayList<Vaccination> vaccinations = new ArrayList<Vaccination>(); // has-a
+    
+    /** The vaccinations. */
+    private ArrayList<Vaccination> vaccinations = new ArrayList<Vaccination>();
 
-    // Creates a pet. The ID is the next value of totalPets. A new pet is not adopted.
-    // The data is NOT checked here; PetShopSystem.addPet checks it.
-    // Note: the ID is used even if addPet later rejects the pet,
-    // so there can be gaps in the IDs (1, 2, 4 ...).
+    /**
+     * Instantiates a new pet.
+     *
+     * @param name the name
+     * @param age the age
+     * @param gender the gender
+     * @param breed the breed
+     * @param adoptionFee the adoption fee
+     */
     public Pet(String name, int age, String gender, String breed, double adoptionFee) {
         totalPets++;
         this.petId = totalPets;
@@ -34,69 +57,110 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
         this.adopted = false;
     }
 
-    // Returns the unique ID of the pet.
+    /**
+     * Gets the pet id.
+     *
+     * @return the pet id
+     */
     public int getPetId() {
         return petId;
     }
 
-    // Returns the name.
+    /**
+     * Gets the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
-    // Returns the age in years.
+    /**
+     * Gets the age.
+     *
+     * @return the age
+     */
     public int getAge() {
         return age;
     }
 
-    // Returns the gender.
+    /**
+     * Gets the gender.
+     *
+     * @return the gender
+     */
     public String getGender() {
         return gender;
     }
 
-    // Returns the breed.
+    /**
+     * Gets the breed.
+     *
+     * @return the breed
+     */
     public String getBreed() {
         return breed;
     }
 
-    // Returns the adoption fee without the discount.
+    /**
+     * Gets the adoption fee.
+     *
+     * @return the adoption fee
+     */
     public double getAdoptionFee() {
         return adoptionFee;
     }
 
-    // Changes the adoption fee.
-    // Note: a negative value is not checked here. Old adoptions keep their fee.
+    /**
+     * Sets the adoption fee.
+     *
+     * @param fee the new adoption fee
+     */
     public void setAdoptionFee(double fee) {
         this.adoptionFee = fee;
     }
 
-    // Tells whether the pet is adopted.
+    /**
+     * Checks if is adopted.
+     *
+     * @return true, if is adopted
+     */
     public boolean isAdopted() {
         return adopted;
     }
 
-    // Marks the pet as adopted or not adopted. Normally only adoptPet calls it.
-    // Note: setting it back to false does not delete the adoption record.
+    /**
+     * Sets the adopted.
+     *
+     * @param adopted the new adopted
+     */
     public void setAdopted(boolean adopted) {
         this.adopted = adopted;
     }
 
-    // Adds a vaccination record to the pet.
-    // Note: the same vaccine can be added more than once. The dates are not checked here
-    // (the GUI checks the format before calling this).
+    /**
+     * Adds the vaccination.
+     *
+     * @param v the v
+     */
     public void addVaccination(Vaccination v) {
         vaccinations.add(v);
     }
 
-    // Returns the vaccination list of the pet.
-    // Note: this is the real list, not a copy, so changing it changes the pet.
+    /**
+     * Gets the vaccinations.
+     *
+     * @return the vaccinations
+     */
     public ArrayList<Vaccination> getVaccinations() {
         return vaccinations;
     }
 
-    // Checks if the pet has at least one vaccination and none of them is due.
-    // Note: a pet with no vaccinations is NOT fully vaccinated.
-    // A vaccine due today counts as due.
+    /**
+     * Checks if is fully vaccinated.
+     *
+     * @return true, if is fully vaccinated
+     */
     public boolean isFullyVaccinated() {
         boolean vaccinated = !vaccinations.isEmpty();
         for (int i = 0; i < vaccinations.size() && vaccinated; i++) {
@@ -107,22 +171,37 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
         return vaccinated;
     }
 
-    // Calculates the monthly care cost. Each subclass calculates it differently.
+    /**
+     * Calculate care cost.
+     *
+     * @return the double
+     */
     public abstract double calculateCareCost();
 
-    // Returns the species name.
+    /**
+     * Gets the species.
+     *
+     * @return the species
+     */
     public abstract String getSpecies();
 
-    // Compares two pets by name, ignoring case. Used for the default sorting.
-    // Note: two different pets with the same name return 0, although
-    // equals() says they are different (equals uses the ID).
+    /**
+     * Compare to.
+     *
+     * @param other the other
+     * @return the int
+     */
     @Override
     public int compareTo(Pet other) {
         return name.compareToIgnoreCase(other.name);
     }
 
-    // Two pets are equal if their IDs are equal.
-    // Returns false for null or for an object that is not a Pet.
+    /**
+     * Equals.
+     *
+     * @param o the o
+     * @return true, if successful
+     */
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Pet)) {
@@ -131,13 +210,21 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
         return petId == ((Pet) o).petId;
     }
 
-    // Returns the hash code. It uses the ID, like equals().
+    /**
+     * Hash code.
+     *
+     * @return the int
+     */
     @Override
     public int hashCode() {
         return petId;
     }
 
-    // Returns the pet's information as one line of text.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return "ID= " + petId + ", Name= " + name + ", Species= " + getSpecies() + ", Breed= " + breed
@@ -145,13 +232,20 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
                 + ", Adopted= " + adopted + ", Vaccinated= " + isFullyVaccinated();
     }
 
-    // Returns how many pets were created so far (including rejected and removed ones).
+    /**
+     * Gets the total pets.
+     *
+     * @return the total pets
+     */
     public static int getTotalPets() {
         return totalPets;
     }
 
-    // Changes the pet counter. The next pet gets amount + 1 as its ID.
-    // Note: setting a smaller value can create pets with the same ID as old pets.
+    /**
+     * Sets the total pets.
+     *
+     * @param amount the new total pets
+     */
     public static void setTotalPets(int amount) {
         totalPets = amount;
     }

@@ -1,31 +1,56 @@
 package petshop.event;
 
-// Event object that PetShopSystem sends to its listeners. The fields cannot change.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class PetShopEvent.
+ */
 public class PetShopEvent {
 
+    /** The type. */
     private final EventType type;
+    
+    /** The source. */
     private final Object source;
+    
+    /** The message. */
     private final String message;
 
-    // Creates an event.
-    // Null values are accepted.
+    /**
+     * Instantiates a new pet shop event.
+     *
+     * @param type the type
+     * @param source the source
+     * @param message the message
+     */
     public PetShopEvent(EventType type, Object source, String message) {
         this.type = type;
         this.source = source;
         this.message = message;
     }
 
-    // Returns the event type.
+    /**
+     * Gets the type.
+     *
+     * @return the type
+     */
     public EventType getType() {
         return type;
     }
 
-    // Returns the object the event is about. It must be cast to use it (e.g. (Pet) e.getSource()).
+    /**
+     * Gets the source.
+     *
+     * @return the source
+     */
     public Object getSource() {
         return source;
     }
 
-    // Returns the message.
+    /**
+     * Gets the message.
+     *
+     * @return the message
+     */
     public String getMessage() {
         return message;
     }

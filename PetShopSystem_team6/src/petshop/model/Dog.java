@@ -1,16 +1,31 @@
 package petshop.model;
 
-// Dog is-a Pet.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Dog.
+ */
 public class Dog extends Pet {
 
+    /** The Constant WALK_COST_PER_MINUTE. */
     private static final double WALK_COST_PER_MINUTE = 5;
 
+    /** The trained. */
     private boolean trained;
+    
+    /** The daily walk minutes. */
     private int dailyWalkMinutes;
 
-    // Creates a dog.
-    // The values are not checked here.
-    // Note: negative walk minutes are accepted and make the care cost lower.
+    /**
+     * Instantiates a new dog.
+     *
+     * @param name the name
+     * @param age the age
+     * @param gender the gender
+     * @param breed the breed
+     * @param adoptionFee the adoption fee
+     * @param trained the trained
+     * @param dailyWalkMinutes the daily walk minutes
+     */
     public Dog(String name, int age, String gender, String breed, double adoptionFee,
                boolean trained, int dailyWalkMinutes) {
         super(name, age, gender, breed, adoptionFee);
@@ -18,41 +33,63 @@ public class Dog extends Pet {
         this.dailyWalkMinutes = dailyWalkMinutes;
     }
 
-    // Tells whether the dog is trained.
+    /**
+     * Checks if is trained.
+     *
+     * @return true, if is trained
+     */
     public boolean isTrained() {
         return trained;
     }
 
-    // Returns the daily walking minutes.
+    /**
+     * Gets the daily walk minutes.
+     *
+     * @return the daily walk minutes
+     */
     public int getDailyWalkMinutes() {
         return dailyWalkMinutes;
     }
 
-    // Monthly care cost = 300 + walk minutes * 5, plus 200 TL training if not trained.
-    // Note: a trained dog with 0 walk minutes costs the minimum, 300 TL.
+    /**
+     * Calculate care cost.
+     *
+     * @return the double
+     */
     @Override
     public double calculateCareCost() {
         double cost = 300 + dailyWalkMinutes * WALK_COST_PER_MINUTE;
         if (!trained) {
-            cost += 200; // training cost
+            cost += 200;
         }
         return cost;
     }
 
-    // Returns the species name.
+    /**
+     * Gets the species.
+     *
+     * @return the species
+     */
     @Override
     public String getSpecies() {
         return "Dog";
     }
 
-    // Dogs that are 8 years or older get a discount.
-    // Note: exactly 8 years gets the discount, 7 years does not.
+    /**
+     * Discount.
+     *
+     * @return true, if successful
+     */
     @Override
     public boolean discount() {
         return getAge() >= 8;
     }
 
-    // Returns the pet info plus the dog's own fields.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return super.toString() + ", Trained= " + trained + ", Walk= " + dailyWalkMinutes + " min";

@@ -17,8 +17,6 @@ import javax.swing.border.EmptyBorder;
 
 import petshop.comparator.PetAgeComparator;
 import petshop.comparator.PetFeeComparator;
-import petshop.exception.InvalidInputException;
-import petshop.exception.PetNotFoundException;
 import petshop.model.Bird;
 import petshop.model.Cat;
 import petshop.model.Dog;
@@ -26,31 +24,74 @@ import petshop.model.Pet;
 import petshop.model.Vaccination;
 import petshop.system.PetShopSystem;
 
-// Frame for pets: add, delete, search, display, sort and add vaccination.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class PetFrame.
+ */
 public class PetFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The species CMB. */
     private JComboBox<String> speciesCMB;
+    
+    /** The gender CMB. */
     private JComboBox<String> genderCMB;
+    
+    /** The sort CMB. */
     private JComboBox<String> sortCMB;
+    
+    /** The txt name. */
     private JTextField txtName;
+    
+    /** The txt age. */
     private JTextField txtAge;
+    
+    /** The txt breed. */
     private JTextField txtBreed;
+    
+    /** The txt fee. */
     private JTextField txtFee;
+    
+    /** The lbl extra 1. */
     private JLabel lblExtra1;
+    
+    /** The lbl extra 2. */
     private JLabel lblExtra2;
+    
+    /** The txt extra 1. */
     private JTextField txtExtra1;
+    
+    /** The txt extra 2. */
     private JTextField txtExtra2;
+    
+    /** The txt id. */
     private JTextField txtId;
+    
+    /** The txt vaccine. */
     private JTextField txtVaccine;
+    
+    /** The txt date given. */
     private JTextField txtDateGiven;
+    
+    /** The txt next due. */
     private JTextField txtNextDue;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
+    /**
+     * Instantiates a new pet frame.
+     *
+     * @param system the system
+     */
     public PetFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Pets");
@@ -178,6 +219,7 @@ public class PetFrame extends JFrame {
 
         JButton btnAdd = new JButton();
         btnAdd.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 addPet();
             }
@@ -188,6 +230,7 @@ public class PetFrame extends JFrame {
 
         JButton btnDelete = new JButton();
         btnDelete.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 deletePet();
             }
@@ -198,6 +241,7 @@ public class PetFrame extends JFrame {
 
         JButton btnSearch = new JButton();
         btnSearch.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 searchPet();
             }
@@ -208,6 +252,7 @@ public class PetFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displayPets());
@@ -219,6 +264,7 @@ public class PetFrame extends JFrame {
 
         JButton btnSort = new JButton();
         btnSort.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 sortPets();
             }
@@ -229,6 +275,7 @@ public class PetFrame extends JFrame {
 
         JButton btnVaccine = new JButton();
         btnVaccine.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 addVaccine();
             }
@@ -250,6 +297,7 @@ public class PetFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
 
         speciesCMB.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 changeLabels();
             }
@@ -257,9 +305,9 @@ public class PetFrame extends JFrame {
         changeLabels();
     }
 
-    // Changes the labels of the last two fields when the species combo box changes
-    // (Dog: trained / walk minutes, Cat: hair length / neutered, Bird: can fly / can talk).
-    // Note: the old text in the fields is not cleared.
+    /**
+     * Change labels.
+     */
     private void changeLabels() {
         String species = speciesCMB.getSelectedItem().toString();
         if (species.equals("Dog")) {
@@ -274,11 +322,9 @@ public class PetFrame extends JFrame {
         }
     }
 
-    // Reads the form, creates a Dog, Cat or Bird and adds it through the system.
-    // Error: shows a message if a field is empty, if age, fee, walk minutes or hair length is not a number,
-    // if the system rejects the data (InvalidInputException), or if the shop is full.
-    // Note: for yes/no fields, only "yes" (any case) means true; anything else,
-    // even "y", means false. Decimals must use a dot (10.5), not a comma.
+    /**
+     * Adds the pet.
+     */
     private void addPet() {
         lblMsg.setText(null);
         if (txtName.getText().isEmpty() || txtAge.getText().isEmpty() || txtBreed.getText().isEmpty() || txtFee.getText().isEmpty() || txtExtra1.getText().isEmpty() || txtExtra2.getText().isEmpty()) {
@@ -312,14 +358,14 @@ public class PetFrame extends JFrame {
             }
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    // Deletes the pet whose ID is in the Pet ID field.
-    // Error: shows a message if the ID is not a number or there is no pet with this ID.
-    // Note: adopted pets can also be deleted.
+    /**
+     * Delete pet.
+     */
     private void deletePet() {
         lblMsg.setText(null);
         try {
@@ -334,11 +380,9 @@ public class PetFrame extends JFrame {
         }
     }
 
-    // Searches by ID if the Pet ID field has a number and shows the pet, its care cost
-    // and vaccinations. If the ID field is empty or not a number, it searches by the text
-    // in the Name field instead.
-    // Error: shows a message if there is no pet with the given ID.
-    // Note: if both the ID and Name fields are empty, all pets are listed.
+    /**
+     * Search pet.
+     */
     private void searchPet() {
         lblMsg.setText(null);
         try {
@@ -346,16 +390,15 @@ public class PetFrame extends JFrame {
             Pet pet = system.searchPet(id);
             outputTA.setText(pet + "\nCare Cost= " + pet.calculateCareCost() + " TL\nVaccinations= " + pet.getVaccinations());
         } catch (NumberFormatException ex) {
-            // no ID given -> search by name
             outputTA.setText(system.searchPetsByName(txtName.getText()).toString());
-        } catch (PetNotFoundException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    // Shows all pets sorted by the option chosen in the Sort By combo box
-    // (Name uses compareTo, Age and Fee use the comparator classes).
-    // Note: the list is shown on one line in [ ] brackets. With no pets it shows [].
+    /**
+     * Sort pets.
+     */
     private void sortPets() {
         lblMsg.setText(null);
         String choice = sortCMB.getSelectedItem().toString();
@@ -364,14 +407,13 @@ public class PetFrame extends JFrame {
         } else if (choice.equals("Fee")) {
             outputTA.setText(system.getSortedPets(new PetFeeComparator()).toString());
         } else {
-            outputTA.setText(system.getSortedPets(null).toString()); // by name
+            outputTA.setText(system.getSortedPets(null).toString());
         }
     }
 
-    // Adds a vaccination to the pet whose ID is in the Pet ID field.
-    // Error: shows a message if a field is empty, the ID is not a number, a date is not
-    // in yyyy-MM-dd format, or there is no pet with this ID.
-    // Note: the next due date can be before the date given.
+    /**
+     * Adds the vaccine.
+     */
     private void addVaccine() {
         lblMsg.setText(null);
         if (txtId.getText().isEmpty() || txtVaccine.getText().isEmpty() || txtDateGiven.getText().isEmpty() || txtNextDue.getText().isEmpty()) {
@@ -380,7 +422,7 @@ public class PetFrame extends JFrame {
         }
         try {
             int id = Integer.parseInt(txtId.getText());
-            LocalDate.parse(txtDateGiven.getText()); // check date format
+            LocalDate.parse(txtDateGiven.getText());
             LocalDate.parse(txtNextDue.getText());
             system.addVaccination(id, new Vaccination(txtVaccine.getText(), txtDateGiven.getText(), txtNextDue.getText()));
             outputTA.setText("Vaccine added: " + system.searchPet(id));
@@ -389,12 +431,14 @@ public class PetFrame extends JFrame {
             lblMsg.setText("Please enter a valid ID.");
         } catch (DateTimeParseException ex) {
             lblMsg.setText("Date must be yyyy-MM-dd.");
-        } catch (PetNotFoundException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    // Clears the text fields.
+    /**
+     * Clear.
+     */
     private void clear() {
         txtName.setText(null);
         txtAge.setText(null);

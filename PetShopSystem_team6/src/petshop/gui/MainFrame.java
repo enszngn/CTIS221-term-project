@@ -2,6 +2,7 @@ package petshop.gui;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -11,36 +12,53 @@ import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 
 import petshop.event.PetShopEvent;
-import petshop.exception.InvalidInputException;
 import petshop.interfaces.PetShopListener;
 import petshop.system.PetShopSystem;
 
-// Main window. Opens the other frames and shows every event in the text area.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class MainFrame.
+ */
 public class MainFrame extends JFrame implements PetShopListener {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The log TA. */
     private JTextArea logTA;
 
-    // text file name
+    /** The file name. */
     private final String fileName = "petshop.txt";
 
-    // frames
+    /** The pet frame. */
     private PetFrame petFrame;
+    
+    /** The supply frame. */
     private SupplyFrame supplyFrame;
+    
+    /** The customer frame. */
     private CustomerFrame customerFrame;
+    
+    /** The sale frame. */
     private SaleFrame saleFrame;
+    
+    /** The adoption frame. */
     private AdoptionFrame adoptionFrame;
+    
+    /** The report frame. */
     private ReportFrame reportFrame;
 
-    // Creates the main frame and all the other frames once, registers itself as a
-    // listener of the system and reads the saved data from the text file.
-    // Note: each button shows the same frame again, so a frame is never opened twice.
-    // Closing the main window closes the whole program.
+    /**
+     * Instantiates a new main frame.
+     *
+     * @param system the system
+     */
     public MainFrame(PetShopSystem system) {
         this.system = system;
-        system.addListener(this); // MainFrame is notified when data changes
+        system.addListener(this);
 
         petFrame = new PetFrame(system);
         supplyFrame = new SupplyFrame(system);
@@ -60,6 +78,7 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnPets = new JButton();
         btnPets.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 petFrame.setVisible(true);
             }
@@ -70,6 +89,7 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnSupplies = new JButton();
         btnSupplies.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 supplyFrame.setVisible(true);
             }
@@ -80,6 +100,7 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnCustomers = new JButton();
         btnCustomers.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 customerFrame.setVisible(true);
             }
@@ -90,6 +111,7 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnSales = new JButton();
         btnSales.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 saleFrame.setVisible(true);
             }
@@ -100,6 +122,7 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnAdoptions = new JButton();
         btnAdoptions.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 adoptionFrame.setVisible(true);
             }
@@ -110,6 +133,7 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnReports = new JButton();
         btnReports.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 reportFrame.setVisible(true);
             }
@@ -120,6 +144,7 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnRead = new JButton();
         btnRead.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 readFile();
             }
@@ -130,6 +155,7 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnSave = new JButton();
         btnSave.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 saveFile();
             }
@@ -149,28 +175,36 @@ public class MainFrame extends JFrame implements PetShopListener {
         readFile();
     }
 
-    // Reads the data from the text file. The data in the program is replaced.
-    // Error: writes a message to the log area if the file does not exist or is not valid.
+    /**
+     * Read file.
+     */
     private void readFile() {
         try {
             system.readTxt(fileName);
-        } catch (InvalidInputException ex) {
+        } catch (FileNotFoundException ex) {
+            logTA.append(ex.getMessage() + "\n");
+        } catch (IllegalArgumentException ex) {
             logTA.append(ex.getMessage() + "\n");
         }
     }
 
-    // Saves the data to the text file.
-    // Error: writes a message to the log area if the file cannot be written.
+    /**
+     * Save file.
+     */
     private void saveFile() {
         try {
             system.saveTxt(fileName);
             logTA.append("File is saved: " + fileName + "\n");
-        } catch (InvalidInputException ex) {
+        } catch (FileNotFoundException ex) {
             logTA.append(ex.getMessage() + "\n");
         }
     }
 
-    // Called by the system after every change. Writes the event to the log area.
+    /**
+     * On pet shop event.
+     *
+     * @param e the e
+     */
     @Override
     public void onPetShopEvent(PetShopEvent e) {
         logTA.append(e.getType() + ": " + e.getMessage() + "\n");

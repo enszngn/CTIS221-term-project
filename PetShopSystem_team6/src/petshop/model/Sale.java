@@ -2,23 +2,41 @@ package petshop.model;
 
 import petshop.interfaces.Discountable;
 
-// A sale. Sale has-a Customer and has-a Supply.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Sale.
+ */
 public class Sale {
 
-    private static int count = 0; // used to create sale IDs
+    /** The count. */
+    private static int count = 0;
 
+    /** The sale id. */
     private final int saleId;
+    
+    /** The customer. */
     private Customer customer;
+    
+    /** The supply. */
     private Supply supply;
+    
+    /** The quantity. */
     private int quantity;
+    
+    /** The sale date. */
     private String saleDate;
+    
+    /** The unit price. */
     private double unitPrice;
 
-    // Creates a sale. The unit price is saved now: if the supply has a discount,
-    // the price is 10% lower.
-    // Nothing is checked here;
-    // sellSupply checks the stock and the quantity.
-    // Note: later price changes of the supply do not change this sale.
+    /**
+     * Instantiates a new sale.
+     *
+     * @param customer the customer
+     * @param supply the supply
+     * @param quantity the quantity
+     * @param saleDate the sale date
+     */
     public Sale(Customer customer, Supply supply, int quantity, String saleDate) {
         count++;
         this.saleId = count;
@@ -32,55 +50,94 @@ public class Sale {
         }
     }
 
-    // Returns the sale ID.
+    /**
+     * Gets the sale id.
+     *
+     * @return the sale id
+     */
     public int getSaleId() {
         return saleId;
     }
 
-    // Returns the buyer.
+    /**
+     * Gets the customer.
+     *
+     * @return the customer
+     */
     public Customer getCustomer() {
         return customer;
     }
 
-    // Returns the sold supply.
+    /**
+     * Gets the supply.
+     *
+     * @return the supply
+     */
     public Supply getSupply() {
         return supply;
     }
 
-    // Returns how many were sold.
+    /**
+     * Gets the quantity.
+     *
+     * @return the quantity
+     */
     public int getQuantity() {
         return quantity;
     }
 
-    // Returns the sale date.
+    /**
+     * Gets the sale date.
+     *
+     * @return the sale date
+     */
     public String getSaleDate() {
         return saleDate;
     }
 
-    // Returns the price of one item in this sale (with the discount if there was one).
+    /**
+     * Gets the unit price.
+     *
+     * @return the unit price
+     */
     public double getUnitPrice() {
         return unitPrice;
     }
 
-    // Changes the unit price. Used while reading the text file, so an old sale keeps its price.
+    /**
+     * Sets the unit price.
+     *
+     * @param unitPrice the new unit price
+     */
     public void setUnitPrice(double unitPrice) {
         this.unitPrice = unitPrice;
     }
 
-    // Returns unit price * quantity.
+    /**
+     * Calculate total.
+     *
+     * @return the double
+     */
     public double calculateTotal() {
         return unitPrice * quantity;
     }
 
-    // Returns the sale as one line of text.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return "Sale ID= " + saleId + ", Date= " + saleDate + ", Customer= " + customer.getFullName()
                 + ", Supply= " + supply.getName() + ", Quantity= " + quantity + ", Total= " + calculateTotal() + " TL";
     }
 
-    // Changes the sale counter. The next sale gets amount + 1 as its ID.
-    // Used while reading the text file, so the saved IDs do not change.
+    /**
+     * Sets the count.
+     *
+     * @param amount the new count
+     */
     public static void setCount(int amount) {
         count = amount;
     }

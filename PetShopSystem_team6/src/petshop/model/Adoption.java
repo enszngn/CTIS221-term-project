@@ -2,22 +2,37 @@ package petshop.model;
 
 import petshop.interfaces.Discountable;
 
-// An adoption. Adoption has-a Pet and has-a Customer.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Adoption.
+ */
 public class Adoption {
 
-    private static int count = 0; // used to create adoption IDs
+    /** The count. */
+    private static int count = 0;
 
+    /** The adoption id. */
     private final int adoptionId;
+    
+    /** The pet. */
     private Pet pet;
+    
+    /** The customer. */
     private Customer customer;
+    
+    /** The adoption date. */
     private String adoptionDate;
+    
+    /** The adoption fee. */
     private double adoptionFee;
 
-    // Creates an adoption. The fee is saved now: if the pet has a discount,
-    // the fee is 10% lower.
-    // Nothing is checked here;
-    // adoptPet checks that the pet is not adopted.
-    // Note: later fee changes of the pet do not change this adoption.
+    /**
+     * Instantiates a new adoption.
+     *
+     * @param pet the pet
+     * @param customer the customer
+     * @param adoptionDate the adoption date
+     */
     public Adoption(Pet pet, Customer customer, String adoptionDate) {
         count++;
         this.adoptionId = count;
@@ -30,45 +45,76 @@ public class Adoption {
         }
     }
 
-    // Returns the adoption ID.
+    /**
+     * Gets the adoption id.
+     *
+     * @return the adoption id
+     */
     public int getAdoptionId() {
         return adoptionId;
     }
 
-    // Returns the adopted pet.
+    /**
+     * Gets the pet.
+     *
+     * @return the pet
+     */
     public Pet getPet() {
         return pet;
     }
 
-    // Returns the new owner.
+    /**
+     * Gets the customer.
+     *
+     * @return the customer
+     */
     public Customer getCustomer() {
         return customer;
     }
 
-    // Returns the adoption date.
+    /**
+     * Gets the adoption date.
+     *
+     * @return the adoption date
+     */
     public String getAdoptionDate() {
         return adoptionDate;
     }
 
-    // Returns the fee that was paid (with the discount if there was one).
+    /**
+     * Gets the adoption fee.
+     *
+     * @return the adoption fee
+     */
     public double getAdoptionFee() {
         return adoptionFee;
     }
 
-    // Changes the fee. Used while reading the text file, so an old adoption keeps its fee.
+    /**
+     * Sets the adoption fee.
+     *
+     * @param adoptionFee the new adoption fee
+     */
     public void setAdoptionFee(double adoptionFee) {
         this.adoptionFee = adoptionFee;
     }
 
-    // Returns the adoption as one line of text.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return "Adoption ID= " + adoptionId + ", Date= " + adoptionDate + ", Customer= " + customer.getFullName()
                 + ", Pet= " + pet.getName() + " (" + pet.getSpecies() + "), Fee= " + adoptionFee + " TL";
     }
 
-    // Changes the adoption counter. The next adoption gets amount + 1 as its ID.
-    // Used while reading the text file, so the saved IDs do not change.
+    /**
+     * Sets the count.
+     *
+     * @param amount the new count
+     */
     public static void setCount(int amount) {
         count = amount;
     }

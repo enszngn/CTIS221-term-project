@@ -2,36 +2,61 @@ package petshop.util;
 
 import java.util.ArrayList;
 
-// Generic report class. T can be any type: Sale, Pet, Supply ...
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Report.
+ *
+ * @param <T> the generic type
+ */
 public class Report<T> {
 
+    /** The title. */
     private String title;
+    
+    /** The items. */
     private ArrayList<T> items = new ArrayList<T>();
 
-    // Creates an empty report.
+    /**
+     * Instantiates a new report.
+     *
+     * @param title the title
+     */
     public Report(String title) {
         this.title = title;
     }
 
-    // Adds an item to the report.
-    // Note: null and duplicate items are accepted; null is printed as "null".
+    /**
+     * Adds the item.
+     *
+     * @param item the item
+     */
     public void addItem(T item) {
         items.add(item);
     }
 
-    // Returns the items.
-    // Note: this is the real list, not a copy.
+    /**
+     * Gets the items.
+     *
+     * @return the items
+     */
     public ArrayList<T> getItems() {
         return items;
     }
 
-    // Returns the number of items.
+    /**
+     * Gets the count.
+     *
+     * @return the count
+     */
     public int getCount() {
         return items.size();
     }
 
-    // Builds the report text: the title, one line for each item, and the item count.
-    // Note: an empty report has only the title and "Total items: 0".
+    /**
+     * Generate.
+     *
+     * @return the string
+     */
     public String generate() {
         String result = "=== " + title + " ===\n";
         for (T item : items) {

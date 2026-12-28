@@ -12,25 +12,47 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
-import petshop.exception.InvalidInputException;
 import petshop.model.Customer;
 import petshop.system.PetShopSystem;
 
-// Frame for customers: add, delete, search, display.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class CustomerFrame.
+ */
 public class CustomerFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The txt first name. */
     private JTextField txtFirstName;
+    
+    /** The txt last name. */
     private JTextField txtLastName;
+    
+    /** The txt phone. */
     private JTextField txtPhone;
+    
+    /** The txt email. */
     private JTextField txtEmail;
+    
+    /** The txt id. */
     private JTextField txtId;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
+    /**
+     * Instantiates a new customer frame.
+     *
+     * @param system the system
+     */
     public CustomerFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Customers");
@@ -88,6 +110,7 @@ public class CustomerFrame extends JFrame {
 
         JButton btnAdd = new JButton();
         btnAdd.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 addCustomer();
             }
@@ -98,6 +121,7 @@ public class CustomerFrame extends JFrame {
 
         JButton btnDelete = new JButton();
         btnDelete.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 deleteCustomer();
             }
@@ -108,6 +132,7 @@ public class CustomerFrame extends JFrame {
 
         JButton btnSearch = new JButton();
         btnSearch.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 searchCustomer();
             }
@@ -118,6 +143,7 @@ public class CustomerFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displayCustomers());
@@ -140,10 +166,9 @@ public class CustomerFrame extends JFrame {
         scrollPane.setViewportView(outputTA);
     }
 
-    // Creates a customer from the form and adds it through the system.
-    // Error: shows a message if a field is empty, the system rejects the data (e-mail
-    // without '@') or the e-mail is already registered.
-    // Note: the phone can contain letters; it is not checked.
+    /**
+     * Adds the customer.
+     */
     private void addCustomer() {
         lblMsg.setText(null);
         if (txtFirstName.getText().isEmpty() || txtLastName.getText().isEmpty() || txtPhone.getText().isEmpty() || txtEmail.getText().isEmpty()) {
@@ -158,13 +183,14 @@ public class CustomerFrame extends JFrame {
             } else {
                 lblMsg.setText("This e-mail is already registered.");
             }
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    // Deletes the customer whose ID is in the Customer ID field.
-    // Error: shows a message if the ID is not a number or the customer is not found.
+    /**
+     * Delete customer.
+     */
     private void deleteCustomer() {
         lblMsg.setText(null);
         try {
@@ -179,8 +205,9 @@ public class CustomerFrame extends JFrame {
         }
     }
 
-    // Shows the customer whose ID is in the Customer ID field.
-    // Error: shows a message if the ID is not a number or the customer is not found.
+    /**
+     * Search customer.
+     */
     private void searchCustomer() {
         lblMsg.setText(null);
         try {
@@ -195,7 +222,9 @@ public class CustomerFrame extends JFrame {
         }
     }
 
-    // Clears the text fields.
+    /**
+     * Clear.
+     */
     private void clear() {
         txtFirstName.setText(null);
         txtLastName.setText(null);

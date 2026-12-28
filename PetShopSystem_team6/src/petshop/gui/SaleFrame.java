@@ -15,26 +15,42 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import petshop.event.PetShopEvent;
-import petshop.exception.InsufficientStockException;
-import petshop.exception.InvalidInputException;
 import petshop.interfaces.PetShopListener;
 import petshop.model.Sale;
 import petshop.system.PetShopSystem;
 
-// Frame for selling supplies.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class SaleFrame.
+ */
 public class SaleFrame extends JFrame {
 
+    /** The system. */
     private PetShopSystem system;
 
+    /** The content pane. */
     private JPanel contentPane;
+    
+    /** The txt customer id. */
     private JTextField txtCustomerId;
+    
+    /** The supplies CMB. */
     private JComboBox<String> suppliesCMB;
+    
+    /** The txt quantity. */
     private JTextField txtQuantity;
+    
+    /** The lbl msg. */
     private JLabel lblMsg;
+    
+    /** The output TA. */
     private JTextArea outputTA;
 
-    // Creates the frame: the labels, the fields, the buttons and the text area.
-    // It also registers a listener, so the combo box is filled again after every event.
+    /**
+     * Instantiates a new sale frame.
+     *
+     * @param system the system
+     */
     public SaleFrame(PetShopSystem system) {
         this.system = system;
         setTitle("Sales");
@@ -74,6 +90,7 @@ public class SaleFrame extends JFrame {
 
         JButton btnSell = new JButton();
         btnSell.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 sell();
             }
@@ -84,6 +101,7 @@ public class SaleFrame extends JFrame {
 
         JButton btnDisplay = new JButton();
         btnDisplay.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText(null);
                 outputTA.setText(system.displaySales());
@@ -105,8 +123,8 @@ public class SaleFrame extends JFrame {
         outputTA.setEditable(false);
         scrollPane.setViewportView(outputTA);
 
-        // when data changes, the combo box is filled again
         system.addListener(new PetShopListener() {
+            @Override
             public void onPetShopEvent(PetShopEvent e) {
                 fillComboBox();
             }
@@ -114,19 +132,16 @@ public class SaleFrame extends JFrame {
         fillComboBox();
     }
 
-    // Fills the supply combo box with "ID-Name" items for every supply.
-    // Note: it runs after every event, even events not about supplies.
-    // The selected item goes back to the first one.
+    /**
+     * Fill combo box.
+     */
     private void fillComboBox() {
         suppliesCMB.setModel(new DefaultComboBoxModel<String>(system.getSupplyNames()));
     }
 
-    // Sells the selected supply to the customer in the Customer ID field.
-    // The supply ID is taken from the part before "-" in the combo box item.
-    // Error: shows a message if the ID or quantity is not a number, there is no supply
-    // in the combo box, the system rejects the sale (unknown customer, quantity 0 or
-    // negative, expired food), or there is not enough stock.
-    // Note: supply names that contain "-" still work, because only the first part is used.
+    /**
+     * Sell.
+     */
     private void sell() {
         lblMsg.setText(null);
         if (txtCustomerId.getText().isEmpty() || txtQuantity.getText().isEmpty()) {
@@ -140,7 +155,7 @@ public class SaleFrame extends JFrame {
         try {
             int customerId = Integer.parseInt(txtCustomerId.getText());
             String selected = suppliesCMB.getSelectedItem().toString();
-            int supplyId = Integer.parseInt(selected.split("-")[0]); // "3-Cat Food" -> 3
+            int supplyId = Integer.parseInt(selected.split("-")[0]);
             int quantity = Integer.parseInt(txtQuantity.getText());
 
             Sale sale = system.sellSupply(customerId, supplyId, quantity);
@@ -148,14 +163,16 @@ public class SaleFrame extends JFrame {
             clear();
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
-        } catch (InvalidInputException ex) {
+        } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
-        } catch (InsufficientStockException ex) {
+        } catch (IllegalStateException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    // Clears the text fields.
+    /**
+     * Clear.
+     */
     private void clear() {
         txtCustomerId.setText(null);
         txtQuantity.setText(null);

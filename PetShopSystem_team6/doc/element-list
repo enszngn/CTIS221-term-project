@@ -1,0 +1,10 @@
+petshop
+petshop.annotation
+petshop.comparator
+petshop.event
+petshop.exception
+petshop.gui
+petshop.interfaces
+petshop.model
+petshop.system
+petshop.util

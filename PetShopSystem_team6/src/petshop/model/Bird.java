@@ -1,15 +1,31 @@
 package petshop.model;
 
-// Bird is-a Pet.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Bird.
+ */
 public class Bird extends Pet {
 
+    /** The Constant CAGE_COST. */
     private static final double CAGE_COST = 50;
 
+    /** The can fly. */
     private boolean canFly;
+    
+    /** The can talk. */
     private boolean canTalk;
 
-    // Creates a bird.
-    // The values are not checked here.
+    /**
+     * Instantiates a new bird.
+     *
+     * @param name the name
+     * @param age the age
+     * @param gender the gender
+     * @param breed the breed
+     * @param adoptionFee the adoption fee
+     * @param canFly the can fly
+     * @param canTalk the can talk
+     */
     public Bird(String name, int age, String gender, String breed, double adoptionFee,
                 boolean canFly, boolean canTalk) {
         super(name, age, gender, breed, adoptionFee);
@@ -17,18 +33,29 @@ public class Bird extends Pet {
         this.canTalk = canTalk;
     }
 
-    // Tells whether the bird can fly.
+    /**
+     * Checks if is can fly.
+     *
+     * @return true, if is can fly
+     */
     public boolean isCanFly() {
         return canFly;
     }
 
-    // Tells whether the bird can talk.
+    /**
+     * Checks if is can talk.
+     *
+     * @return true, if is can talk
+     */
     public boolean isCanTalk() {
         return canTalk;
     }
 
-    // Monthly care cost = 100 + 50 cage cost, plus 50 TL if the bird can talk.
-    // Note: canFly does not change the cost. The result is always 150 or 200.
+    /**
+     * Calculate care cost.
+     *
+     * @return the double
+     */
     @Override
     public double calculateCareCost() {
         double cost = 100 + CAGE_COST;
@@ -38,20 +65,31 @@ public class Bird extends Pet {
         return cost;
     }
 
-    // Returns the species name.
+    /**
+     * Gets the species.
+     *
+     * @return the species
+     */
     @Override
     public String getSpecies() {
         return "Bird";
     }
 
-    // Birds that are 5 years or older get a discount.
-    // Note: exactly 5 years gets the discount.
+    /**
+     * Discount.
+     *
+     * @return true, if successful
+     */
     @Override
     public boolean discount() {
         return getAge() >= 5;
     }
 
-    // Returns the pet info plus the bird's own fields.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return super.toString() + ", Can Fly= " + canFly + ", Can Talk= " + canTalk;

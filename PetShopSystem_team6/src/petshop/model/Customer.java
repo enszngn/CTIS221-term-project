@@ -1,21 +1,40 @@
 package petshop.model;
 
-// Customer of the shop. Two customers are equal if their e-mails are equal,
-// so the same e-mail cannot be added twice to the HashSet.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Customer.
+ */
 public class Customer {
 
+    /** The total customers. */
     private static int totalCustomers = 0;
 
+    /** The customer id. */
     private final int customerId;
+    
+    /** The first name. */
     private String firstName;
+    
+    /** The last name. */
     private String lastName;
+    
+    /** The phone number. */
     private String phoneNumber;
+    
+    /** The email. */
     private String email;
+    
+    /** The loyalty points. */
     private int loyaltyPoints;
 
-    // Creates a customer with 0 loyalty points. The ID is the next value of totalCustomers.
-    // The data is NOT checked here; PetShopSystem.addCustomer checks it.
-    // Note: the ID is used even if the customer is rejected.
+    /**
+     * Instantiates a new customer.
+     *
+     * @param firstName the first name
+     * @param lastName the last name
+     * @param phoneNumber the phone number
+     * @param email the email
+     */
     public Customer(String firstName, String lastName, String phoneNumber, String email) {
         totalCustomers++;
         this.customerId = totalCustomers;
@@ -26,65 +45,102 @@ public class Customer {
         this.loyaltyPoints = 0;
     }
 
-    // Returns the unique ID.
+    /**
+     * Gets the customer id.
+     *
+     * @return the customer id
+     */
     public int getCustomerId() {
         return customerId;
     }
 
-    // Returns the first name.
+    /**
+     * Gets the first name.
+     *
+     * @return the first name
+     */
     public String getFirstName() {
         return firstName;
     }
 
-    // Returns the last name.
+    /**
+     * Gets the last name.
+     *
+     * @return the last name
+     */
     public String getLastName() {
         return lastName;
     }
 
-    // Returns "firstName lastName".
-    // Note: if both names are empty, the result is a single space " ".
+    /**
+     * Gets the full name.
+     *
+     * @return the full name
+     */
     public String getFullName() {
         return firstName + " " + lastName;
     }
 
-    // Returns the phone number.
+    /**
+     * Gets the phone number.
+     *
+     * @return the phone number
+     */
     public String getPhoneNumber() {
         return phoneNumber;
     }
 
-    // Changes the phone number.
-    // The value is not checked.
+    /**
+     * Sets the phone number.
+     *
+     * @param phone the new phone number
+     */
     public void setPhoneNumber(String phone) {
         this.phoneNumber = phone;
     }
 
-    // Returns the e-mail.
+    /**
+     * Gets the email.
+     *
+     * @return the email
+     */
     public String getEmail() {
         return email;
     }
 
-    // Changes the e-mail.
-    // The value is not checked.
-    // Note: the e-mail is used in equals/hashCode. Changing it while the customer
-    // is in the HashSet can make the set find the wrong customer or no customer.
+    /**
+     * Sets the email.
+     *
+     * @param email the new email
+     */
     public void setEmail(String email) {
         this.email = email;
     }
 
-    // Returns the loyalty points.
+    /**
+     * Gets the loyalty points.
+     *
+     * @return the loyalty points
+     */
     public int getLoyaltyPoints() {
         return loyaltyPoints;
     }
 
-    // Adds loyalty points.
-    // Note: a negative value is not checked and decreases the points.
+    /**
+     * Adds the loyalty points.
+     *
+     * @param points the points
+     */
     public void addLoyaltyPoints(int points) {
         loyaltyPoints += points;
     }
 
-    // Two customers are equal if their e-mails are equal. Case is ignored.
-    // Returns false for null or for an object that is not a Customer.
-    // Note: "Ali@Mail.com" and "ali@mail.com" are the same customer.
+    /**
+     * Equals.
+     *
+     * @param o the o
+     * @return true, if successful
+     */
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Customer)) {
@@ -93,26 +149,41 @@ public class Customer {
         return email.equalsIgnoreCase(((Customer) o).email);
     }
 
-    // Returns the hash code of the lower case e-mail, so it matches equals().
+    /**
+     * Hash code.
+     *
+     * @return the int
+     */
     @Override
     public int hashCode() {
         return email.toLowerCase().hashCode();
     }
 
-    // Returns the customer's information as one line of text.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return "ID= " + customerId + ", Name= " + getFullName() + ", Phone= " + phoneNumber
                 + ", E-mail= " + email + ", Points= " + loyaltyPoints;
     }
 
-    // Returns how many customers were created so far (including rejected ones).
+    /**
+     * Gets the total customers.
+     *
+     * @return the total customers
+     */
     public static int getTotalCustomers() {
         return totalCustomers;
     }
 
-    // Changes the customer counter. The next customer gets amount + 1 as its ID.
-    // Used while reading the text file, so the saved IDs do not change.
+    /**
+     * Sets the total customers.
+     *
+     * @param amount the new total customers
+     */
     public static void setTotalCustomers(int amount) {
         totalCustomers = amount;
     }

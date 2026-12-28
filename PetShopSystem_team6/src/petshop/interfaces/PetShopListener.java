@@ -2,12 +2,24 @@ package petshop.interfaces;
 
 import petshop.event.PetShopEvent;
 
-// Listener (callback) interface. PetShopSystem calls it when data is added,
-// removed or updated. MainFrame implements it; SaleFrame and AdoptionFrame use it
-// as an anonymous class.
+// TODO: Auto-generated Javadoc
+/**
+ * The listener interface for receiving petShop events.
+ * The class that is interested in processing a petShop
+ * event implements this interface, and the object created
+ * with that class is registered with a component using the
+ * component's <code>addPetShopListener</code> method. When
+ * the petShop event occurs, that object's appropriate
+ * method is invoked.
+ *
+ * @see PetShopEvent
+ */
 public interface PetShopListener {
 
-    // Called by the system after a change.
-    // Note: do not add or remove listeners inside this method.
+    /**
+     * On pet shop event.
+     *
+     * @param e the e
+     */
     void onPetShopEvent(PetShopEvent e);
 }

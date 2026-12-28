@@ -1,15 +1,31 @@
 package petshop.model;
 
-// Cat is-a Pet.
+// TODO: Auto-generated Javadoc
+/**
+ * The Class Cat.
+ */
 public class Cat extends Pet {
 
+    /** The Constant GROOMING_COST. */
     private static final double GROOMING_COST = 150;
 
+    /** The hair length. */
     private double hairLength;
+    
+    /** The neutered. */
     private boolean neutered;
 
-    // Creates a cat.
-    // The values are not checked here.
+    /**
+     * Instantiates a new cat.
+     *
+     * @param name the name
+     * @param age the age
+     * @param gender the gender
+     * @param breed the breed
+     * @param adoptionFee the adoption fee
+     * @param hairLength the hair length
+     * @param neutered the neutered
+     */
     public Cat(String name, int age, String gender, String breed, double adoptionFee,
                double hairLength, boolean neutered) {
         super(name, age, gender, breed, adoptionFee);
@@ -17,19 +33,29 @@ public class Cat extends Pet {
         this.neutered = neutered;
     }
 
-    // Returns the hair length in cm.
+    /**
+     * Gets the hair length.
+     *
+     * @return the hair length
+     */
     public double getHairLength() {
         return hairLength;
     }
 
-    // Tells whether the cat is neutered.
+    /**
+     * Checks if is neutered.
+     *
+     * @return true, if is neutered
+     */
     public boolean isNeutered() {
         return neutered;
     }
 
-    // Monthly care cost = 250, plus 150 TL grooming if the hair is longer than 5 cm,
-    // plus 100 TL if the cat is not neutered.
-    // Note: hair of exactly 5 cm does NOT need grooming.
+    /**
+     * Calculate care cost.
+     *
+     * @return the double
+     */
     @Override
     public double calculateCareCost() {
         double cost = 250;
@@ -42,20 +68,31 @@ public class Cat extends Pet {
         return cost;
     }
 
-    // Returns the species name.
+    /**
+     * Gets the species.
+     *
+     * @return the species
+     */
     @Override
     public String getSpecies() {
         return "Cat";
     }
 
-    // Cats that are 10 years or older get a discount.
-    // Note: exactly 10 years gets the discount.
+    /**
+     * Discount.
+     *
+     * @return true, if successful
+     */
     @Override
     public boolean discount() {
         return getAge() >= 10;
     }
 
-    // Returns the pet info plus the cat's own fields.
+    /**
+     * To string.
+     *
+     * @return the string
+     */
     @Override
     public String toString() {
         return super.toString() + ", Hair= " + hairLength + " cm, Neutered= " + neutered;

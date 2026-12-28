@@ -13,12 +13,10 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.function.Predicate;
 
-import petshop.annotation.FiresEvent;
+import petshop.annotation.BusinessRule;
 import petshop.event.EventType;
 import petshop.event.PetShopEvent;
-import petshop.exception.InvalidInputException;
 import petshop.exception.PetAlreadyAdoptedException;
-import petshop.exception.PetNotFoundException;
 import petshop.interfaces.Discountable;
 import petshop.interfaces.PetShopListener;
 import petshop.model.Adoption;
@@ -35,72 +33,89 @@ import petshop.model.Toy;
 import petshop.model.Vaccination;
 import petshop.util.Report;
 
+// TODO: Auto-generated Javadoc
 /**
- * System class of the pet shop. It holds all data (pets, customers, supplies,
- * sales, adoptions) and the business logic. The GUI uses only this class.
- * When data is added, removed or updated, the registered
- * {@link PetShopListener} objects are notified.
+ * The Class PetShopSystem.
  */
 public class PetShopSystem {
 
+    /** The Constant MAX_CAPACITY. */
     private static final int MAX_CAPACITY = 100;
 
+    /** The pets. */
     private ArrayList<Pet> pets = new ArrayList<Pet>();
+    
+    /** The customers. */
     private HashSet<Customer> customers = new HashSet<Customer>();
-    private HashMap<Integer, Supply> supplies = new HashMap<Integer, Supply>(); // key = supply ID
+    
+    /** The supplies. */
+    private HashMap<Integer, Supply> supplies = new HashMap<Integer, Supply>();
+    
+    /** The sales. */
     private ArrayList<Sale> sales = new ArrayList<Sale>();
+    
+    /** The adoptions. */
     private ArrayList<Adoption> adoptions = new ArrayList<Adoption>();
 
-    // Deleted items that are still used in an old sale or adoption.
-    // They are not shown, but they are saved so the old records can be read again.
+    /** The removed pets. */
     private ArrayList<Pet> removedPets = new ArrayList<Pet>();
+    
+    /** The removed customers. */
     private ArrayList<Customer> removedCustomers = new ArrayList<Customer>();
+    
+    /** The removed supplies. */
     private ArrayList<Supply> removedSupplies = new ArrayList<Supply>();
 
+    /** The listeners. */
     private ArrayList<PetShopListener> listeners = new ArrayList<PetShopListener>();
 
-    // Creates an empty system with no data and no listeners.
+    /**
+     * Instantiates a new pet shop system.
+     */
     public PetShopSystem() {
     }
 
-    // ---------- listeners (custom event mechanism) ----------
-
-    // Registers a listener. It will be notified about every add / remove / update.
-    // Note: the same listener can be added twice; then it is notified twice.
+    /**
+     * Adds the listener.
+     *
+     * @param l the l
+     */
     public void addListener(PetShopListener l) {
         listeners.add(l);
     }
 
-    // Removes a listener so it is not notified any more.
-    // If the listener was never added, nothing happens.
-    // Note: if a listener was added twice, only one copy is removed.
+    /**
+     * Removes the listener.
+     *
+     * @param l the l
+     */
     public void removeListener(PetShopListener l) {
         listeners.remove(l);
     }
 
-    // Sends the event to all registered listeners, in the order they were added.
-    // Error: if a listener throws an exception, the remaining listeners are not notified.
-    // Note: with no listeners, nothing happens.
+    /**
+     * Fire event.
+     *
+     * @param e the e
+     */
     private void fireEvent(PetShopEvent e) {
         for (PetShopListener l : listeners) {
             l.onPetShopEvent(e);
         }
     }
 
-    // ---------- add ----------
-
-    // Checks the pet's data and adds it to the shop. Fires PET_ADDED.
-    // Error: throws InvalidInputException if the name or breed is empty, or the age
-    // or fee is negative. Returns false if the shop is full (MAX_CAPACITY = 100 pets).
-    // Note: the same pet object can be added twice (there is no duplicate check).
-    // Age 0 and fee 0 are accepted. Adopted pets also count toward the capacity.
-    @FiresEvent(EventType.PET_ADDED)
-    public boolean addPet(Pet pet) throws InvalidInputException {
+    /**
+     * Adds the pet.
+     *
+     * @param pet the pet
+     * @return true, if successful
+     */
+    public boolean addPet(Pet pet) {
         if (pet.getName().trim().isEmpty() || pet.getBreed().trim().isEmpty()) {
-            throw new InvalidInputException("Name and breed cannot be empty.");
+            throw new IllegalArgumentException("Name and breed cannot be empty.");
         }
         if (pet.getAge() < 0 || pet.getAdoptionFee() < 0) {
-            throw new InvalidInputException("Age and fee cannot be negative.");
+            throw new IllegalArgumentException("Age and fee cannot be negative.");
         }
         if (pets.size() >= MAX_CAPACITY) {
             return false;
@@ -110,37 +125,36 @@ public class PetShopSystem {
         return true;
     }
 
-    // Checks the supply's data and adds it to the shop. Fires SUPPLY_ADDED.
-    // Error: throws InvalidInputException if the name is empty, the price is 0 or
-    // negative, or the stock is negative.
-    // Note: always returns true when the data is valid. Stock 0 is accepted.
-    // If a supply with the same ID exists, it is replaced (normally impossible because IDs are unique).
-    @FiresEvent(EventType.SUPPLY_ADDED)
-    public boolean addSupply(Supply supply) throws InvalidInputException {
+    /**
+     * Adds the supply.
+     *
+     * @param supply the supply
+     * @return true, if successful
+     */
+    public boolean addSupply(Supply supply) {
         if (supply.getName().trim().isEmpty()) {
-            throw new InvalidInputException("Name cannot be empty.");
+            throw new IllegalArgumentException("Name cannot be empty.");
         }
         if (supply.getPrice() <= 0 || supply.getStock() < 0) {
-            throw new InvalidInputException("Price must be positive and stock cannot be negative.");
+            throw new IllegalArgumentException("Price must be positive and stock cannot be negative.");
         }
         supplies.put(supply.getSupplyId(), supply);
         fireEvent(new PetShopEvent(EventType.SUPPLY_ADDED, supply, "Supply added: " + supply.getName()));
         return true;
     }
 
-    // Checks the customer's data and adds it to the HashSet. Fires CUSTOMER_ADDED.
-    // Error: throws InvalidInputException if both names are empty, the phone is empty,
-    // or the e-mail has no '@'. Returns false if a customer with the same e-mail
-    // (case is ignored) already exists.
-    // Note: only one of first/last name being empty is accepted. The phone is not
-    // checked for digits. "@" alone is accepted as an e-mail.
-    @FiresEvent(EventType.CUSTOMER_ADDED)
-    public boolean addCustomer(Customer customer) throws InvalidInputException {
+    /**
+     * Adds the customer.
+     *
+     * @param customer the customer
+     * @return true, if successful
+     */
+    public boolean addCustomer(Customer customer) {
         if (customer.getFullName().trim().isEmpty() || customer.getPhoneNumber().trim().isEmpty()) {
-            throw new InvalidInputException("Name and phone cannot be empty.");
+            throw new IllegalArgumentException("Name and phone cannot be empty.");
         }
         if (!customer.getEmail().contains("@")) {
-            throw new InvalidInputException("E-mail is not valid.");
+            throw new IllegalArgumentException("E-mail is not valid.");
         }
         if (!customers.add(customer)) {
             return false;
@@ -149,13 +163,12 @@ public class PetShopSystem {
         return true;
     }
 
-    // ---------- delete ----------
-
-    // Removes the pet with the given ID. Fires PET_REMOVED.
-    // Returns false if there is no pet with this ID.
-    // Note: adopted pets can also be removed; their old adoption records
-    // stay in the adoption list.
-    @FiresEvent(EventType.PET_REMOVED)
+    /**
+     * Removes the pet.
+     *
+     * @param id the id
+     * @return true, if successful
+     */
     public boolean removePet(int id) {
         Pet removed = null;
         boolean found = false;
@@ -174,10 +187,12 @@ public class PetShopSystem {
         return found;
     }
 
-    // Removes the supply with the given ID. Fires SUPPLY_REMOVED.
-    // Returns false if there is no supply with this ID.
-    // Note: old sales of this supply stay in the sales list and still count in the revenue.
-    @FiresEvent(EventType.SUPPLY_REMOVED)
+    /**
+     * Removes the supply.
+     *
+     * @param id the id
+     * @return true, if successful
+     */
     public boolean removeSupply(int id) {
         Supply removed = supplies.remove(id);
         if (removed == null) {
@@ -196,10 +211,12 @@ public class PetShopSystem {
         return true;
     }
 
-    // Removes the customer with the given ID. Fires CUSTOMER_REMOVED.
-    // Returns false if there is no customer with this ID.
-    // Note: old sales and adoptions of this customer stay in the lists.
-    @FiresEvent(EventType.CUSTOMER_REMOVED)
+    /**
+     * Removes the customer.
+     *
+     * @param id the id
+     * @return true, if successful
+     */
     public boolean removeCustomer(int id) {
         Customer c = searchCustomer(id);
         if (c == null) {
@@ -224,37 +241,43 @@ public class PetShopSystem {
         return true;
     }
 
-    // Adds stock to a supply. Fires STOCK_UPDATED.
-    // Error: throws InvalidInputException if the supply does not exist
-    // or the amount is 0 or negative.
-    @FiresEvent(EventType.STOCK_UPDATED)
-    public void restockSupply(int id, int amount) throws InvalidInputException {
+    /**
+     * Restock supply.
+     *
+     * @param id the id
+     * @param amount the amount
+     */
+    public void restockSupply(int id, int amount) {
         Supply s = searchSupply(id);
         if (s == null) {
-            throw new InvalidInputException("Supply not found: " + id);
+            throw new IllegalArgumentException("Supply not found: " + id);
         }
         if (amount <= 0) {
-            throw new InvalidInputException("Amount must be positive.");
+            throw new IllegalArgumentException("Amount must be positive.");
         }
         s.increaseStock(amount);
         fireEvent(new PetShopEvent(EventType.STOCK_UPDATED, s, s.getName() + " new stock: " + s.getStock()));
     }
 
-    // Adds a vaccination to the pet with the given ID. Fires PET_UPDATED.
-    // Error: throws PetNotFoundException if there is no pet with this ID.
-    @FiresEvent(EventType.PET_UPDATED)
-    public void addVaccination(int petId, Vaccination v) throws PetNotFoundException {
+    /**
+     * Adds the vaccination.
+     *
+     * @param petId the pet id
+     * @param v the v
+     */
+    public void addVaccination(int petId, Vaccination v) {
         Pet p = searchPet(petId);
         p.addVaccination(v);
         fireEvent(new PetShopEvent(EventType.PET_UPDATED, p, "Vaccine added: " + p.getName()));
     }
 
-    // ---------- search ----------
-
-    // Finds a pet by ID.
-    // Error: throws PetNotFoundException if there is no pet with this ID.
-    // Note: adopted pets are also found.
-    public Pet searchPet(int id) throws PetNotFoundException {
+    /**
+     * Search pet.
+     *
+     * @param id the id
+     * @return the pet
+     */
+    public Pet searchPet(int id) {
         Pet foundPet = null;
         boolean found = false;
         for (int i = 0; i < pets.size() && !found; i++) {
@@ -264,20 +287,27 @@ public class PetShopSystem {
             }
         }
         if (!found) {
-            throw new PetNotFoundException("Pet not found: " + id);
+            throw new IllegalArgumentException("Pet not found: " + id);
         }
         return foundPet;
     }
 
-    // Finds a supply by ID.
-    // Returns null if not found (unlike searchPet, no exception).
+    /**
+     * Search supply.
+     *
+     * @param id the id
+     * @return the supply
+     */
     public Supply searchSupply(int id) {
         return supplies.get(id);
     }
 
-    // Finds a customer by ID.
-    // Returns null if not found.
-    // Note: it checks every customer one by one with a for loop.
+    /**
+     * Search customer.
+     *
+     * @param id the id
+     * @return the customer
+     */
     public Customer searchCustomer(int id) {
         Customer foundCustomer = null;
         for (Customer c : customers) {
@@ -288,9 +318,12 @@ public class PetShopSystem {
         return foundCustomer;
     }
 
-    // Finds pets whose name contains the given text. Case is ignored.
-    // Note: an empty text matches all pets. "ar" matches "Karabas".
-    // Returns an empty list if nothing matches.
+    /**
+     * Search pets by name.
+     *
+     * @param name the name
+     * @return the array list
+     */
     public ArrayList<Pet> searchPetsByName(String name) {
         ArrayList<Pet> result = new ArrayList<Pet>();
         for (Pet p : pets) {
@@ -301,60 +334,52 @@ public class PetShopSystem {
         return result;
     }
 
-    // ---------- sale and adoption ----------
-
     /**
-     * Sells a supply to a customer: decreases the stock, saves the sale, gives
-     * loyalty points (1 point for each 10 TL) and fires SALE_COMPLETED.
-     * If an exception is thrown, nothing changes.
+     * Sell supply.
      *
-     * @param customerId ID of the customer who buys the supply
-     * @param supplyId   ID of the supply to sell
-     * @param quantity   how many to sell; must be positive and at most the stock
-     * @return the saved sale
-     * @throws InvalidInputException if the customer or supply does not exist,
-     *         the quantity is 0 or negative, or the food is expired
-     * @throws petshop.exception.InsufficientStockException if the quantity is
-     *         more than the stock (unchecked)
+     * @param customerId the customer id
+     * @param supplyId the supply id
+     * @param quantity the quantity
+     * @return the sale
      */
-    @FiresEvent(EventType.SALE_COMPLETED)
-    public Sale sellSupply(int customerId, int supplyId, int quantity) throws InvalidInputException {
+    @BusinessRule("The customer gets 1 loyalty point for each 10 TL.")
+    public Sale sellSupply(int customerId, int supplyId, int quantity) {
         Customer c = searchCustomer(customerId);
         Supply s = searchSupply(supplyId);
         if (c == null) {
-            throw new InvalidInputException("Customer not found: " + customerId);
+            throw new IllegalArgumentException("Customer not found: " + customerId);
         }
         if (s == null) {
-            throw new InvalidInputException("Supply not found: " + supplyId);
+            throw new IllegalArgumentException("Supply not found: " + supplyId);
         }
         if (quantity <= 0) {
-            throw new InvalidInputException("Quantity must be positive.");
+            throw new IllegalArgumentException("Quantity must be positive.");
         }
         if (s instanceof Food && ((Food) s).isExpired()) {
-            throw new InvalidInputException("Expired food cannot be sold.");
+            throw new IllegalArgumentException("Expired food cannot be sold.");
         }
 
         s.decreaseStock(quantity);
         Sale sale = new Sale(c, s, quantity, LocalDate.now().toString());
         sales.add(sale);
-        c.addLoyaltyPoints((int) (sale.calculateTotal() / 10)); // 1 point for each 10 TL
+        c.addLoyaltyPoints((int) (sale.calculateTotal() / 10));
         fireEvent(new PetShopEvent(EventType.SALE_COMPLETED, sale, sale.toString()));
         return sale;
     }
 
-    // A customer adopts a pet: the pet is marked as adopted, an adoption record is
-    // saved and PET_ADOPTED is fired.
-    // Error: throws InvalidInputException if the customer does not exist,
-    // PetNotFoundException if the pet does not exist, PetAlreadyAdoptedException if
-    // the pet is already adopted. In all error cases nothing changes.
-    // Note: the customer is checked first, so if both are missing you get
-    // InvalidInputException. One customer can adopt many pets. Old pets get a discounted fee.
-    @FiresEvent(EventType.PET_ADOPTED)
-    public Adoption adoptPet(int customerId, int petId)
-            throws PetNotFoundException, PetAlreadyAdoptedException, InvalidInputException {
+    /**
+     * Adopt pet.
+     *
+     * @param customerId the customer id
+     * @param petId the pet id
+     * @return the adoption
+     * @throws PetAlreadyAdoptedException if the pet is already adopted
+     */
+    @BusinessRule("A pet can be adopted only once.")
+    public Adoption adoptPet(int customerId, int petId) {
         Customer c = searchCustomer(customerId);
         if (c == null) {
-            throw new InvalidInputException("Customer not found: " + customerId);
+            throw new IllegalArgumentException("Customer not found: " + customerId);
         }
         Pet p = searchPet(petId);
         if (p.isAdopted()) {
@@ -368,13 +393,11 @@ public class PetShopSystem {
         return a;
     }
 
-    // ---------- calculations ----------
-
-    // Polymorphism: every available pet and every supply is used as a Discountable,
-    // and the ones that get a discount are counted. Prices are NOT changed here; the
-    // discount is applied when the item is sold or adopted.
-    // Note: adopted pets are not counted. Calling it many times gives the same
-    // result and does not lower prices again.
+    /**
+     * Apply discounts.
+     *
+     * @return the int
+     */
     public int applyDiscounts() {
         ArrayList<Discountable> items = new ArrayList<Discountable>();
         items.addAll(getAvailablePets());
@@ -389,8 +412,11 @@ public class PetShopSystem {
         return count;
     }
 
-    // Calculates the total value of the supplies in stock (price * stock for each supply).
-    // Note: returns 0 if there are no supplies. Supplies with 0 stock add 0.
+    /**
+     * Calculate inventory value.
+     *
+     * @return the double
+     */
     public double calculateInventoryValue() {
         double total = 0;
         for (Supply s : supplies.values()) {
@@ -399,9 +425,11 @@ public class PetShopSystem {
         return total;
     }
 
-    // Calculates the total money earned: all sale totals + all adoption fees.
-    // Note: returns 0 if there are no sales or adoptions. Sales of removed supplies
-    // still count.
+    /**
+     * Calculate total revenue.
+     *
+     * @return the double
+     */
     public double calculateTotalRevenue() {
         double total = 0;
         for (Sale s : sales) {
@@ -413,9 +441,11 @@ public class PetShopSystem {
         return total;
     }
 
-    // Calculates the monthly care cost of all pets that are not adopted yet.
-    // Each pet calculates its own cost (Dog, Cat and Bird do it differently).
-    // Note: returns 0 if all pets are adopted or there are no pets.
+    /**
+     * Calculate total care cost.
+     *
+     * @return the double
+     */
     public double calculateTotalCareCost() {
         double total = 0;
         for (Pet p : getAvailablePets()) {
@@ -424,23 +454,30 @@ public class PetShopSystem {
         return total;
     }
 
-    // ---------- lists ----------
-
-    // Returns the pets that are not adopted.
-    // Note: returns a new list, so changing it does not change the system.
+    /**
+     * Gets the available pets.
+     *
+     * @return the available pets
+     */
     public ArrayList<Pet> getAvailablePets() {
         return filter(pets, p -> !p.isAdopted());
     }
 
-    // Returns all supplies as a new list.
-    // Note: changing the list does not change the system, but changing a
-    // supply object inside it does.
+    /**
+     * Gets the all supplies.
+     *
+     * @return the all supplies
+     */
     public ArrayList<Supply> getAllSupplies() {
         return new ArrayList<Supply>(supplies.values());
     }
 
-    // Returns the pets of one species ("Dog", "Cat" or "Bird"). Case is ignored.
-    // Note: an unknown species or null returns an empty list. Adopted pets are included.
+    /**
+     * Gets the pets by species.
+     *
+     * @param species the species
+     * @return the pets by species
+     */
     public ArrayList<Pet> getPetsBySpecies(String species) {
         ArrayList<Pet> result = new ArrayList<Pet>();
         for (Pet p : pets) {
@@ -451,9 +488,12 @@ public class PetShopSystem {
         return result;
     }
 
-    // Returns the supplies whose stock is less than or equal to the threshold.
-    // Note: threshold 0 returns only the out-of-stock supplies. A negative threshold
-    // returns an empty list.
+    /**
+     * Gets the low stock supplies.
+     *
+     * @param threshold the threshold
+     * @return the low stock supplies
+     */
     public ArrayList<Supply> getLowStockSupplies(int threshold) {
         ArrayList<Supply> result = new ArrayList<Supply>();
         for (Supply s : supplies.values()) {
@@ -464,25 +504,35 @@ public class PetShopSystem {
         return result;
     }
 
-    // Returns all pets sorted with the given comparator (for example PetAgeComparator).
-    // Note: if c is null, the pets are sorted by name (Pet.compareTo).
-    // Pets that are equal for the comparator keep their original order.
-    // The original list is not changed.
+    /**
+     * Gets the sorted pets.
+     *
+     * @param c the c
+     * @return the sorted pets
+     */
     public ArrayList<Pet> getSortedPets(Comparator<Pet> c) {
         ArrayList<Pet> sorted = new ArrayList<Pet>(pets);
         sorted.sort(c);
         return sorted;
     }
 
-    // Returns all supplies sorted with the given comparator (for example SupplyPriceComparator).
-    // Note: the original data is not changed.
+    /**
+     * Gets the sorted supplies.
+     *
+     * @param c the c
+     * @return the sorted supplies
+     */
     public ArrayList<Supply> getSortedSupplies(Comparator<Supply> c) {
         ArrayList<Supply> sorted = getAllSupplies();
         sorted.sort(c);
         return sorted;
     }
 
-    // Returns the pets that are not adopted as "ID-Name" (for the combo box).
+    /**
+     * Gets the available pet names.
+     *
+     * @return the available pet names
+     */
     public String[] getAvailablePetNames() {
         ArrayList<Pet> available = getAvailablePets();
         String[] output = new String[available.size()];
@@ -492,7 +542,11 @@ public class PetShopSystem {
         return output;
     }
 
-    // Returns all supplies as "ID-Name" (for the combo box).
+    /**
+     * Gets the supply names.
+     *
+     * @return the supply names
+     */
     public String[] getSupplyNames() {
         ArrayList<Supply> all = getAllSupplies();
         String[] output = new String[all.size()];
@@ -503,14 +557,12 @@ public class PetShopSystem {
     }
 
     /**
-     * Generic method: returns the items of the list that match the condition.
-     * The condition is usually given as a lambda, e.g. {@code p -> !p.isAdopted()}.
-     * The original list is not changed.
+     * Filter.
      *
-     * @param <T>       type of the items in the list
-     * @param list      the list to search in
-     * @param condition the condition an item must match
-     * @return a new list with the matching items; empty if nothing matches
+     * @param <T> the generic type
+     * @param list the list
+     * @param condition the condition
+     * @return the array list
      */
     public <T> ArrayList<T> filter(List<T> list, Predicate<T> condition) {
         ArrayList<T> result = new ArrayList<T>();
@@ -522,8 +574,11 @@ public class PetShopSystem {
         return result;
     }
 
-    // Creates a report that contains all sales (uses the generic Report class).
-    // Note: with no sales, the report has 0 items.
+    /**
+     * Generate sales report.
+     *
+     * @return the report
+     */
     public Report<Sale> generateSalesReport() {
         Report<Sale> report = new Report<Sale>("Sales Report");
         for (Sale s : sales) {
@@ -532,13 +587,14 @@ public class PetShopSystem {
         return report;
     }
 
-    // ---------- display ----------
-
-    // Returns all pets as text, one per line, sorted by name (uses compareTo).
-    // Note: returns an empty string if there are no pets. Adopted pets are included.
+    /**
+     * Display pets.
+     *
+     * @return the string
+     */
     public String displayPets() {
         ArrayList<Pet> sorted = new ArrayList<Pet>(pets);
-        Collections.sort(sorted); // uses compareTo
+        Collections.sort(sorted);
         String result = "";
         for (Pet p : sorted) {
             result += p + "\n";
@@ -546,9 +602,11 @@ public class PetShopSystem {
         return result;
     }
 
-    // Returns all supplies as text, one per line.
-    // Note: returns an empty string if there are no supplies.
-    // The order comes from the HashMap and is not guaranteed.
+    /**
+     * Display supplies.
+     *
+     * @return the string
+     */
     public String displaySupplies() {
         String result = "";
         for (Supply s : supplies.values()) {
@@ -557,9 +615,11 @@ public class PetShopSystem {
         return result;
     }
 
-    // Returns all customers as text, one per line.
-    // Note: returns an empty string if there are no customers.
-    // The order comes from the HashSet and is random.
+    /**
+     * Display customers.
+     *
+     * @return the string
+     */
     public String displayCustomers() {
         String result = "";
         for (Customer c : customers) {
@@ -568,8 +628,11 @@ public class PetShopSystem {
         return result;
     }
 
-    // Returns all sales as text, in the order they were made.
-    // Note: returns an empty string if there are no sales.
+    /**
+     * Display sales.
+     *
+     * @return the string
+     */
     public String displaySales() {
         String result = "";
         for (Sale s : sales) {
@@ -578,8 +641,11 @@ public class PetShopSystem {
         return result;
     }
 
-    // Returns all adoptions as text, in the order they were made.
-    // Note: returns an empty string if there are no adoptions.
+    /**
+     * Display adoptions.
+     *
+     * @return the string
+     */
     public String displayAdoptions() {
         String result = "";
         for (Adoption a : adoptions) {
@@ -588,17 +654,18 @@ public class PetShopSystem {
         return result;
     }
 
-    // ---------- text file (save and load) ----------
-
-    // Saves all data to the text file. Every line is one record and the values are
-    // separated with ";". The old content of the file is replaced.
-    // Error: throws InvalidInputException if the file cannot be written.
-    public void saveTxt(String fileName) throws InvalidInputException {
+    /**
+     * Save txt.
+     *
+     * @param fileName the file name
+     * @throws FileNotFoundException the file not found exception
+     */
+    public void saveTxt(String fileName) throws FileNotFoundException {
         PrintWriter writer;
         try {
             writer = new PrintWriter(new File(fileName));
         } catch (FileNotFoundException exc) {
-            throw new InvalidInputException("File cannot be written: " + fileName);
+            throw new FileNotFoundException("File cannot be written: " + fileName);
         }
 
         for (Customer c : customers) {
@@ -630,11 +697,13 @@ public class PetShopSystem {
         writer.close();
     }
 
-    // Reads all data from the text file. The current data is replaced. Fires DATA_LOADED.
-    // Error: throws InvalidInputException if the file does not exist or a line is wrong.
-    // In that case the current data does not change.
-    @FiresEvent(EventType.DATA_LOADED)
-    public void readTxt(String fileName) throws InvalidInputException {
+    /**
+     * Read txt.
+     *
+     * @param fileName the file name
+     * @throws FileNotFoundException the file not found exception
+     */
+    public void readTxt(String fileName) throws FileNotFoundException {
         File file = new File(fileName);
         Scanner scanner;
         String line;
@@ -650,17 +719,17 @@ public class PetShopSystem {
             }
             scanner.close();
         } catch (FileNotFoundException exc) {
-            throw new InvalidInputException("File not found: " + fileName);
+            throw new FileNotFoundException("File not found: " + fileName);
         }
 
-        PetShopSystem loaded = new PetShopSystem(); // first read into an empty system
+        PetShopSystem loaded = new PetShopSystem();
         try {
             for (String record : lines) {
                 loaded.addRecord(record.split(";", -1));
             }
-        } catch (RuntimeException exc) { // wrong number, wrong date or missing value
+        } catch (RuntimeException exc) {
             updateCounters();
-            throw new InvalidInputException("The file is not valid: " + fileName);
+            throw new IllegalArgumentException("The file is not valid: " + fileName);
         }
 
         pets = loaded.pets;
@@ -675,13 +744,25 @@ public class PetShopSystem {
         fireEvent(new PetShopEvent(EventType.DATA_LOADED, this, "File is read: " + fileName));
     }
 
-    // Returns the customer as one line of the text file.
+    /**
+     * Customer to txt.
+     *
+     * @param c the c
+     * @param status the status
+     * @return the string
+     */
     private String customerToTxt(Customer c, String status) {
         return "CUSTOMER;" + status + ";" + c.getCustomerId() + ";" + clean(c.getFirstName()) + ";" + clean(c.getLastName())
                 + ";" + clean(c.getPhoneNumber()) + ";" + clean(c.getEmail()) + ";" + c.getLoyaltyPoints();
     }
 
-    // Returns the pet as one line of the text file, and one more line for each vaccination.
+    /**
+     * Pet to txt.
+     *
+     * @param p the p
+     * @param status the status
+     * @return the string
+     */
     private String petToTxt(Pet p, String status) {
         String output = "PET;" + status + ";" + p.getPetId() + ";" + p.getSpecies() + ";" + clean(p.getName()) + ";" + p.getAge()
                 + ";" + p.getGender() + ";" + clean(p.getBreed()) + ";" + p.getAdoptionFee() + ";" + p.isAdopted();
@@ -699,7 +780,13 @@ public class PetShopSystem {
         return output;
     }
 
-    // Returns the supply as one line of the text file.
+    /**
+     * Supply to txt.
+     *
+     * @param s the s
+     * @param status the status
+     * @return the string
+     */
     private String supplyToTxt(Supply s, String status) {
         String output = "SUPPLY;" + status + ";" + s.getSupplyId() + ";" + s.getCategory() + ";" + clean(s.getName())
                 + ";" + s.getPrice() + ";" + s.getStock();
@@ -714,16 +801,24 @@ public class PetShopSystem {
         return output;
     }
 
-    // ";" separates the values in the file, so a ";" inside a text is saved as ",".
+    /**
+     * Clean.
+     *
+     * @param text the text
+     * @return the string
+     */
     private String clean(String text) {
         return text.replace(";", ",");
     }
 
-    // Creates the object of one line of the text file and adds it to its list.
-    // data[0] is the type of the record.
+    /**
+     * Adds the record.
+     *
+     * @param data the data
+     */
     private void addRecord(String[] data) {
         if (data[0].equals("CUSTOMER")) {
-            Customer.setTotalCustomers(Integer.parseInt(data[2]) - 1); // the object gets its old ID
+            Customer.setTotalCustomers(Integer.parseInt(data[2]) - 1);
             Customer c = new Customer(data[3], data[4], data[5], data[6]);
             c.addLoyaltyPoints(Integer.parseInt(data[7]));
             if (data[1].equals("active")) {
@@ -739,7 +834,7 @@ public class PetShopSystem {
                 removedPets.add(p);
             }
         } else if (data[0].equals("VACCINATION")) {
-            LocalDate.parse(data[3]); // check date format
+            LocalDate.parse(data[3]);
             LocalDate.parse(data[4]);
             findPet(Integer.parseInt(data[1])).addVaccination(new Vaccination(data[2], data[3], data[4]));
         } else if (data[0].equals("SUPPLY")) {
@@ -765,7 +860,12 @@ public class PetShopSystem {
         }
     }
 
-    // Creates a Dog, Cat or Bird from one line of the text file.
+    /**
+     * Creates the pet.
+     *
+     * @param data the data
+     * @return the pet
+     */
     private Pet createPet(String[] data) {
         Pet p;
         String name = data[4];
@@ -774,7 +874,7 @@ public class PetShopSystem {
         String breed = data[7];
         double fee = Double.parseDouble(data[8]);
 
-        Pet.setTotalPets(Integer.parseInt(data[2]) - 1); // the object gets its old ID
+        Pet.setTotalPets(Integer.parseInt(data[2]) - 1);
         if (data[3].equals("Dog")) {
             p = new Dog(name, age, gender, breed, fee, Boolean.parseBoolean(data[10]), Integer.parseInt(data[11]));
         } else if (data[3].equals("Cat")) {
@@ -786,16 +886,21 @@ public class PetShopSystem {
         return p;
     }
 
-    // Creates a Food, Litter or Toy from one line of the text file.
+    /**
+     * Creates the supply.
+     *
+     * @param data the data
+     * @return the supply
+     */
     private Supply createSupply(String[] data) {
         Supply s;
         String name = data[4];
         double price = Double.parseDouble(data[5]);
         int stock = Integer.parseInt(data[6]);
 
-        Supply.setTotalSupplyTypes(Integer.parseInt(data[2]) - 1); // the object gets its old ID
+        Supply.setTotalSupplyTypes(Integer.parseInt(data[2]) - 1);
         if (data[3].equals("Food")) {
-            LocalDate.parse(data[8]); // check date format
+            LocalDate.parse(data[8]);
             s = new Food(name, price, stock, Double.parseDouble(data[7]), data[8], data[9]);
         } else if (data[3].equals("Litter")) {
             s = new Litter(name, price, stock, Double.parseDouble(data[7]), data[8]);
@@ -805,8 +910,12 @@ public class PetShopSystem {
         return s;
     }
 
-    // The three methods below also search the removed items, because an old sale or
-    // adoption can belong to them. They are used only while reading the text file.
+    /**
+     * Find pet.
+     *
+     * @param id the id
+     * @return the pet
+     */
     private Pet findPet(int id) {
         ArrayList<Pet> all = new ArrayList<Pet>(pets);
         all.addAll(removedPets);
@@ -822,6 +931,12 @@ public class PetShopSystem {
         return foundPet;
     }
 
+    /**
+     * Find customer.
+     *
+     * @param id the id
+     * @return the customer
+     */
     private Customer findCustomer(int id) {
         ArrayList<Customer> all = new ArrayList<Customer>(customers);
         all.addAll(removedCustomers);
@@ -837,6 +952,12 @@ public class PetShopSystem {
         return foundCustomer;
     }
 
+    /**
+     * Find supply.
+     *
+     * @param id the id
+     * @return the supply
+     */
     private Supply findSupply(int id) {
         ArrayList<Supply> all = new ArrayList<Supply>(supplies.values());
         all.addAll(removedSupplies);
@@ -852,7 +973,9 @@ public class PetShopSystem {
         return foundSupply;
     }
 
-    // Sets the ID counters to the biggest used ID, so new objects get new IDs.
+    /**
+     * Update counters.
+     */
     private void updateCounters() {
         int max = 0;
         for (Pet p : pets) {
