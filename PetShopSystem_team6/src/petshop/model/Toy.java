@@ -1,6 +1,6 @@
 package petshop.model;
 
-/** Represents a toy and its stock-based discount rule. */
+// Represents a toy and its stock-based discount rule
 public class Toy extends Supply {
 
     private static final int DISCOUNT_STOCK_LIMIT = 20;

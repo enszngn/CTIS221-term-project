@@ -2,19 +2,18 @@ package petshop.model;
 
 import petshop.interfaces.Discountable;
 
-/** Records a customer, an adopted pet and the actual adoption fee paid. */
+// Records a customer, an adopted pet and the actual adoption fee paid
 public class Adoption {
 
     private static int count = 0;
-
+    
     private final int adoptionId;
-
+    
+    // has-a
     private Pet pet;
-
     private Customer customer;
-
+    
     private String adoptionDate;
-
     private double adoptionFee;
 
     public Adoption(Pet pet, Customer customer, String adoptionDate) {

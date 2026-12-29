@@ -14,7 +14,7 @@ import javax.swing.border.EmptyBorder;
 
 import petshop.system.PetShopSystem;
 
-/** Displays species, revenue and transaction reports from the System class. */
+// Displays species, revenue and transaction reports from the System class
 public class ReportFrame extends JFrame {
 
     private PetShopSystem system;

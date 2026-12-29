@@ -2,21 +2,15 @@ package petshop.model;
 
 import petshop.interfaces.Discountable;
 
-/** Base class for pets; each species defines its own care cost and discount rule. */
+// Base class for pets; each species defines its own care cost and discount rule
 public abstract class Pet implements Comparable<Pet>, Discountable {
 
     private final int petId;
-
     private String name;
-
     protected int age;
-
     private String gender;
-
     private String breed;
-
     private double adoptionFee;
-
     private boolean adopted;
 
     public Pet(int petId, String name, int age, String gender, String breed, double adoptionFee) {

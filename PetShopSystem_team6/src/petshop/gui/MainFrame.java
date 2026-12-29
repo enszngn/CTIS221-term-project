@@ -18,7 +18,7 @@ import petshop.event.PetShopEvent;
 import petshop.interfaces.PetShopListener;
 import petshop.system.PetShopSystem;
 
-/** Provides navigation, file saving and an activity log updated by custom events. */
+// Provides navigation, file saving and an activity log updated by custom events
 public class MainFrame extends JFrame implements PetShopListener {
 
     private PetShopSystem system;

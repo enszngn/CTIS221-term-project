@@ -2,7 +2,7 @@ package petshop.util;
 
 import java.util.ArrayList;
 
-/** A generic report that formats records of any model type. */
+// A generic report that formats records of any model type
 public class Report<T> {
 
     private String title;
@@ -13,7 +13,7 @@ public class Report<T> {
         this.title = title;
     }
 
-    /** Adds a record of the report's declared type. */
+    // Adds a record of the report's declared type
     public void addItem(T item) {
         items.add(item);
     }
@@ -22,7 +22,7 @@ public class Report<T> {
         return items.size();
     }
 
-    /** Produces the formatted report and total number of items. */
+    // Produces the formatted report and total number of items
     public String generate() {
         String result = "=== " + title + " ===\n";
         for (T item : items) {

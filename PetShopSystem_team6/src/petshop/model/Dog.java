@@ -1,12 +1,11 @@
 package petshop.model;
 
-/** Represents a dog and its training, walking, care-cost and discount rules. */
+// Represents a dog and its training, walking, care-cost and discount rules
 public class Dog extends Pet {
 
     private static final double WALK_COST_PER_MINUTE = 5;
 
     private boolean trained;
-
     private int dailyWalkMinutes;
 
     public Dog(int petId, String name, int age, String gender, String breed, double adoptionFee,

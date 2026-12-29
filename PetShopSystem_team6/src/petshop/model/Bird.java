@@ -1,12 +1,11 @@
 package petshop.model;
 
-/** Represents a bird, its abilities, monthly care cost and discount rule. */
+// Represents a bird, its abilities, monthly care cost and discount rule
 public class Bird extends Pet {
 
     private static final double CAGE_COST = 50;
 
     private boolean canFly;
-
     private boolean canTalk;
 
     public Bird(int petId, String name, int age, String gender, String breed, double adoptionFee,

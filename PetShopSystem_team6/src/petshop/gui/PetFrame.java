@@ -20,7 +20,7 @@ import petshop.model.Dog;
 import petshop.model.Pet;
 import petshop.system.PetShopSystem;
 
-/** Provides pet registration, search, deletion, display and sorting. */
+// Provides pet registration, search, deletion, display and sorting
 public class PetFrame extends JFrame {
 
     private PetShopSystem system;

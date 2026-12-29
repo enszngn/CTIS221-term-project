@@ -1,12 +1,11 @@
 package petshop.model;
 
-/** Represents a cat and its grooming, care-cost and discount rules. */
+// Represents a cat and its grooming, care-cost and discount rules
 public class Cat extends Pet {
 
     private static final double GROOMING_COST = 150;
 
     private double hairLength;
-
     private boolean neutered;
 
     public Cat(int petId, String name, int age, String gender, String breed, double adoptionFee,

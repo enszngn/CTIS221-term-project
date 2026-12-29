@@ -3,15 +3,13 @@ package petshop.model;
 import petshop.interfaces.Discountable;
 import petshop.exception.InsufficientStockException;
 
-/** Base class for inventory items and their category-specific discount rules. */
+// Base class for inventory items and their category-specific discount rules
 public abstract class Supply implements Discountable {
 
     private final int supplyId;
 
     private String name;
-
     private double price;
-
     protected int stock;
     
     public Supply(int supplyId, String name, double price, int stock) {

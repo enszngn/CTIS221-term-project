@@ -1,10 +1,10 @@
 package petshop.interfaces;
 
-/** Defines a common discount rule for pets and supplies. */
+// Defines a common discount rule for pets and supplies
 public interface Discountable {
 
-    double DISCOUNT_RATE = 0.10;
+	public static final double DISCOUNT_RATE = 0.10;
 
-    /** Returns whether the item is eligible for the standard discount. */
-    boolean discount();
+	// Returns whether the item is eligible for the standard discount
+    public abstract boolean discount();
 }

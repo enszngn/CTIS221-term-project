@@ -21,7 +21,7 @@ import petshop.model.Supply;
 import petshop.model.Toy;
 import petshop.system.PetShopSystem;
 
-/** Provides supply registration, search, deletion, display and restocking. */
+// Provides supply registration, search, deletion, display and restocking
 public class SupplyFrame extends JFrame {
 
     private PetShopSystem system;

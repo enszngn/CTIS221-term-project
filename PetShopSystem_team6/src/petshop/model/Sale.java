@@ -1,20 +1,18 @@
 package petshop.model;
 
-/** Stores the quantity and actual price paid for a supply sale. */
+// Stores the quantity and actual price paid for a supply sale
 public class Sale {
 
     private static int count = 0;
 
     private final int saleId;
-
+    
+    // has-a
     private Customer customer;
-
     private Supply supply;
-
+    
     private int quantity;
-
     private String saleDate;
-
     private double unitPrice;
 
     public Sale(Customer customer, Supply supply, int quantity, String saleDate) {

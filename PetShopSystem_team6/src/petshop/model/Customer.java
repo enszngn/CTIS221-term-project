@@ -1,6 +1,6 @@
 package petshop.model;
 
-/** Represents a registered customer; identity is determined by customer ID. */
+// Represents a registered customer; identity is determined by customer ID
 public class Customer {
     private final int customerId;
     private String firstName;

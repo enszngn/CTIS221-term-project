@@ -1,10 +1,9 @@
 package petshop.model;
 
-/** Represents litter with weight and material-specific details. */
+// Represents litter with weight and material-specific details
 public class Litter extends Supply {
 
     private double weight;
-
     private String materialType;
 
     public Litter(int supplyId, String name, double price, int stock, double weight, String materialType) {

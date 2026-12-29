@@ -17,7 +17,7 @@ import petshop.event.PetShopEvent;
 import petshop.interfaces.PetShopListener;
 import petshop.system.PetShopSystem;
 
-/** Records adoptions for available pets and displays the adoption history. */
+// Records adoptions for available pets and displays the adoption history
 public class AdoptionFrame extends JFrame {
 
     private PetShopSystem system;

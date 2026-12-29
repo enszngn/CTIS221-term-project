@@ -6,12 +6,12 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Describes the business rule enforced by an annotated method. */
+// Describes the business rule enforced by an annotated method
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 public @interface BusinessRule {
 
-    /** Describes the rule enforced by the annotated method. */
+    // Describes the rule enforced by the annotated method
     String value();
 }

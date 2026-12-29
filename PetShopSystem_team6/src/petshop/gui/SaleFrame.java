@@ -19,7 +19,7 @@ import petshop.exception.InsufficientStockException;
 import petshop.interfaces.PetShopListener;
 import petshop.system.PetShopSystem;
 
-/** Records sales using the System class and displays the sale history. */
+// Records sales using the System class and displays the sale history
 public class SaleFrame extends JFrame {
 
     private PetShopSystem system;

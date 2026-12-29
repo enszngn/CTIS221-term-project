@@ -15,7 +15,7 @@ import javax.swing.border.EmptyBorder;
 import petshop.model.Customer;
 import petshop.system.PetShopSystem;
 
-/** Provides customer registration, search, deletion and display. */
+// Provides customer registration, search, deletion and display
 public class CustomerFrame extends JFrame {
 
     private PetShopSystem system;

@@ -43,7 +43,7 @@ public class PetShopSystem {
     public PetShopSystem() {
     }
 
-    /** Registers a listener to receive shop change notifications. */
+    // Registers a listener to receive shop change notifications
     public void addListener(PetShopListener l) {
         listeners.add(l);
     }
@@ -78,7 +78,7 @@ public class PetShopSystem {
         }
     }
 
-    /** Validates a pet and adds it only if its ID is unique. */
+    // Validates a pet and adds it only if its ID is unique
     public boolean addPet(Pet p) {
         validatePet(p);
         if (pets.contains(p)) {
@@ -115,7 +115,7 @@ public class PetShopSystem {
         }
     }
 
-    /** Adds a validated supply if its ID is not already in the map. */
+    // Adds a validated supply if its ID is not already in the map
     public boolean addSupply(Supply s) {
         validateSupply(s);
         if (supplies.containsKey(s.getSupplyId())) {
@@ -126,7 +126,7 @@ public class PetShopSystem {
         return true;
     }
 
-    /** Registers a validated customer with a unique ID. */
+    // Registers a validated customer with a unique ID
     public boolean addCustomer(Customer c) {
         if (c.getCustomerId() <= 0) {
             throw new IllegalArgumentException("Customer ID must be positive.");
@@ -142,7 +142,7 @@ public class PetShopSystem {
         return true;
     }
 
-    /** Searches for a pet by ID, returning null when not found. */
+    // Searches for a pet by ID, returning null when not found
     public Pet searchPet(int id) {
         for (Pet p : pets) {
             if (p.getPetId() == id) {
@@ -152,7 +152,7 @@ public class PetShopSystem {
         return null;
     }
 
-    /** Searches for a customer by ID, returning null when not found. */
+    // Searches for a customer by ID, returning null when not found
     public Customer searchCustomer(int id) {
         for (Customer c : customers) {
             if (c.getCustomerId() == id) {
@@ -162,12 +162,12 @@ public class PetShopSystem {
         return null;
     }
 
-    /** Searches for a supply by its unique map key. */
+    // Searches for a supply by its unique map key
     public Supply searchSupply(int id) {
         return supplies.get(id);
     }
 
-    /** Removes a pet only if no adoption exists. */
+    // Removes a pet only if no adoption exists
     public boolean removePet(int id) {
         Pet p = searchPet(id);
         if (p == null) {
@@ -181,7 +181,7 @@ public class PetShopSystem {
         return true;
     }
 
-    /** Removes a supply only if it has no sales history. */
+    // Removes a supply only if it has no sales history
     public boolean removeSupply(int id) {
         Supply s = searchSupply(id);
         if (s == null) {
@@ -197,7 +197,7 @@ public class PetShopSystem {
         return true;
     }
 
-    /** Removes a customer only if no transaction references that customer. */
+    // Removes a customer only if no transaction references that customer
     public boolean removeCustomer(int id) {
         Customer c = searchCustomer(id);
         if (c == null) {
@@ -218,13 +218,13 @@ public class PetShopSystem {
         return true;
     }
 
-    /** Increases stock by a valid positive amount and notifies listeners. */
+    // Increases stock by a valid positive amount and notifies listeners
     public void restockSupply(int id, int amount) {
         Supply s = searchSupply(id);
         if (s == null) {
             throw new IllegalArgumentException("Supply not found.");
         }
-        if (amount <= 0) {
+        if (amount <= 0 || amount > Integer.MAX_VALUE - s.getStock()) {
             throw new IllegalArgumentException("Enter a valid positive quantity.");
         }
         s.increaseStock(amount);
@@ -268,7 +268,7 @@ public class PetShopSystem {
         return sale;
     }
 
-    /** Records the adoption, its fee and the pet's new status. */
+    // Records the adoption, its fee and the pet's new status
     @BusinessRule("A pet can be adopted only once.")
     public Adoption adoptPet(int customerId, int petId) {
         Customer c = searchCustomer(customerId);
@@ -286,7 +286,7 @@ public class PetShopSystem {
         return a;
     }
 
-    /** Returns the total amount received from sales and adoptions. */
+    // Returns the total amount received from sales and adoptions
     public double calculateTotalRevenue() {
         double total = 0;
         for (Sale s : sales) {
@@ -298,7 +298,7 @@ public class PetShopSystem {
         return total;
     }
 
-    /** Returns the total monthly care cost of available pets. */
+    // Returns the total monthly care cost of available pets
     public double calculateTotalCareCost() {
         double total = 0;
         for (Pet p : getAvailablePets()) {
@@ -385,7 +385,7 @@ public class PetShopSystem {
         return formatRecords(pets);
     }
 
-    /** Returns pets sorted by a comparator, or by name when it is null. */
+    // Returns pets sorted by a comparator, or by name when it is null
     public String displaySortedPets(Comparator<Pet> comparator) {
         ArrayList<Pet> sorted = new ArrayList<Pet>(pets);
         sorted.sort(comparator);
@@ -425,12 +425,12 @@ public class PetShopSystem {
         		+ calculateTotalCareCost() + " TL";
     }
 
-    /** Returns only pets of the selected species using the generic filter. */
+    // Returns only pets of the selected species using the generic filter
     public String displayPetsBySpecies(String species) {
         return formatRecords(filter(pets, p -> p.getSpecies().equalsIgnoreCase(species)));
     }
 
-    /** Saves all records and actual transaction prices to the text file. */
+    // Saves all records and actual transaction prices to the text file
     public void saveTxt(String fileName) throws FileNotFoundException {
         PrintWriter writer = new PrintWriter(new File(fileName));
         for (Customer c : customers) {
@@ -457,7 +457,7 @@ public class PetShopSystem {
         }
     }
 
-    /** Loads records from the text file without replacing current data if parsing fails. */
+    // Loads records from the text file without replacing current data if parsing fails
     public void readTxt(String fileName) throws FileNotFoundException {
         PetShopSystem loaded = new PetShopSystem();
         Scanner scanner = new Scanner(new File(fileName));
