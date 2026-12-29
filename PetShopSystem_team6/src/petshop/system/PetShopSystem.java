@@ -224,7 +224,7 @@ public class PetShopSystem {
         if (s == null) {
             throw new IllegalArgumentException("Supply not found.");
         }
-        if (amount <= 0 || amount > Integer.MAX_VALUE - s.getStock()) {
+        if (amount <= 0) {
             throw new IllegalArgumentException("Enter a valid positive quantity.");
         }
         s.increaseStock(amount);
