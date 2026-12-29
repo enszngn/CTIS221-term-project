@@ -1,18 +1,10 @@
 package petshop.interfaces;
 
-// TODO: Auto-generated Javadoc
-/**
- * The Interface Discountable.
- */
+/** Defines a common discount rule for pets and supplies. */
 public interface Discountable {
 
-    /** The discount rate. */
     double DISCOUNT_RATE = 0.10;
 
-    /**
-     * Discount.
-     *
-     * @return true, if successful
-     */
+    /** Returns whether the item is eligible for the standard discount. */
     boolean discount();
 }

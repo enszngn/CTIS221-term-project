@@ -15,166 +15,163 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
 import petshop.event.PetShopEvent;
+import petshop.exception.InsufficientStockException;
 import petshop.interfaces.PetShopListener;
-import petshop.model.Sale;
 import petshop.system.PetShopSystem;
 
-// TODO: Auto-generated Javadoc
-/**
- * The Class SaleFrame.
- */
+/** Records sales using the System class and displays the sale history. */
 public class SaleFrame extends JFrame {
 
-    /** The system. */
     private PetShopSystem system;
 
-    /** The content pane. */
     private JPanel contentPane;
-    
-    /** The txt customer id. */
-    private JTextField txtCustomerId;
-    
-    /** The supplies CMB. */
+
+    private JComboBox<String> customersCMB;
+
     private JComboBox<String> suppliesCMB;
-    
-    /** The txt quantity. */
+
     private JTextField txtQuantity;
-    
-    /** The lbl msg. */
+
     private JLabel lblMsg;
-    
-    /** The output TA. */
+
     private JTextArea outputTA;
 
-    /**
-     * Instantiates a new sale frame.
-     *
-     * @param system the system
-     */
-    public SaleFrame(PetShopSystem system) {
+    public SaleFrame(PetShopSystem system, MainFrame mainFrame) {
         this.system = system;
         setTitle("Sales");
-        setBounds(100, 100, 596, 399);
+        setBounds(100, 100, 850, 550);
+        setResizable(false);
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-
         setContentPane(contentPane);
         contentPane.setLayout(null);
 
-        JLabel lblCustomerId = new JLabel();
-        lblCustomerId.setText("Customer ID:");
-        lblCustomerId.setBounds(10, 14, 200, 14);
-        contentPane.add(lblCustomerId);
-
-        txtCustomerId = new JTextField();
-        txtCustomerId.setBounds(210, 11, 170, 22);
-        contentPane.add(txtCustomerId);
-
-        JLabel lblSupplies = new JLabel();
-        lblSupplies.setText("Supply:");
-        lblSupplies.setBounds(10, 43, 200, 14);
+        JLabel lblTitle = new JLabel("Sales");
+        lblTitle.setBounds(20, 10, 480, 22);
+        contentPane.add(lblTitle);
+        lblTitle.setFont(lblTitle.getFont().deriveFont(java.awt.Font.BOLD, 15f));
+        JButton btnBack = new JButton("Back to Menu");
+        btnBack.setBounds(675, 10, 135, 28);
+        btnBack.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mainFrame.showMain(SaleFrame.this);
+            }
+        });
+        contentPane.add(btnBack);
+        JLabel lblTransaction = new JLabel("New sale");
+        lblTransaction.setBounds(20, 45, 360, 22);
+        contentPane.add(lblTransaction);
+        lblTransaction.setFont(lblTransaction.getFont().deriveFont(java.awt.Font.BOLD, 15f));
+        JLabel lblCustomers = new JLabel("Customer (ID - name):");
+        lblCustomers.setBounds(20, 76, 220, 22);
+        contentPane.add(lblCustomers);
+        customersCMB = new JComboBox<String>();
+        customersCMB.setBounds(240, 76, 545, 24);
+        contentPane.add(customersCMB);
+        JLabel lblSupplies = new JLabel("Supply (ID - name / price):");
+        lblSupplies.setBounds(20, 112, 220, 22);
         contentPane.add(lblSupplies);
-
         suppliesCMB = new JComboBox<String>();
-        suppliesCMB.setBounds(210, 40, 170, 22);
+        suppliesCMB.setBounds(240, 112, 545, 24);
         contentPane.add(suppliesCMB);
-
-        JLabel lblQuantity = new JLabel();
-        lblQuantity.setText("Quantity:");
-        lblQuantity.setBounds(10, 72, 200, 14);
+        JLabel lblQuantity = new JLabel("Quantity:");
+        lblQuantity.setBounds(20, 148, 220, 22);
         contentPane.add(lblQuantity);
-
         txtQuantity = new JTextField();
-        txtQuantity.setBounds(210, 69, 170, 22);
+        txtQuantity.setBounds(240, 148, 120, 24);
         contentPane.add(txtQuantity);
-
-        JButton btnSell = new JButton();
-        btnSell.addActionListener(new ActionListener() {
+        JButton btnAction = new JButton("Complete Sale");
+        btnAction.setBounds(20, 188, 180, 28);
+        btnAction.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 sell();
             }
         });
-        btnSell.setText("Sell");
-        btnSell.setBounds(10, 106, 150, 23);
-        contentPane.add(btnSell);
-
-        JButton btnDisplay = new JButton();
+        contentPane.add(btnAction);
+        JButton btnDisplay = new JButton("Display Sales");
+        btnDisplay.setBounds(210, 188, 180, 28);
         btnDisplay.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                lblMsg.setText(null);
+                lblMsg.setText("");
                 outputTA.setText(system.displaySales());
+                outputTA.setCaretPosition(0);
             }
         });
-        btnDisplay.setText("Display Sales");
-        btnDisplay.setBounds(168, 106, 150, 23);
         contentPane.add(btnDisplay);
-
         lblMsg = new JLabel("");
-        lblMsg.setBounds(10, 137, 560, 14);
+        lblMsg.setBounds(20, 240, 805, 24);
         contentPane.add(lblMsg);
-
         JScrollPane scrollPane = new JScrollPane();
-        scrollPane.setBounds(10, 159, 560, 190);
+        scrollPane.setBounds(20, 270, 805, 220);
         contentPane.add(scrollPane);
 
         outputTA = new JTextArea();
         outputTA.setEditable(false);
+        outputTA.setLineWrap(true);
+        outputTA.setWrapStyleWord(true);
+        outputTA.setMargin(new java.awt.Insets(8, 8, 8, 8));
         scrollPane.setViewportView(outputTA);
-
         system.addListener(new PetShopListener() {
             @Override
             public void onPetShopEvent(PetShopEvent e) {
                 fillComboBox();
             }
         });
+        refresh();
+    }
+
+    public void refresh() {
+        lblMsg.setText("");
         fillComboBox();
+        outputTA.setText("");
+        outputTA.setCaretPosition(0);
     }
 
-    /**
-     * Fill combo box.
-     */
     private void fillComboBox() {
+        customersCMB.setModel(new DefaultComboBoxModel<String>(system.getCustomerNames()));
+        customersCMB.setSelectedIndex(-1);
         suppliesCMB.setModel(new DefaultComboBoxModel<String>(system.getSupplyNames()));
+        suppliesCMB.setSelectedIndex(-1);
     }
 
-    /**
-     * Sell.
-     */
     private void sell() {
         lblMsg.setText(null);
-        if (txtCustomerId.getText().isEmpty() || txtQuantity.getText().isEmpty()) {
-            lblMsg.setText("Please fill all of the fields");
+        if (customersCMB.getSelectedItem() == null) {
+            lblMsg.setText(customersCMB.getItemCount() == 0 ? "Register a customer first." : "Select a customer.");
             return;
         }
         if (suppliesCMB.getSelectedItem() == null) {
-            lblMsg.setText("There is no supply to sell.");
+            lblMsg.setText(suppliesCMB.getItemCount() == 0 ? "There is no supply available to sell." : "Select a supply.");
+            return;
+        }
+        if (txtQuantity.getText().trim().isEmpty()) {
+            lblMsg.setText("Enter the quantity to sell.");
             return;
         }
         try {
-            int customerId = Integer.parseInt(txtCustomerId.getText());
+            int customerId = Integer.parseInt(customersCMB.getSelectedItem().toString().split("-")[0]);
             String selected = suppliesCMB.getSelectedItem().toString();
             int supplyId = Integer.parseInt(selected.split("-")[0]);
-            int quantity = Integer.parseInt(txtQuantity.getText());
+            int quantity = Integer.parseInt(txtQuantity.getText().trim());
 
-            Sale sale = system.sellSupply(customerId, supplyId, quantity);
-            outputTA.setText("Sold: " + sale);
+            system.sellSupply(customerId, supplyId, quantity);
+            outputTA.setText("");
+            lblMsg.setText("Sale completed successfully.");
+            outputTA.setCaretPosition(0);
             clear();
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");
         } catch (IllegalArgumentException ex) {
             lblMsg.setText(ex.getMessage());
-        } catch (IllegalStateException ex) {
+        } catch (InsufficientStockException ex) {
             lblMsg.setText(ex.getMessage());
         }
     }
 
-    /**
-     * Clear.
-     */
     private void clear() {
-        txtCustomerId.setText(null);
         txtQuantity.setText(null);
     }
 }

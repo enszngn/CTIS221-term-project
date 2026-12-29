@@ -14,88 +14,88 @@ import javax.swing.border.EmptyBorder;
 
 import petshop.system.PetShopSystem;
 
-// TODO: Auto-generated Javadoc
-/**
- * The Class ReportFrame.
- */
+/** Displays species, revenue and transaction reports from the System class. */
 public class ReportFrame extends JFrame {
 
-    /** The system. */
     private PetShopSystem system;
 
-    /** The content pane. */
     private JPanel contentPane;
-    
-    /** The report CMB. */
+
     private JComboBox<String> reportCMB;
-    
-    /** The output TA. */
+
     private JTextArea outputTA;
 
-    /**
-     * Instantiates a new report frame.
-     *
-     * @param system the system
-     */
-    public ReportFrame(PetShopSystem system) {
+    public ReportFrame(PetShopSystem system, MainFrame mainFrame) {
         this.system = system;
         setTitle("Reports");
-        setBounds(100, 100, 596, 341);
+        setBounds(100, 100, 850, 500);
+        setResizable(false);
         contentPane = new JPanel();
         contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-
         setContentPane(contentPane);
         contentPane.setLayout(null);
 
-        JLabel lblReport = new JLabel();
-        lblReport.setText("Report:");
-        lblReport.setBounds(10, 14, 200, 14);
+        JLabel lblTitle = new JLabel("Reports");
+        lblTitle.setBounds(20, 10, 480, 22);
+        contentPane.add(lblTitle);
+        lblTitle.setFont(lblTitle.getFont().deriveFont(java.awt.Font.BOLD, 15f));
+        JButton btnBack = new JButton("Back to Menu");
+        btnBack.setBounds(675, 10, 135, 28);
+        btnBack.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                mainFrame.showMain(ReportFrame.this);
+            }
+        });
+        contentPane.add(btnBack);
+        JLabel lblReport = new JLabel("Report:");
+        lblReport.setBounds(20, 65, 100, 22);
         contentPane.add(lblReport);
-
-        reportCMB = new JComboBox<String>(new String[] {"Sales Report", "Dogs", "Cats", "Birds",
-                "Money Summary", "Discounts"});
-        reportCMB.setBounds(210, 11, 170, 22);
+        reportCMB = new JComboBox<String>(new String[] {"Sales Report", "Adoption History", "Money Summary", "Dogs", "Cats", "Birds"});
+        reportCMB.setBounds(120, 65, 300, 24);
         contentPane.add(reportCMB);
-
-        JButton btnShow = new JButton();
+        JButton btnShow = new JButton("Show Report");
+        btnShow.setBounds(435, 63, 180, 28);
         btnShow.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 showReport();
             }
         });
-        btnShow.setText("Show");
-        btnShow.setBounds(10, 48, 95, 23);
         contentPane.add(btnShow);
-
         JScrollPane scrollPane = new JScrollPane();
-        scrollPane.setBounds(10, 101, 560, 190);
+        scrollPane.setBounds(20, 110, 805, 330);
         contentPane.add(scrollPane);
 
         outputTA = new JTextArea();
         outputTA.setEditable(false);
+        outputTA.setLineWrap(true);
+        outputTA.setWrapStyleWord(true);
+        outputTA.setMargin(new java.awt.Insets(8, 8, 8, 8));
         scrollPane.setViewportView(outputTA);
+        refresh();
     }
 
-    /**
-     * Show report.
-     */
+    public void refresh() {
+        outputTA.setText("");
+        outputTA.setCaretPosition(0);
+    }
+
     private void showReport() {
         String choice = reportCMB.getSelectedItem().toString();
         if (choice.equals("Sales Report")) {
-            outputTA.setText(system.generateSalesReport().generate());
-        } else if (choice.equals("Dogs")) {
-            outputTA.setText(system.getPetsBySpecies("Dog").toString());
-        } else if (choice.equals("Cats")) {
-            outputTA.setText(system.getPetsBySpecies("Cat").toString());
-        } else if (choice.equals("Birds")) {
-            outputTA.setText(system.getPetsBySpecies("Bird").toString());
+            outputTA.setText(system.displaySales());
+        } else if (choice.equals("Adoption History")) {
+            outputTA.setText(system.displayAdoptions());
         } else if (choice.equals("Money Summary")) {
-            outputTA.setText("Total Revenue= " + system.calculateTotalRevenue() + " TL\n"
-                    + "Inventory Value= " + system.calculateInventoryValue() + " TL\n"
-                    + "Monthly Care Cost= " + system.calculateTotalCareCost() + " TL");
+            outputTA.setText(system.displayMoneySummary());
+        } else if (choice.equals("Dogs")) {
+            outputTA.setText(system.displayPetsBySpecies("Dog"));
+        } else if (choice.equals("Cats")) {
+            outputTA.setText(system.displayPetsBySpecies("Cat"));
         } else {
-            outputTA.setText("Items with discount= " + system.applyDiscounts());
+            outputTA.setText(system.displayPetsBySpecies("Bird"));
         }
+        outputTA.setCaretPosition(0);
     }
 }

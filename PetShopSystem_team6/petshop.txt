@@ -1,0 +1,28 @@
+CUSTOMER;1;Deniz;Aydin;05550000001
+CUSTOMER;2;Ece;Kaya;05550000002
+CUSTOMER;3;Can;Demir;05550000003
+CUSTOMER;4;Selin;Yilmaz;05550000004
+CUSTOMER;5;Mert;Arslan;05550000005
+CUSTOMER;6;Miray;KOSKOS;05541784641
+PET;1;Dog;Max;3;Male;Golden Retriever;1800.0;true;60
+PET;2;Dog;Loki;9;Male;Mixed Breed;1400.0;false;45
+PET;3;Cat;Luna;2;Female;British Shorthair;1500.0;2.5;true
+PET;4;Cat;Misket;11;Male;Persian;1000.0;6.5;true
+PET;5;Bird;Mavi;1;Male;Budgerigar;450.0;true;false
+PET;6;Bird;Piko;6;Female;Cockatiel;650.0;true;true
+PET;7;Cat;Zeytin;4;Female;Mixed Breed;850.0;3.0;false
+PET;55;Dog;Mintilik;1;Female;Fino;780.0;false;45
+SUPPLY;1;Food;Adult Dog Food;300.0;18;3.0;2027-12-31;Dog
+SUPPLY;2;Food;Cat Kibble;240.0;4;2.0;2027-01-15;Cat
+SUPPLY;3;Food;Bird Seed;90.0;0;1.0;2027-12-31;Bird
+SUPPLY;4;Litter;Clumping Cat Litter;250.0;8;10.0;Bentonite
+SUPPLY;5;Litter;Natural Wood Litter;180.0;3;5.0;Wood
+SUPPLY;6;Toy;Rubber Ball;100.0;28;Rubber;Dog
+SUPPLY;7;Toy;Feather Wand;75.0;12;Feather and plastic;Cat
+SUPPLY;8;Food;Old Bird Seed;80.0;2;1.0;2025-11-30;Bird
+SUPPLY;9;Litter;Kum;50.0;50;10.0;Sand
+SALE;1;1;1;2;2026-12-10;300.0
+SALE;2;2;6;2;2026-12-11;90.0
+SALE;3;3;4;2;2026-12-12;225.0
+ADOPTION;1;4;4;2026-12-15;900.0
+ADOPTION;2;55;6;2026-12-29;780.0

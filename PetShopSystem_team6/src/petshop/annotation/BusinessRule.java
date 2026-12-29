@@ -6,19 +6,12 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/**
- * Custom annotation. It is written on a method to state the business rule that
- * the method applies. It only gives information and is also shown in the Javadoc.
- */
+/** Describes the business rule enforced by an annotated method. */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 public @interface BusinessRule {
 
-    /**
-     * The business rule in one sentence.
-     *
-     * @return the rule
-     */
+    /** Describes the rule enforced by the annotated method. */
     String value();
 }
