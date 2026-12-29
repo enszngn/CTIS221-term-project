@@ -18,14 +18,14 @@ import petshop.system.PetShopSystem;
 public class ReportFrame extends JFrame {
 
     private PetShopSystem system;
-
     private JPanel contentPane;
-
     private JComboBox<String> reportCMB;
-
     private JTextArea outputTA;
+    
+    MainFrame mF;
 
     public ReportFrame(PetShopSystem system, MainFrame mainFrame) {
+    	mF = mainFrame;
         this.system = system;
         setTitle("Reports");
         setBounds(100, 100, 850, 500);
@@ -42,9 +42,9 @@ public class ReportFrame extends JFrame {
         JButton btnBack = new JButton("Back to Menu");
         btnBack.setBounds(675, 10, 135, 28);
         btnBack.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                mainFrame.showMain(ReportFrame.this);
+            	mF.setVisible(true);
+                setVisible(false);
             }
         });
         contentPane.add(btnBack);
@@ -57,7 +57,6 @@ public class ReportFrame extends JFrame {
         JButton btnShow = new JButton("Show Report");
         btnShow.setBounds(435, 63, 180, 28);
         btnShow.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 showReport();
             }

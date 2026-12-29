@@ -25,40 +25,27 @@ import petshop.system.PetShopSystem;
 public class SupplyFrame extends JFrame {
 
     private PetShopSystem system;
-
     private JPanel contentPane;
-
     private JComboBox<String> categoryCMB;
-
     private JTextField txtNewId;
-
     private JTextField txtName;
-
     private JTextField txtPrice;
-
     private JTextField txtStock;
-
     private JLabel lblExtra1;
-
     private JLabel lblExtra2;
-
     private JLabel lblExtra3;
-
     private JTextField txtExtra1;
-
     private JTextField txtExtra2;
-
     private JTextField txtExtra3;
-
     private JTextField txtId;
-
     private JTextField txtAmount;
-
     private JLabel lblMsg;
-
     private JTextArea outputTA;
+    
+    MainFrame mF;
 
     public SupplyFrame(PetShopSystem system, MainFrame mainFrame) {
+    	mF = mainFrame;
         this.system = system;
         setTitle("Supplies");
         setBounds(100, 100, 955, 670);
@@ -75,9 +62,9 @@ public class SupplyFrame extends JFrame {
         JButton btnBack = new JButton("Back to Menu");
         btnBack.setBounds(780, 10, 135, 28);
         btnBack.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                mainFrame.showMain(SupplyFrame.this);
+            	mF.setVisible(true);
+                setVisible(false);
             }
         });
         contentPane.add(btnBack);
@@ -136,7 +123,6 @@ public class SupplyFrame extends JFrame {
         JButton btnAdd = new JButton("Add Supply");
         btnAdd.setBounds(240, 342, 180, 28);
         btnAdd.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 addSupply();
             }
@@ -155,7 +141,6 @@ public class SupplyFrame extends JFrame {
         JButton btnSearch = new JButton("Search ID");
         btnSearch.setBounds(475, 108, 125, 28);
         btnSearch.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 searchSupply();
             }
@@ -164,7 +149,6 @@ public class SupplyFrame extends JFrame {
         JButton btnDelete = new JButton("Delete ID");
         btnDelete.setBounds(605, 108, 125, 28);
         btnDelete.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 deleteSupply();
             }
@@ -179,7 +163,6 @@ public class SupplyFrame extends JFrame {
         JButton btnRestock = new JButton("Restock ID");
         btnRestock.setBounds(695, 178, 180, 28);
         btnRestock.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 restock();
             }
@@ -188,7 +171,6 @@ public class SupplyFrame extends JFrame {
         JButton btnDisplay = new JButton("Display All");
         btnDisplay.setBounds(20, 382, 130, 28);
         btnDisplay.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText("");
                 outputTA.setText(system.displaySupplies());
@@ -210,7 +192,6 @@ public class SupplyFrame extends JFrame {
         outputTA.setMargin(new java.awt.Insets(8, 8, 8, 8));
         scrollPane.setViewportView(outputTA);
         categoryCMB.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 changeLabels();
                 txtExtra1.setText("");
@@ -225,7 +206,6 @@ public class SupplyFrame extends JFrame {
     public void refresh() {
         lblMsg.setText("");
         outputTA.setText("");
-        outputTA.setCaretPosition(0);
     }
 
     private void changeLabels() {

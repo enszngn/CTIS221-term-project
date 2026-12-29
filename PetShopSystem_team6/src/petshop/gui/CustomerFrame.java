@@ -19,24 +19,19 @@ import petshop.system.PetShopSystem;
 public class CustomerFrame extends JFrame {
 
     private PetShopSystem system;
-
     private JPanel contentPane;
-
     private JTextField txtFirstName;
-
     private JTextField txtLastName;
-
     private JTextField txtPhone;
-
     private JTextField txtNewId;
-
     private JTextField txtId;
-
     private JLabel lblMsg;
-
     private JTextArea outputTA;
+    
+    MainFrame mF;
 
     public CustomerFrame(PetShopSystem system, MainFrame mainFrame) {
+    	mF = mainFrame;
         this.system = system;
         setTitle("Customers");
         setBounds(100, 100, 850, 550);
@@ -55,7 +50,8 @@ public class CustomerFrame extends JFrame {
         btnBack.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                mainFrame.showMain(CustomerFrame.this);
+            	mF.setVisible(true);
+                setVisible(false);
             }
         });
         contentPane.add(btnBack);
@@ -127,7 +123,6 @@ public class CustomerFrame extends JFrame {
         JButton btnDisplay = new JButton("Display All Customers");
         btnDisplay.setBounds(425, 176, 355, 28);
         btnDisplay.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText("");
                 outputTA.setText(system.displayCustomers());

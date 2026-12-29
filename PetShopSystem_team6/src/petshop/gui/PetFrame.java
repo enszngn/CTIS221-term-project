@@ -24,42 +24,28 @@ import petshop.system.PetShopSystem;
 public class PetFrame extends JFrame {
 
     private PetShopSystem system;
-
     private JPanel contentPane;
-
     private JComboBox<String> speciesCMB;
-
     private JComboBox<String> genderCMB;
-
     private JComboBox<String> sortCMB;
-
     private JTextField txtNewId;
-
     private JTextField txtName;
-
     private JTextField txtAge;
-
     private JTextField txtBreed;
-
     private JTextField txtFee;
-
     private JLabel lblExtra1;
-
     private JLabel lblExtra2;
-
     private JTextField txtExtra1;
-
     private JTextField txtExtra2;
-
     private JTextField txtId;
-
     private JTextField txtSearchName;
-
     private JLabel lblMsg;
-
     private JTextArea outputTA;
+    
+    MainFrame mF;
 
     public PetFrame(PetShopSystem system, MainFrame mainFrame) {
+    	mF = mainFrame;
         this.system = system;
         setTitle("Pets");
         setBounds(100, 100, 940, 720);
@@ -76,9 +62,9 @@ public class PetFrame extends JFrame {
         JButton btnBack = new JButton("Back to Menu");
         btnBack.setBounds(765, 10, 135, 28);
         btnBack.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                mainFrame.showMain(PetFrame.this);
+            	mF.setVisible(true);
+                setVisible(false);
             }
         });
         contentPane.add(btnBack);
@@ -143,7 +129,6 @@ public class PetFrame extends JFrame {
         JButton btnAdd = new JButton("Add Pet");
         btnAdd.setBounds(240, 368, 180, 28);
         btnAdd.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 addPet();
             }
@@ -162,7 +147,6 @@ public class PetFrame extends JFrame {
         JButton btnSearch = new JButton("Search ID");
         btnSearch.setBounds(475, 108, 125, 28);
         btnSearch.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 searchPet();
             }
@@ -171,7 +155,6 @@ public class PetFrame extends JFrame {
         JButton btnDelete = new JButton("Delete ID");
         btnDelete.setBounds(605, 108, 125, 28);
         btnDelete.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 deletePet();
             }
@@ -186,7 +169,6 @@ public class PetFrame extends JFrame {
         JButton btnSearchName = new JButton("Search Name");
         btnSearchName.setBounds(695, 176, 180, 28);
         btnSearchName.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 searchByName();
             }
@@ -195,7 +177,6 @@ public class PetFrame extends JFrame {
         JButton btnDisplay = new JButton("Display All");
         btnDisplay.setBounds(20, 410, 125, 28);
         btnDisplay.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText("");
                 outputTA.setText(system.displayPets());
@@ -212,7 +193,6 @@ public class PetFrame extends JFrame {
         JButton btnSort = new JButton("Sort");
         btnSort.setBounds(390, 410, 95, 28);
         btnSort.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 sortPets();
             }
@@ -232,7 +212,6 @@ public class PetFrame extends JFrame {
         outputTA.setMargin(new java.awt.Insets(8, 8, 8, 8));
         scrollPane.setViewportView(outputTA);
         speciesCMB.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 changeLabels();
                 txtExtra1.setText("");

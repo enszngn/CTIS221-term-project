@@ -22,23 +22,14 @@ import petshop.system.PetShopSystem;
 public class MainFrame extends JFrame implements PetShopListener {
 
     private PetShopSystem system;
-
     private JPanel contentPane;
-
     private JTextArea logTA;
-
     private final String fileName = "petshop.txt";
-
     private PetFrame petFrame;
-
     private SupplyFrame supplyFrame;
-
     private CustomerFrame customerFrame;
-
     private SaleFrame saleFrame;
-
     private AdoptionFrame adoptionFrame;
-
     private ReportFrame reportFrame;
 
     public MainFrame(PetShopSystem system) {
@@ -61,7 +52,8 @@ public class MainFrame extends JFrame implements PetShopListener {
             frame.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosing(WindowEvent e) {
-                    showMain(frame);
+                	frame.setVisible(false);
+                    MainFrame.this.setVisible(true);
                 }
             });
         }
@@ -81,10 +73,10 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnPets = new JButton();
         btnPets.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                petFrame.refresh();
-                openFrame(petFrame);
+            	petFrame.refresh();
+                petFrame.setVisible(true);
+                setVisible(false);
             }
         });
         btnPets.setText("Pets");
@@ -93,10 +85,10 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnSupplies = new JButton();
         btnSupplies.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                supplyFrame.refresh();
-                openFrame(supplyFrame);
+            	supplyFrame.refresh();
+                supplyFrame.setVisible(true);
+                setVisible(false);
             }
         });
         btnSupplies.setText("Supplies");
@@ -105,10 +97,10 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnCustomers = new JButton();
         btnCustomers.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                customerFrame.refresh();
-                openFrame(customerFrame);
+            	customerFrame.refresh();
+                customerFrame.setVisible(true);
+                setVisible(false);
             }
         });
         btnCustomers.setText("Customers");
@@ -117,10 +109,10 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnSales = new JButton();
         btnSales.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                saleFrame.refresh();
-                openFrame(saleFrame);
+            	saleFrame.refresh();
+                saleFrame.setVisible(true);
+                setVisible(false);
             }
         });
         btnSales.setText("Sales");
@@ -129,10 +121,10 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnAdoptions = new JButton();
         btnAdoptions.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                adoptionFrame.refresh();
-                openFrame(adoptionFrame);
+            	adoptionFrame.refresh();
+                adoptionFrame.setVisible(true);
+                setVisible(false);
             }
         });
         btnAdoptions.setText("Adoptions");
@@ -141,10 +133,10 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnReports = new JButton();
         btnReports.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                reportFrame.refresh();
-                openFrame(reportFrame);
+            	reportFrame.refresh();
+                reportFrame.setVisible(true);
+                setVisible(false);
             }
         });
         btnReports.setText("Reports");
@@ -153,7 +145,6 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         JButton btnSave = new JButton();
         btnSave.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 saveFile();
             }
@@ -178,17 +169,6 @@ public class MainFrame extends JFrame implements PetShopListener {
 
         system.addListener(this);
         readFile();
-    }
-
-    private void openFrame(JFrame frame) {
-        setVisible(false);
-        frame.setLocationRelativeTo(this);
-        frame.setVisible(true);
-    }
-
-    public void showMain(JFrame frame) {
-        frame.setVisible(false);
-        setVisible(true);
     }
 
     private void readFile() {

@@ -23,20 +23,17 @@ import petshop.system.PetShopSystem;
 public class SaleFrame extends JFrame {
 
     private PetShopSystem system;
-
     private JPanel contentPane;
-
     private JComboBox<String> customersCMB;
-
     private JComboBox<String> suppliesCMB;
-
     private JTextField txtQuantity;
-
     private JLabel lblMsg;
-
     private JTextArea outputTA;
+    
+    MainFrame mF;
 
     public SaleFrame(PetShopSystem system, MainFrame mainFrame) {
+    	mF = mainFrame;
         this.system = system;
         setTitle("Sales");
         setBounds(100, 100, 850, 550);
@@ -53,9 +50,9 @@ public class SaleFrame extends JFrame {
         JButton btnBack = new JButton("Back to Menu");
         btnBack.setBounds(675, 10, 135, 28);
         btnBack.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
-                mainFrame.showMain(SaleFrame.this);
+            	mF.setVisible(true);
+                setVisible(false);
             }
         });
         contentPane.add(btnBack);
@@ -84,7 +81,6 @@ public class SaleFrame extends JFrame {
         JButton btnAction = new JButton("Complete Sale");
         btnAction.setBounds(20, 188, 180, 28);
         btnAction.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 sell();
             }
@@ -93,7 +89,6 @@ public class SaleFrame extends JFrame {
         JButton btnDisplay = new JButton("Display Sales");
         btnDisplay.setBounds(210, 188, 180, 28);
         btnDisplay.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText("");
                 outputTA.setText(system.displaySales());
@@ -115,7 +110,6 @@ public class SaleFrame extends JFrame {
         outputTA.setMargin(new java.awt.Insets(8, 8, 8, 8));
         scrollPane.setViewportView(outputTA);
         system.addListener(new PetShopListener() {
-            @Override
             public void onPetShopEvent(PetShopEvent e) {
                 fillComboBox();
             }
@@ -127,7 +121,6 @@ public class SaleFrame extends JFrame {
         lblMsg.setText("");
         fillComboBox();
         outputTA.setText("");
-        outputTA.setCaretPosition(0);
     }
 
     private void fillComboBox() {
@@ -160,7 +153,6 @@ public class SaleFrame extends JFrame {
             system.sellSupply(customerId, supplyId, quantity);
             outputTA.setText("");
             lblMsg.setText("Sale completed successfully.");
-            outputTA.setCaretPosition(0);
             clear();
         } catch (NumberFormatException ex) {
             lblMsg.setText("Please enter valid numbers.");

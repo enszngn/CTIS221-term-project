@@ -67,13 +67,13 @@ public class PetShopSystem {
                 || !isValidText(p.getGender())) {
             throw new IllegalArgumentException("Enter valid pet details (no semicolons).");
         }
-        if (p.getAge() < 0 || !Double.isFinite(p.getAdoptionFee()) || p.getAdoptionFee() < 0) {
+        if (p.getAge() < 0 || p.getAdoptionFee() < 0) {
             throw new IllegalArgumentException("Age and fee cannot be negative.");
         }
         if (p instanceof Dog && ((Dog) p).getDailyWalkMinutes() < 0) {
             throw new IllegalArgumentException("Daily walk minutes cannot be negative.");
         }
-        if (p instanceof Cat && (!Double.isFinite(((Cat) p).getHairLength()) || ((Cat) p).getHairLength() < 0)) {
+        if (p instanceof Cat && ((Cat) p).getHairLength() < 0) {
             throw new IllegalArgumentException("Hair length must be a non-negative number.");
         }
     }
@@ -93,19 +93,18 @@ public class PetShopSystem {
         if (s.getSupplyId() <= 0) {
             throw new IllegalArgumentException("Supply ID must be positive.");
         }
-        if (!isValidText(s.getName()) || !Double.isFinite(s.getPrice())
-                || s.getPrice() <= 0 || s.getStock() < 0) {
+        if (!isValidText(s.getName()) || s.getPrice() <= 0 || s.getStock() < 0) {
             throw new IllegalArgumentException("Enter a valid name, positive price and non-negative stock.");
         }
         if (s instanceof Food) {
             Food f = (Food) s;
-            if (!Double.isFinite(f.getWeight()) || f.getWeight() <= 0 || !isValidText(f.getTargetAnimalType())) {
+            if (f.getWeight() <= 0 || !isValidText(f.getTargetAnimalType())) {
                 throw new IllegalArgumentException("Enter a positive food weight and valid target animal.");
             }
             LocalDate.parse(f.getExpirationDate());
         } else if (s instanceof Litter) {
             Litter l = (Litter) s;
-            if (!Double.isFinite(l.getWeight()) || l.getWeight() <= 0 || !isValidText(l.getMaterialType())) {
+            if (l.getWeight() <= 0 || !isValidText(l.getMaterialType())) {
                 throw new IllegalArgumentException("Enter a positive litter weight and valid material.");
             }
         } else if (s instanceof Toy) {
@@ -342,7 +341,8 @@ public class PetShopSystem {
             if (p.discount()) {
                 fee *= 1 - Discountable.DISCOUNT_RATE;
             }
-            names[i] = String.format("%d-%s (%s) | %.2f TL", p.getPetId(), p.getName(), p.getSpecies(), fee);
+            names[i] = p.getPetId() + "-" + p.getName()
+            		+ " (" + p.getSpecies() + ") | " + fee + " TL";
         }
         return names;
     }
@@ -358,7 +358,8 @@ public class PetShopSystem {
         for (int i = 0; i < names.length; i++) {
             Supply s = available.get(i);
             double price = Supply.calculateSalePrice(s);
-            names[i] = String.format("%d-%s | %.2f TL | stock: %d", s.getSupplyId(), s.getName(), price, s.getStock());
+            names[i] = s.getSupplyId() + "-" + s.getName()
+            		+ " | " + price + " TL | Stock: " + s.getStock();
         }
         return names;
     }
@@ -419,8 +420,9 @@ public class PetShopSystem {
     }
 
     public String displayMoneySummary() {
-        return String.format("Total revenue: %.2f TL\nMonthly care cost (available pets): %.2f TL",
-                calculateTotalRevenue(), calculateTotalCareCost());
+    	return "Total revenue: " + calculateTotalRevenue()
+        		+ " TL\nMonthly care cost (available pets): "
+        		+ calculateTotalCareCost() + " TL";
     }
 
     /** Returns only pets of the selected species using the generic filter. */
@@ -535,7 +537,7 @@ public class PetShopSystem {
             int quantity = Integer.parseInt(data[4]);
             double price = Double.parseDouble(data[6]);
             LocalDate.parse(data[5]);
-            if (c == null || s == null || quantity <= 0 || !Double.isFinite(price) || price <= 0) {
+            if (c == null || s == null || quantity <= 0 || price <= 0) {
                 throw new IllegalArgumentException("Invalid sale record.");
             }
             Sale.setCount(id - 1);
@@ -552,7 +554,7 @@ public class PetShopSystem {
             Customer c = searchCustomer(Integer.parseInt(data[3]));
             double fee = Double.parseDouble(data[5]);
             LocalDate.parse(data[4]);
-            if (p == null || c == null || p.isAdopted() || !Double.isFinite(fee) || fee < 0) {
+            if (p == null || c == null || p.isAdopted() || fee < 0) {
                 throw new IllegalArgumentException("Invalid adoption record.");
             }
             for (Adoption old : adoptions) {

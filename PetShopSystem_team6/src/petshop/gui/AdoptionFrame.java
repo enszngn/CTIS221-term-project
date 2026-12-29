@@ -113,7 +113,6 @@ public class AdoptionFrame extends JFrame {
         lblMsg.setText("");
         fillComboBox();
         outputTA.setText("");
-        outputTA.setCaretPosition(0);
     }
 
     private void fillComboBox() {
