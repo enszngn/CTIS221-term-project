@@ -21,19 +21,17 @@ import petshop.system.PetShopSystem;
 public class AdoptionFrame extends JFrame {
 
     private PetShopSystem system;
-
     private JPanel contentPane;
-
     private JComboBox<String> customersCMB;
-
     private JComboBox<String> petsCMB;
-
     private JLabel lblMsg;
-
     private JTextArea outputTA;
+    
+    MainFrame mF;
 
     public AdoptionFrame(PetShopSystem system, MainFrame mainFrame) {
         this.system = system;
+        mF = mainFrame;
         setTitle("Adoptions");
         setBounds(100, 100, 850, 550);
         setResizable(false);
@@ -47,13 +45,13 @@ public class AdoptionFrame extends JFrame {
         contentPane.add(lblTitle);
         lblTitle.setFont(lblTitle.getFont().deriveFont(java.awt.Font.BOLD, 15f));
         JButton btnBack = new JButton("Back to Menu");
-        btnBack.setBounds(675, 10, 135, 28);
         btnBack.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                mainFrame.showMain(AdoptionFrame.this);
-            }
+        	public void actionPerformed(ActionEvent e) {
+        		mF.setVisible(true);
+                setVisible(false);
+        	}
         });
+        btnBack.setBounds(675, 10, 135, 28);
         contentPane.add(btnBack);
         JLabel lblTransaction = new JLabel("New adoption");
         lblTransaction.setBounds(20, 45, 360, 22);
@@ -74,7 +72,6 @@ public class AdoptionFrame extends JFrame {
         JButton btnAction = new JButton("Complete Adoption");
         btnAction.setBounds(20, 188, 180, 28);
         btnAction.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 adopt();
             }
@@ -83,7 +80,6 @@ public class AdoptionFrame extends JFrame {
         JButton btnDisplay = new JButton("Display Adoptions");
         btnDisplay.setBounds(210, 188, 180, 28);
         btnDisplay.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 lblMsg.setText("");
                 outputTA.setText(system.displayAdoptions());

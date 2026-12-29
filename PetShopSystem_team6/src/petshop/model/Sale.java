@@ -55,17 +55,18 @@ public class Sale {
         this.unitPrice = unitPrice;
     }
 
-    /** Returns the total amount paid using the recorded unit price. */
+    // Returns the total amount paid using the recorded unit price.
     public double calculateTotal() {
         return unitPrice * quantity;
     }
 
     @Override
     public String toString() {
-        return String.format("Sale #%d | %s\nCustomer #%d: %s\nSupply #%d: %s"
-                + "\nQuantity: %d | Unit price paid: %.2f TL | Total: %.2f TL",
-                saleId, saleDate, customer.getCustomerId(), customer.getFullName(), supply.getSupplyId(),
-                supply.getName(), quantity, unitPrice, calculateTotal());
+        return "Sale #" + saleId + " | " + saleDate
+                + "\nCustomer #" + customer.getCustomerId() + ": " + customer.getFullName()
+                + "\nSupply #" + supply.getSupplyId() + ": " + supply.getName()
+                + "\nQuantity: " + quantity + " | Unit price paid: " + unitPrice
+                + " TL | Total: " + calculateTotal() + " TL";
     }
 
     public static void setCount(int amount) {

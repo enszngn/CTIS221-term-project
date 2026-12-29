@@ -46,7 +46,12 @@ public class Food extends Supply {
 
     @Override
     public String toString() {
-        return super.toString() + "\nWeight: " + weight + " kg | Expiry: " + expirationDate
-                + (isExpired() ? " (Expired)" : "") + " | For: " + targetAnimalType;
+    	String status = "";
+
+    	if (isExpired())
+    	    status = " (Expired)";
+
+    	return super.toString() + "\nWeight: " + weight + " kg | Expiry: " + expirationDate
+    	        + status + " | For: " + targetAnimalType;
     }
 }

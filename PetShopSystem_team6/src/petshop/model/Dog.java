@@ -45,6 +45,14 @@ public class Dog extends Pet {
 
     @Override
     public String toString() {
-        return super.toString() + "\nTrained: " + (trained ? "Yes" : "No") + " | Daily walk: " + dailyWalkMinutes + " min";
+    	String status;
+
+    	if (trained)
+    	    status = "Yes";
+    	else
+    	    status = "No";
+
+    	return super.toString() + "\nTrained: " + status
+    	        + " | Daily walk: " + dailyWalkMinutes + " min";
     }
 }

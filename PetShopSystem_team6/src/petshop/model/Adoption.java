@@ -55,9 +55,11 @@ public class Adoption {
 
     @Override
     public String toString() {
-        return String.format("Adoption #%d | %s\nCustomer #%d: %s\nPet #%d: %s (%s)\nFee paid: %.2f TL",
-                adoptionId, adoptionDate, customer.getCustomerId(), customer.getFullName(), pet.getPetId(),
-                pet.getName(), pet.getSpecies(), adoptionFee);
+    	return "Adoption #" + adoptionId + " | " + adoptionDate
+    	        + "\nCustomer #" + customer.getCustomerId() + ": " + customer.getFullName()
+    	        + "\nPet #" + pet.getPetId() + ": " + pet.getName()
+    	        + " (" + pet.getSpecies() + ")"
+    	        + "\nFee paid: " + adoptionFee + " TL";
     }
 
     public static void setCount(int amount) {

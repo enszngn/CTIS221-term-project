@@ -45,6 +45,19 @@ public class Bird extends Pet {
 
     @Override
     public String toString() {
-        return super.toString() + "\nCan fly: " + (canFly ? "Yes" : "No") + " | Can talk: " + (canTalk ? "Yes" : "No");
+    	String flyStatus, talkStatus;
+
+    	if (canFly)
+    	    flyStatus = "Yes";
+    	else
+    	    flyStatus = "No";
+
+    	if (canTalk)
+    	    talkStatus = "Yes";
+    	else
+    	    talkStatus = "No";
+
+    	return super.toString() + "\nCan fly: " + flyStatus
+    	        + " | Can talk: " + talkStatus;
     }
 }

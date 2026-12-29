@@ -19,7 +19,6 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
 
     private boolean adopted;
 
-    /** Initializes the common state of a concrete pet subtype. */
     public Pet(int petId, String name, int age, String gender, String breed, double adoptionFee) {
         this.petId = petId;
         this.name = name;
@@ -62,13 +61,13 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
         this.adopted = adopted;
     }
 
-    /** Returns the species-specific monthly care cost. */
+    // Returns the species-specific monthly care cost
     public abstract double calculateCareCost();
 
-    /** Returns the species name used by the reports. */
+    // Returns the species name used by the reports
     public abstract String getSpecies();
 
-    /** Compares pet names without regard to letter case. */
+    //Compares pet names case insensitively
     @Override
     public int compareTo(Pet other) {
         return name.compareToIgnoreCase(other.name);
@@ -89,10 +88,17 @@ public abstract class Pet implements Comparable<Pet>, Discountable {
 
     @Override
     public String toString() {
-        return String.format("Pet #%d | %s (%s)\nBreed: %s | Age: %d years | Gender: %s"
-                + "\nAdoption fee: %.2f TL | Status: %s\nMonthly care: %.2f TL",
-                petId, name, getSpecies(), breed, age, gender, adoptionFee,
-                adopted ? "Adopted" : "Available", calculateCareCost());
+    	String status;
+
+    	if (adopted)
+    	    status = "Adopted";
+    	else
+    	    status = "Available";
+
+    	return "Pet #" + petId + " | " + name + " (" + getSpecies() + ")"
+    	        + "\nBreed: " + breed + " | Age: " + age + " years | Gender: " + gender
+    	        + "\nAdoption fee: " + adoptionFee + " TL | Status: " + status
+    	        + "\nMonthly care: " + calculateCareCost() + " TL";
     }
 
 }

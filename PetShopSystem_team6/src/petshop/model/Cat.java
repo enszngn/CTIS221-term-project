@@ -48,6 +48,14 @@ public class Cat extends Pet {
 
     @Override
     public String toString() {
-        return super.toString() + "\nHair length: " + hairLength + " cm | Neutered: " + (neutered ? "Yes" : "No");
+    	String status;
+
+    	if (neutered)
+    	    status = "Yes";
+    	else
+    	    status = "No";
+
+    	return super.toString() + "\nHair length: " + hairLength
+    	        + " cm | Neutered: " + status;
     }
 }
